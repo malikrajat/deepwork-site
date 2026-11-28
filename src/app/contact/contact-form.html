@@ -1,0 +1,113 @@
+<form
+  class="form"
+  data-contact-form
+  [attr.data-delivery]="wired ? 'service' : 'mail'"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  [attr.action]="contactUrl"
+  method="post"
+  enctype="text/plain"
+>
+  <div class="field field--split">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        formControlName="name"
+        required
+      />
+    </div>
+    <div class="field">
+      <label for="email">Your email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        formControlName="email"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="topic">What is it about</label>
+    <select id="topic" name="subject" formControlName="subject" required>
+      <option value="">Choose a topic</option>
+      <option value="Support">Help with the app</option>
+      <option value="Privacy">Privacy, or a data request</option>
+      <option value="Licensing">Licensing or reuse</option>
+      <option value="Press">Press or a talk</option>
+      <option value="Something else">Something else</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="message">Message</label>
+    <textarea
+      id="message"
+      name="message"
+      formControlName="message"
+      required
+      placeholder="What happened, what you expected, and anything you have already tried."
+    ></textarea>
+    <p class="field__hint">
+      Please do not send passwords, keys or anything confidential. If you are reporting a security
+      problem with this site, say so in the first line.
+    </p>
+  </div>
+
+  <!-- The honeypot: hidden from people and from screen readers, but a bot fills it. -->
+  <div class="visually-hidden" aria-hidden="true">
+    <label for="company">Company</label>
+    <input
+      id="company"
+      name="botcheck"
+      type="text"
+      formControlName="botcheck"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  @if (captchaRequired) {
+    <div class="form__captcha" data-captcha-host [hidden]="!captchaReady()">
+      <div class="h-captcha" data-captcha="true"></div>
+    </div>
+  }
+
+  <button class="form__submit" type="submit" [disabled]="busy()">
+    {{ busy() ? 'Sending…' : 'Send message' }}
+  </button>
+
+  <p
+    class="form__status"
+    data-form-status
+    role="status"
+    aria-live="polite"
+    [class.form__status--ok]="status().kind === 'ok'"
+    [class.form__status--error]="status().kind === 'error'"
+  >
+    {{ status().text }}
+  </p>
+
+  @if (wired) {
+    <p class="form__note" data-note-delivery>
+      Delivered to {{ contactEmail }} through {{ provider }}. Nothing is posted publicly.
+    </p>
+  } @else {
+    <p class="form__note" data-note-delivery>
+      Send opens your own email app with the message filled in, and it reaches {{ contactEmail }}.
+      Nothing is posted publicly. If that does not work, write to
+      <a [href]="contactUrl">{{ contactEmail }}</a> directly.
+    </p>
+  }
+
+  <p class="form__note">
+    Your message is kept only to answer it — no mailing list, no marketing, no account.
+    <a href="/privacy/#messages">What happens to it</a>.
+  </p>
+</form>

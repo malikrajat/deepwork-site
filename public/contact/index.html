@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The Angular bundle is served from the site root, and its own relative
+         imports have to resolve there from `/contact/` too. -->
+    <base href="/" />
 
     <title>Contact — DeepWork</title>
     <meta
@@ -51,15 +54,9 @@
       })();
     </script>
     <!--
-      Written by tools/contact-config.cjs before every start and build, from the
-      WEB3FORMS_ACCESS_KEY environment variable or a gitignored `.env.local`.
-      It is generated rather than committed so the key has no reason to enter git
-      history. With no key, it is still written — with an empty one — and the form
-      falls back to `mailto:` instead of posting a request that would be rejected.
-      Loaded before legal.js: both are deferred, and deferred scripts run in
-      document order.
+      The documents' script: the theme toggle, the copy button and the cookie
+      settings link. It does not touch the form — that is Angular's.
     -->
-    <script src="/contact/config.js" defer></script>
     <script src="/legal/legal.js" defer></script>
   </head>
 
@@ -125,7 +122,7 @@
           to sign in to — just the three routes below, and a form that reaches the same inbox.
         </p>
         <p class="doc__meta">
-          <span><time datetime="2026-11-17">Last updated 17 November 2026</time></span>
+          <span><time datetime="2026-11-28">Last updated 28 November 2026</time></span>
           <span>No account needed</span>
           <span>Read by a person</span>
           <span>No phone line</span>
@@ -196,98 +193,88 @@
           <h2 id="form-title">Leave a message</h2>
 
           <!--
-            Contact form.
+            The form works on its own: a visitor whose JavaScript is off — or
+            whose bundle never arrives — fills it in and their own mail app
+            opens, addressed to the same inbox.
 
-            Delivery is Web3Forms: `legal.js` posts the fields as JSON to the
-            endpoint and access key in `/contact/config.js`, and Web3Forms forwards
-            the message to contact@rajatmalik.dev. The endpoint is not repeated here
-            and the key is never in this file — `tools/contact-config.cjs` writes
-            the generated config from the environment before every start and build.
-
-            With no key configured, `legal.js` leaves the form alone and the
-            `action="mailto:"` below takes over, so the page still works without a
-            secret. The privacy policy names Web3Forms in the processors table,
-            because it then handles the message.
+            When the bundle does arrive, `src/main.ts` mounts the Angular
+            `ContactForm` component on the element below and replaces this
+            markup. The component posts to Web3Forms and mounts the hCaptcha
+            widget the service requires; its access key is baked into the
+            contact chunk at build time by `tools/contact-config.cjs` and is
+            never written into this file.
           -->
-          <form
-            class="form"
-            data-contact-form
-            data-endpoint=""
-            action="mailto:contact@rajatmalik.dev"
-            method="post"
-            enctype="text/plain"
-          >
-            <div class="field field--split">
-              <div class="field">
-                <label for="name">Your name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required />
+          <div data-contact-root>
+            <form
+              class="form"
+              data-contact-form
+              data-delivery="mail"
+              action="mailto:contact@rajatmalik.dev"
+              method="post"
+              enctype="text/plain"
+            >
+              <div class="field field--split">
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="email">Your email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required />
+                </div>
               </div>
+
               <div class="field">
-                <label for="email">Your email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required />
+                <label for="topic">What is it about</label>
+                <select id="topic" name="subject" required>
+                  <option value="">Choose a topic</option>
+                  <option value="Support">Help with the app</option>
+                  <option value="Privacy">Privacy, or a data request</option>
+                  <option value="Licensing">Licensing or reuse</option>
+                  <option value="Press">Press or a talk</option>
+                  <option value="Something else">Something else</option>
+                </select>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="topic">What is it about</label>
-              <select id="topic" name="subject" required>
-                <option value="">Choose a topic</option>
-                <option value="Support">Help with the app</option>
-                <option value="Privacy">Privacy, or a data request</option>
-                <option value="Licensing">Licensing or reuse</option>
-                <option value="Press">Press or a talk</option>
-                <option value="Something else">Something else</option>
-              </select>
-            </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  placeholder="What happened, what you expected, and anything you have already tried."
+                ></textarea>
+                <p class="field__hint">
+                  Please do not send passwords, keys or anything confidential. If you are reporting
+                  a security problem with this site, say so in the first line.
+                </p>
+              </div>
 
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                placeholder="What happened, what you expected, and anything you have already tried."
-              ></textarea>
-              <p class="field__hint">
-                Please do not send passwords, keys or anything confidential. If you are reporting a
-                security problem with this site, say so in the first line.
+              <!--
+                The honeypot: hidden from people and from screen readers, but a bot fills it.
+                `botcheck` is the name Web3Forms itself recognises as its spam trap.
+              -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <button class="form__submit" type="submit">Send message</button>
+
+              <p class="form__note" data-note-delivery>
+                Send delivers this message to contact@rajatmalik.dev through Web3Forms, which
+                forwards it as email — nothing is posted publicly. With JavaScript turned off, the
+                button opens your own email app instead, and the message reaches the same inbox. If
+                neither works, write to
+                <a href="mailto:contact@rajatmalik.dev">contact@rajatmalik.dev</a> directly.
               </p>
-            </div>
 
-            <!--
-              The honeypot: hidden from people and from screen readers, but a bot fills it.
-              `botcheck` is the name Web3Forms itself recognises as its spam trap.
-            -->
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="company">Company</label>
-              <input id="company" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <!--
-              The hCaptcha widget is mounted here by legal.js, not written into
-              the markup: it needs a third-party script, and a visitor with
-              JavaScript off sends through `mailto:` instead, where the check does
-              not apply. Hidden until the widget is in place.
-            -->
-            <div class="form__captcha" data-captcha-host hidden></div>
-
-            <button class="form__submit" type="submit">Send message</button>
-
-            <p class="form__status" data-form-status role="status" aria-live="polite"></p>
-
-            <p class="form__note" data-note-delivery>
-              Send delivers this message to contact@rajatmalik.dev through Web3Forms, which forwards
-              it as email — nothing is posted publicly. With JavaScript turned off, the button opens
-              your own email app instead, and the message reaches the same inbox. If neither works,
-              write to
-              <a href="mailto:contact@rajatmalik.dev">contact@rajatmalik.dev</a> directly.
-            </p>
-
-            <p class="form__note">
-              Your message is kept only to answer it — no mailing list, no marketing, no account.
-              <a href="/privacy/#messages">What happens to it</a>.
-            </p>
-          </form>
+              <p class="form__note">
+                Your message is kept only to answer it — no mailing list, no marketing, no account.
+                <a href="/privacy/#messages">What happens to it</a>.
+              </p>
+            </form>
+          </div>
         </section>
       </div>
 
@@ -319,5 +306,12 @@
         </nav>
       </div>
     </footer>
+
+    <!--
+      `ng serve` serves the Angular entry at /main.js; `npm run build` rewrites
+      this reference to the hashed bundle in `dist`. The static form above is
+      what a visitor sees until it loads, and what they keep if it never does.
+    -->
+    <script type="module" src="/main.js"></script>
   </body>
 </html>

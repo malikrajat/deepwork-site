@@ -815,16 +815,22 @@ async function main() {
 
   const siteConfig = fs.readFileSync('src/app/core/site.ts', 'utf8');
   const legalUpdated = /LEGAL_UPDATED\s*=\s*'([^']+)'/.exec(siteConfig)?.[1] ?? '';
+  const contactUpdated = /CONTACT_UPDATED\s*=\s*'([^']+)'/.exec(siteConfig)?.[1] ?? '';
   check(
     /^\d{4}-\d{2}-\d{2}$/.test(legalUpdated),
     `site.ts dates the documents (${legalUpdated || 'nothing'})`,
+  );
+  check(
+    /^\d{4}-\d{2}-\d{2}$/.test(contactUpdated),
+    `site.ts dates the contact page (${contactUpdated || 'nothing'})`,
   );
 
   for (const doc of documents) {
     check(fs.existsSync(doc.file), `${doc.file} is shipped`);
 
     const html = fs.existsSync(doc.file) ? fs.readFileSync(doc.file, 'utf8') : '';
-    check(html.includes(`datetime="${legalUpdated}"`), `${doc.name} prints the date in site.ts`);
+    const expectedDate = doc.path === '/contact/' ? contactUpdated : legalUpdated;
+    check(html.includes(`datetime="${expectedDate}"`), `${doc.name} prints its date from site.ts`);
     check(
       html.includes(`<link rel="canonical" href="${siteUrl}${doc.path.slice(1)}"`),
       `${doc.name} declares its canonical URL`,
@@ -948,34 +954,41 @@ async function main() {
     );
 
     if (doc.path === '/contact/') {
+      /* The Angular form replaces the document's static form once its chunk has
+         loaded. Wait for the form's status region, which only the component
+         renders, or the audit would read the static fallback and call a
+         configured page unwired. */
+      await page.waitForSelector('[data-form-status]', { timeout: 15000 }).catch(() => {});
+
       const form = await page.$eval('[data-contact-form]', (element) => ({
         action: element.getAttribute('action') ?? '',
+        delivery: element.getAttribute('data-delivery') ?? '',
         fields: Array.from(element.querySelectorAll('[name]')).map((field) => field.name),
         note: (element.querySelector('[data-note-delivery]')?.textContent ?? '')
           .replace(/\s+/g, ' ')
           .trim(),
-        canRewriteNote: element.querySelector('[data-note-delivery]') !== null,
+        hasNote: element.querySelector('[data-note-delivery]') !== null,
       }));
 
-      /* The delivery configuration is generated at build time from a repository
-         secret, so the audit asks the page which path it actually took rather
-         than assuming one. Both are legitimate: wired, the form POSTs to the
-         service; unwired (no secret in a local build), it opens the mail app. */
-      const delivery = await page.evaluate(() => {
-        const config = window.DEEPWORK_CONTACT || {};
-        return {
-          endpoint: (config.endpoint || '').trim(),
-          accessKey: (config.accessKey || '').trim(),
-          provider: config.provider || '',
-        };
-      });
+      /* The form is delivered one of two ways depending on the build's
+         configuration, and the page has to say which one it actually is. The
+         configuration is the generated module the contact bundle imports, so
+         the audit reads it and then holds the rendered page to it — a page that
+         claims Web3Forms while the bundle fell back to `mailto:` is the failure
+         this pair of checks exists to catch. */
+      const deliverySource = fs.existsSync('src/app/contact/contact-delivery.ts')
+        ? fs.readFileSync('src/app/contact/contact-delivery.ts', 'utf8')
+        : '';
+      const configured = /accessKey:\s*'[^']+'/.test(deliverySource);
+      const provider = /provider:\s*'([^']+)'/.exec(deliverySource)?.[1] ?? 'Web3Forms';
 
-      const wired = Boolean(delivery.endpoint && delivery.accessKey);
-
-      const captcha = await page.$eval('[data-captcha-host]', (element) => ({
-        hidden: element.hasAttribute('hidden'),
-        widget: element.querySelector('.h-captcha') !== null,
-      }));
+      const captchaHost = await page.$('[data-captcha-host]');
+      const captcha = captchaHost
+        ? await captchaHost.evaluate((element) => ({
+            hidden: element.hasAttribute('hidden'),
+            widget: element.querySelector('.h-captcha') !== null,
+          }))
+        : null;
 
       check(
         ['name', 'email', 'subject', 'message'].every((field) => form.fields.includes(field)),
@@ -983,28 +996,57 @@ async function main() {
       );
       check(form.fields.includes('botcheck'), 'the contact form keeps a spam trap');
       check(
-        !wired || (!captcha.hidden && captcha.widget),
-        'the contact form mounts the captcha the service requires',
+        form.action.startsWith('mailto:'),
+        'the contact form keeps a no-JavaScript fallback that opens a mail app',
       );
       check(
-        wired ? form.action === delivery.endpoint : form.action.startsWith('mailto:'),
-        `the contact form delivers the way its configuration says (${wired ? delivery.provider : 'mail app'})`,
+        (form.delivery === 'service') === configured,
+        `the contact page behaves the way its build says (${configured ? provider : 'mail app'})`,
+      );
+      check(
+        configured ? captcha !== null && !captcha.hidden && captcha.widget : captcha === null,
+        'the contact form mounts the captcha the service requires, and only then',
       );
       /* The page must never claim a delivery that is not happening: wired, the
          note names the service; unwired, it says the message opens in a mail
          app. A form that says one thing and does another is the failure this
          sentence prevents. */
       check(
-        wired ? form.note.includes(delivery.provider) : /email app/i.test(form.note),
+        configured ? form.note.includes(provider) : /email app/i.test(form.note),
         `the contact form says how it currently sends a message ("${form.note.slice(0, 60)}…")`,
       );
-      check(
-        form.canRewriteNote,
-        'the delivery note is marked so the configured service can rewrite it',
-      );
+      check(form.hasNote, 'the delivery note is there to say it');
     }
 
     await page.close();
+  }
+
+  /* The contact form's `mailto:` fallback is why the page may stay a static
+     document with an Angular island on it. With scripting off the form has to
+     still be there, still addressed, and still complete. */
+  {
+    const noJsContext = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 1280, height: 900 },
+    });
+    const noJsPage = await noJsContext.newPage();
+    await noJsPage.goto(`${base}/contact/`, { waitUntil: 'load', timeout: 30000 });
+
+    const fallback = await noJsPage.$eval('[data-contact-form]', (element) => ({
+      action: element.getAttribute('action') ?? '',
+      fields: Array.from(element.querySelectorAll('[name]')).map((field) => field.name),
+    }));
+
+    check(
+      fallback.action.startsWith('mailto:'),
+      'no-JS: the contact form falls back to the visitor’s mail app',
+    );
+    check(
+      ['name', 'email', 'subject', 'message'].every((field) => fallback.fields.includes(field)),
+      'no-JS: the contact form keeps every field',
+    );
+
+    await noJsContext.close();
   }
 
   /* The lobby is the only place that lists the documents. */
