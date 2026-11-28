@@ -73,6 +73,10 @@ export const CONTACT_DELIVERY = {
   endpoint: ${quote(accessKey ? ENDPOINT : '')},
   accessKey: ${quote(accessKey)},
   provider: 'Web3Forms',
+  /* Web3Forms' published free-plan hCaptcha site key. It is not a per-site
+     secret: the same key is served by their zero-config client script, and
+     their server verifies the token. */
+  captchaSiteKey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2',
   /* hCaptcha is enforced on this Web3Forms form, so a token is mandatory.
      Set this to false if the dashboard ever turns that check off. */
   captcha: ${accessKey ? 'true' : 'false'},

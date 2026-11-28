@@ -982,11 +982,21 @@ async function main() {
       const configured = /accessKey:\s*'[^']+'/.test(deliverySource);
       const provider = /provider:\s*'([^']+)'/.exec(deliverySource)?.[1] ?? 'Web3Forms';
 
+      /* The widget renders into the page after its third-party script has
+         loaded; checking before it does would call a working mount a failure. */
+      if (configured) {
+        await page
+          .waitForSelector('[data-captcha-ready="true"]', { timeout: 15000 })
+          .catch(() => {});
+      }
+
       const captchaHost = await page.$('[data-captcha-host]');
       const captcha = captchaHost
         ? await captchaHost.evaluate((element) => ({
             hidden: element.hasAttribute('hidden'),
-            widget: element.querySelector('.h-captcha') !== null,
+            /* The explicit hCaptcha render injects an iframe; there is no
+               `.h-captcha` element in this implementation. */
+            widget: element.querySelector('iframe') !== null,
           }))
         : null;
 

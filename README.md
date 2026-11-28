@@ -148,6 +148,20 @@ before every `npm start` and `npm run build` and writes `src/app/contact/contact
 generated module is gitignored, so the key is assembled at build time rather than written into the
 page by hand, and it travels in the contact chunk rather than the home bundle.
 
+Delivery is the same mechanism as the reference site's public contact and support pages:
+
+- `Web3FormsService` owns the endpoint and the key. It posts `FormData` with `fetch` (the browser
+  writes the multipart boundary), and a submission counts as sent only when the response is both
+  HTTP-successful **and** carries `success: true`. A 200 page that is not Web3Forms' success object
+  is a refusal, not a delivery — that is what stops the page saying "sent" when nothing was sent.
+- `ContactService` maps the visitor's fields onto the reserved names (`subject`, `from_name`,
+  `email`, `message`, `h-captcha-response`). The service's own refusal wording is shown to the
+  visitor instead of a generic apology.
+- The **hCaptcha** widget is rendered explicitly against Web3Forms' published site key, and its
+  token is **optional**: a widget a privacy extension or an offline device blocks must not make the
+  form permanently unsendable. The form submits anyway; if Web3Forms insists on a token it refuses
+  the message and the form says "tick the box and send again", which is better than a dead end.
+
 Precedence, highest first: `WEB3FORMS_ACCESS_KEY` in the process environment (CI, and the Cloudflare
 Pages project variable), then `.env.local` (a developer's gitignored override), then `.env`. CI still
 passes the repository secret when one is set, but a plain `npm ci && npm run build` produces a
@@ -160,13 +174,12 @@ browser receives it. A Web3Forms access key is designed for that — it can only
 that owns it — but it should not be treated as a credential, and the privacy policy names Web3Forms
 as a processor (that paragraph is in `public/privacy/index.html`).
 
-The form also carries **hCaptcha**, because this Web3Forms form requires a token with every
-submission. The component mounts it through Web3Forms' zero-config client script, so a visitor with
-JavaScript off loads no third-party script at all — they post through `mailto:`. It is the contact
-page's only third-party dependency; the audit allows its hosts on `/contact/` and nowhere else. The
-home page separately loads the disclosed Google tag (see Analytics below). Turning the check off in
-the Web3Forms dashboard means changing the `captcha` value `tools/contact-config.cjs` writes to
-`false`; a token sent to a form that no longer checks it is harmless.
+A visitor with JavaScript off loads no third-party script at all — they post through `mailto:`. The
+hCaptcha widget is the contact page's only third-party dependency; the audit allows its hosts on
+`/contact/` and nowhere else. The home page separately loads the disclosed Google tag (see Analytics
+below). Turning the spam check off in the Web3Forms dashboard means changing the `captcha` value
+`tools/contact-config.cjs` writes to `false`; a token sent to a form that no longer checks it is
+harmless.
 
 ---
 
