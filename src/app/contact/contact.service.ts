@@ -1,8 +1,6 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { inject, Service } from '@angular/core';
 
-import { CONTACT_DELIVERY } from './contact-delivery';
+import { Web3FormsService } from './web3forms.service';
 
 /** What the visitor typed, already validated by the form. */
 export interface ContactMessage {
@@ -12,72 +10,42 @@ export interface ContactMessage {
   message: string;
 }
 
-/** Web3Forms' documented answer: `{ success, message }`. */
-interface SubmissionResponse {
-  success?: boolean;
-  message?: string;
-}
-
 /**
- * Sends one contact message to Web3Forms.
+ * Delivers one contact message through Web3Forms.
  *
- * The service is provided by the contact route rather than at the root, and it
- * is deliberately the only place that knows the access key: the key is imported
- * from the generated `contact-delivery.ts`, so it ends up in the contact
- * route's chunk and never in the home page's bundle.
- *
- * The request is `multipart/form-data` built with `FormData`, which is the shape
- * Web3Forms documents and the shape its spam trap expects. Setting the
- * `Content-Type` by hand would omit the boundary and the request would be
- * refused, so the header is left to the browser.
+ * The transport lives in {@link Web3FormsService}, which owns the endpoint and
+ * the access key; this class only maps the visitor's fields onto the reserved
+ * Web3Forms names. `email` is what Web3Forms uses as the reply-to address, so a
+ * reply goes to the visitor.
  */
-@Injectable()
+@Service()
 export class ContactService {
-  private readonly http = inject(HttpClient);
+  private readonly web3Forms = inject(Web3FormsService);
 
-  /** Whether a key is configured; without one the form opens a mail app instead. */
-  readonly configured = Boolean(CONTACT_DELIVERY.endpoint && CONTACT_DELIVERY.accessKey);
-
-  /** The service that will carry the message, named in the note under the button. */
-  readonly provider = CONTACT_DELIVERY.provider;
-
-  /** Whether the service requires an hCaptcha token with every submission. */
-  readonly captcha = CONTACT_DELIVERY.captcha;
+  readonly configured = this.web3Forms.configured;
+  readonly provider = this.web3Forms.provider;
+  readonly captcha = this.web3Forms.captcha;
 
   /**
-   * Posts one message and resolves when the service has accepted it.
+   * Sends one message and resolves only when Web3Forms accepted it.
    *
-   * A refused submission is an error, not a successful response with a flag:
-   * the caller only has to handle one failure path. Web3Forms answers a refusal
-   * with an HTTP error and, for some configuration problems, an HTML page
-   * instead of JSON, so nothing here depends on the body's shape.
+   * The captcha token is optional here on purpose: the endpoint is what decides
+   * whether it needs one. A missing token becomes the service's own refusal,
+   * which the form turns into "tick the box and send again".
    */
-  async send(message: ContactMessage, captchaToken: string): Promise<void> {
-    const body = new FormData();
+  async send(message: ContactMessage, captchaToken: string | null): Promise<void> {
+    const fields: Record<string, string> = {
+      subject: 'New message from DeepWork',
+      /* Web3Forms uses this as the sender name on the notification. */
+      from_name: message.name.trim(),
+      /* Web3Forms uses this as the reply-to address. */
+      email: message.email.trim(),
+      message: message.message.trim(),
+    };
 
-    /* Web3Forms routes the message by this key. It is public by design — it can
-       only deliver to the inbox that owns it — and is injected at build time. */
-    body.append('access_key', CONTACT_DELIVERY.accessKey);
-    body.append('name', message.name);
-    /* Web3Forms replies to `email` by default, so a reply goes to the visitor. */
-    body.append('email', message.email);
-    body.append('subject', `DeepWork — ${message.topic}`);
-    body.append('topic', message.topic);
-    body.append('message', message.message);
-    body.append('from_name', 'DeepWork contact form');
-    /* The service's own honeypot. Empty is the only truthful value: a person
-       cannot fill a field the page never shows them. */
-    body.append('botcheck', '');
+    if (message.topic) fields['topic'] = message.topic;
+    if (captchaToken) fields['h-captcha-response'] = captchaToken;
 
-    if (CONTACT_DELIVERY.captcha) body.append('h-captcha-response', captchaToken);
-
-    const response = await firstValueFrom(
-      this.http.post<SubmissionResponse>(CONTACT_DELIVERY.endpoint, body),
-    );
-
-    /* A 200 with `success: false` is still a refusal, so both are checked. */
-    if (response?.success === false) {
-      throw new Error(response.message || 'The form service refused the message.');
-    }
+    await this.web3Forms.send(fields);
   }
 }

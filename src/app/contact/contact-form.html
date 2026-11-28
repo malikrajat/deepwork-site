@@ -74,8 +74,8 @@
   </div>
 
   @if (captchaRequired) {
-    <div class="form__captcha" data-captcha-host [hidden]="!captchaReady()">
-      <div class="h-captcha" data-captcha="true"></div>
+    <div class="form__captcha">
+      <dw-hcaptcha />
     </div>
   }
 

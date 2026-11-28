@@ -1,4 +1,3 @@
-import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
@@ -8,11 +7,16 @@ import { appConfig } from './app/app.config';
  * Which page this is.
  *
  * The site has two surfaces and they load separately. `/` is the product page,
- * bootstrapped from `App`; `/contact/` is a prerendered document whose form is
- * the `ContactForm` component, mounted on the `[data-contact-root]` element the
- * static form occupies. Neither page downloads the other's code: both roots are
+ * bootstrapped from `App`; `/contact/` is a static document whose form is the
+ * `ContactForm` component, mounted on the `[data-contact-root]` element the
+ * form occupies. Neither page downloads the other's code: both roots are
  * imported on demand, so the contact bundle never reaches the product page and
  * the product page's sections never reach the contact page.
+ *
+ * The contact surface needs no HTTP client: its Web3Forms transport uses
+ * `fetch`, exactly like the reference site's contact and support forms. That
+ * keeps the contact chunk to the form, the captcha widget and the delivery
+ * service.
  *
  * There is no router, and this is why: a router costs about 118 kB of JavaScript
  * on every page, and the contact route would have put the product page over its
@@ -30,11 +34,7 @@ if (contactRoot) {
       contactRoot.replaceChildren();
 
       return bootstrapApplication(ContactForm, {
-        providers: [
-          provideBrowserGlobalErrorListeners(),
-          provideZonelessChangeDetection(),
-          provideHttpClient(withFetch()),
-        ],
+        providers: [provideBrowserGlobalErrorListeners(), provideZonelessChangeDetection()],
       });
     })
     .catch((error) => {

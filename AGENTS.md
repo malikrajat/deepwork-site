@@ -97,10 +97,13 @@ thing that still needs scripting is the theme — without it the page stays dark
   is `ContactForm` (`src/app/contact/`), mounted by `src/main.ts` on `[data-contact-root]` once the
   lazy chunk arrives, and it replaces the static form only then. The static form keeps a working
   `action="mailto:…"` for JavaScript-off visitors, and `tools/contact-script.cjs` points the page at
-  the hashed Angular entry after a build. Delivery is Web3Forms: the key comes from `.env` through
-  `tools/contact-config.cjs`, which writes the gitignored `contact-delivery.ts`, and the component
-  mounts the hCaptcha widget the service requires. Never invent an endpoint, and if one is set,
-  name the processor in the privacy policy.
+  the hashed Angular entry after a build. Delivery uses the same mechanism as the reference site's
+  public contact and support forms: `Web3FormsService` posts `FormData` with `fetch` and treats a
+  submission as sent only on `success: true`; `ContactService` maps the fields; the hCaptcha widget
+  is rendered explicitly and its token is optional (a blocked captcha must not make the form
+  unsendable). The key comes from `.env` through `tools/contact-config.cjs`, which writes the
+  gitignored `contact-delivery.ts`, and the endpoint/key are never repeated in component code. Never
+  invent an endpoint, and if one is set, name the processor in the privacy policy.
 - **No lazy loading, no `@defer`.** A visitor scrolls the whole page; a section that pops in late
   is worse than one in the first paint.
 - **One global stylesheet, no component `styles`.** Component styles are injected at runtime;
