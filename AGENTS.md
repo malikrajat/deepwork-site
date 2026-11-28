@@ -84,15 +84,23 @@ thing that still needs scripting is the theme — without it the page stays dark
 - **No router.** One Angular page plus static documents and guides, so there is no SPA fallback to
   configure: the host serves `public/404.html` for an unknown path, which is a branded page rather
   than the app. On Cloudflare Pages that file is served whatever the missing path was — Pages does
-  not rewrite the address — so it must not assume it was reached from a link the site owns.
+  not rewrite the address — so it must not assume it was reached from a link the site owns. A router
+  for the site's two paths was measured at about 118 kB of JavaScript on every page; `src/main.ts`
+  decides which root to bootstrap instead. Do not add one without measuring the home page again.
 - **Four documents and eight guides, and they are static files.** `/privacy/`, `/cookies/`,
   `/terms/`, `/contact/`, `/about/` and `/guides/…` live in `public/` as self-contained HTML sharing
   `public/legal/legal.css` and `legal.js`, with real URLs and a 200 status. They are not routes
   because a legal notice has to read with JavaScript off, and because a route would be one more
   thing that can fail while the page still renders. The theme toggle uses the same
-  `deepwork-site-theme` key as the page; the documents send no pageview. The contact form is wired
-  to `data-endpoint` on the form and falls back to `mailto:` — never invent an endpoint, and if one
-  is set, name the processor in the privacy policy.
+  `deepwork-site-theme` key as the page; the documents send no pageview.
+- **The contact form is an Angular island on a static document.** The page is still HTML; its form
+  is `ContactForm` (`src/app/contact/`), mounted by `src/main.ts` on `[data-contact-root]` once the
+  lazy chunk arrives, and it replaces the static form only then. The static form keeps a working
+  `action="mailto:…"` for JavaScript-off visitors, and `tools/contact-script.cjs` points the page at
+  the hashed Angular entry after a build. Delivery is Web3Forms: the key comes from `.env` through
+  `tools/contact-config.cjs`, which writes the gitignored `contact-delivery.ts`, and the component
+  mounts the hCaptcha widget the service requires. Never invent an endpoint, and if one is set,
+  name the processor in the privacy policy.
 - **No lazy loading, no `@defer`.** A visitor scrolls the whole page; a section that pops in late
   is worse than one in the first paint.
 - **One global stylesheet, no component `styles`.** Component styles are injected at runtime;

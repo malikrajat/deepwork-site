@@ -96,13 +96,12 @@ export const SUPPORT_URL = `mailto:${SITE.supportEmail}`;
 /**
  * The documents that sit beside the page, and where they live.
  *
- * They are static files in `public/`, not routes, and that is a consequence of
- * this site's two constraints rather than a preference: there is no router, and
- * GitHub Pages answers an unknown path with the 404 page *and a 404 status*, so
- * a privacy policy reached as a client route would be served as "not found".
- * The files also have to be readable with JavaScript disabled — a legal notice
- * behind a bundle is not a notice. `tools/verify-site.cjs` loads all of them and
- * follows every link on them.
+ * The privacy policy, the terms and the contact page are static files in
+ * `public/`: a legal notice has to be readable with JavaScript disabled, and a
+ * notice behind a bundle is not a notice. The contact form is the one piece of
+ * them that is interactive, so it is an Angular component mounted on the
+ * static page (`src/app/contact/`) — while the document keeps a working
+ * `mailto:` form for the visitor whose bundle never arrives.
  */
 export const PRIVACY_URL = '/privacy/';
 export const TERMS_URL = '/terms/';
@@ -116,6 +115,16 @@ export const CONTACT_PAGE_URL = '/contact/';
  * without the policy changing is worse than no date at all.
  */
 export const LEGAL_UPDATED = '2026-11-17';
+
+/**
+ * The day the contact page was last edited.
+ *
+ * It is a separate date on purpose. The page became an Angular route and its
+ * form was rewritten on this day; the privacy policy did not change, because
+ * what happens to a message did not change. A single shared date would make one
+ * of the two pages claim an edit that never happened.
+ */
+export const CONTACT_UPDATED = '2026-11-28';
 
 /**
  * The advertising that keeps the domain paid for.

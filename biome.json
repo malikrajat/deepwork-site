@@ -4,6 +4,7 @@
   "files": {
     "includes": [
       "src/**/*.ts",
+      "!src/app/contact/contact-delivery.ts",
       "tools/**/*.cjs",
       "*.json",
       "!package-lock.json",

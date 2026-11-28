@@ -123,38 +123,50 @@ routes, and that is a consequence of two constraints rather than a preference:
   construction, and now true of the front page as well, because the build prerenders it.
 
 Each is a self-contained document sharing `public/legal/legal.css` and `public/legal/legal.js` —
-the theme toggle, the copy-address button, the cookie-settings control and the contact form. They
-read the same `deepwork-site-theme` key as the page, so a theme chosen on one applies to the other,
-and they send **no** pageview: the visit counter is on the front page and the web app only.
+the theme toggle, the copy-address button and the cookie-settings control. They read the same
+`deepwork-site-theme` key as the page, so a theme chosen on one applies to the other, and they send
+**no** pageview: the visit counter is on the front page and the web app only.
 `tools/verify-site.cjs` loads all four, follows every link on them, and asserts that the date
-printed on each matches `LEGAL_UPDATED` in `core/site.ts`.
+printed on each matches `LEGAL_UPDATED` in `core/site.ts` — or `CONTACT_UPDATED` for the one page
+edited on its own.
 
-The contact form posts to **Web3Forms**, which forwards the message to
-`contact@rajatmalik.dev`. `WEB3FORMS_ACCESS_KEY` lives in the tracked **`.env`**, and
-`tools/contact-config.cjs` reads it before every `npm start` and `npm run build` and writes
-`public/contact/config.js` — the generated file is gitignored, so the key is assembled at build
-time rather than written into the page by hand.
+### The contact form is an Angular island
+
+The contact page is the exception among the documents: its form is interactive, so it is the one
+piece of the site outside `/` written in Angular. The page itself stays a static document; when the
+bundle arrives, `src/main.ts` mounts `ContactForm` on the form's container and replaces the markup.
+Until then — and for a visitor with JavaScript off, or whose chunk fails — the document's own
+`action="mailto:…"` form is what sends, addressed to the same inbox.
+
+That choice keeps two costs off the product page: no router (a routing table costs about 118 kB of
+JavaScript on every page for two paths), and no contact code in `index.html`. `/contact/` loads the
+Angular runtime, `@angular/forms` and the form's chunk; `/` loads none of it.
+
+The form posts to **Web3Forms**, which forwards the message to `contact@rajatmalik.dev`.
+`WEB3FORMS_ACCESS_KEY` lives in the tracked **`.env`**, and `tools/contact-config.cjs` reads it
+before every `npm start` and `npm run build` and writes `src/app/contact/contact-delivery.ts` — the
+generated module is gitignored, so the key is assembled at build time rather than written into the
+page by hand, and it travels in the contact chunk rather than the home bundle.
 
 Precedence, highest first: `WEB3FORMS_ACCESS_KEY` in the process environment (CI, and the Cloudflare
 Pages project variable), then `.env.local` (a developer's gitignored override), then `.env`. CI still
 passes the repository secret when one is set, but a plain `npm ci && npm run build` produces a
 working form without it, because `.env` is part of the checkout.
 
-With no key configured at all, `config.js` is still written with an empty one, `legal.js` leaves the
-form alone, and the markup's own `action="mailto:…"` takes over — so the page still works, it just
-opens the visitor's mail app. Note that a static site cannot keep this key secret from a visitor:
-the browser receives it. A Web3Forms access key is designed for that — it can only deliver to the
-inbox that owns it — but it should not be treated as a credential, and the privacy policy names
-Web3Forms as a processor (that paragraph is in `public/privacy/index.html`).
+With no key configured at all, the generated module carries an empty one, the component skips the
+captcha and opens the visitor's mail app on submit, and the static form's `action="mailto:…"` still
+works without JavaScript. Note that a static site cannot keep this key secret from a visitor: the
+browser receives it. A Web3Forms access key is designed for that — it can only deliver to the inbox
+that owns it — but it should not be treated as a credential, and the privacy policy names Web3Forms
+as a processor (that paragraph is in `public/privacy/index.html`).
 
 The form also carries **hCaptcha**, because this Web3Forms form requires a token with every
-submission. It is mounted by `legal.js` through Web3Forms' zero-config client script, so a visitor
-with JavaScript off loads no third-party script at all — they post through `mailto:`. It is the
-contact page's only third-party dependency; the audit allows its hosts on `/contact/` and nowhere
-else. The home page separately loads the disclosed Google tag (see Analytics below).
-Turning the check off in the Web3Forms dashboard means setting `captcha: false` in
-`tools/contact-config.cjs`, or leaving it on: a token sent to a form that no longer checks it is
-harmless.
+submission. The component mounts it through Web3Forms' zero-config client script, so a visitor with
+JavaScript off loads no third-party script at all — they post through `mailto:`. It is the contact
+page's only third-party dependency; the audit allows its hosts on `/contact/` and nowhere else. The
+home page separately loads the disclosed Google tag (see Analytics below). Turning the check off in
+the Web3Forms dashboard means changing the `captcha` value `tools/contact-config.cjs` writes to
+`false`; a token sent to a form that no longer checks it is harmless.
 
 ---
 

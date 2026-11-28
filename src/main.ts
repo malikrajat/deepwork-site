@@ -1,10 +1,51 @@
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
-import { App } from './app/app';
 import { appConfig } from './app/app.config';
 
-bootstrapApplication(App, appConfig).catch((err) => {
-  // Nothing here is allowed to fail silently: a site that comes up blank is
-  // worse than one that says why.
-  console.error('DeepWork site failed to start', err);
-});
+/**
+ * Which page this is.
+ *
+ * The site has two surfaces and they load separately. `/` is the product page,
+ * bootstrapped from `App`; `/contact/` is a prerendered document whose form is
+ * the `ContactForm` component, mounted on the `[data-contact-root]` element the
+ * static form occupies. Neither page downloads the other's code: both roots are
+ * imported on demand, so the contact bundle never reaches the product page and
+ * the product page's sections never reach the contact page.
+ *
+ * There is no router, and this is why: a router costs about 118 kB of JavaScript
+ * on every page, and the contact route would have put the product page over its
+ * bundle budget. Two paths do not need a routing table; they need a decision,
+ * which is this one.
+ */
+const contactRoot = document.querySelector('[data-contact-root]');
+
+if (contactRoot) {
+  import('./app/contact/contact-form')
+    .then(({ ContactForm }) => {
+      /* The component replaces the static form only once it has loaded. If the
+         chunk fails, the `mailto:` form the document already has is still
+         there — which is the behaviour a visitor with no JavaScript gets. */
+      contactRoot.replaceChildren();
+
+      return bootstrapApplication(ContactForm, {
+        providers: [
+          provideBrowserGlobalErrorListeners(),
+          provideZonelessChangeDetection(),
+          provideHttpClient(withFetch()),
+        ],
+      });
+    })
+    .catch((error) => {
+      console.error('DeepWork contact form failed to start', error);
+    });
+} else {
+  import('./app/app')
+    .then(({ App }) => bootstrapApplication(App, appConfig))
+    .catch((error) => {
+      // Nothing here is allowed to fail silently: a site that comes up blank is
+      // worse than one that says why.
+      console.error('DeepWork site failed to start', error);
+    });
+}

@@ -1,0 +1,7 @@
+# Build output and caches are generated, not authored. Formatting them was
+# harmless but wrong twice over: `npm run format` rewrote the built pages, and
+# `npm run format:check` failed after any build because a minified `index.html`
+# is not Prettier's idea of formatted HTML.
+dist/
+.angular/
+node_modules/
