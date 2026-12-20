@@ -7,10 +7,10 @@ import { METRICS } from '../core/site';
 /**
  * Insights.
  *
- * The analysis is an offline AI layer: it runs on the visitor's own machine,
- * reads the user's sessions, tasks, habits and journal entries, and turns them
- * into plain-language readings. Nothing is uploaded and there is no remote
- * model in the loop, which is why the section leads with "on your machine".
+ * The analysis is deterministic local arithmetic over the visitor's own records:
+ * rule-based sentences and totals computed on the machine from sessions, tasks,
+ * habits and journal entries. Nothing is uploaded, no model is in the loop, and
+ * the same records always produce the same reading.
  */
 @Component({
   selector: 'dw-insights',
@@ -24,7 +24,7 @@ export class Insights {
     src: 'screenshots/analytics-dark.webp',
     width: 1440,
     height: 900,
-    alt: 'The DeepWork Analytics page: key figures with trends, a 12-week focus heatmap, focus by hour and by weekday, task flow, habit consistency and journalling charts.',
+    alt: 'The DeepWork Analytics page: focus and task trend tiles, habit consistency and journalling figures, a What the numbers say list of plain-language readings, and the 12-week focus consistency heatmap below.',
   };
 
   /** Real readings of the kind the app writes — phrased as the app phrases them. */

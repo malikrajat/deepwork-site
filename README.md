@@ -1,7 +1,8 @@
 # DeepWork — the website
 
-The product site for **DeepWork**, a free focus timer, task manager and habit tracker that keeps
-its data on your own machine.
+The product site for **DeepWork**, a free focus timer, task manager, goal planner and offline
+voice studio that keeps its data on your own machine — completely private, completely offline, no
+account, no card, nothing to cancel.
 
 **This repository contains the website only.** The application lives at
 [malikrajat/deepwork](https://github.com/malikrajat/deepwork), and nothing here modifies it: this
@@ -52,7 +53,7 @@ Everything else:
 npm run format            # Biome over TS/JSON/scripts, then Prettier over HTML/CSS
 npm run format:check      # what CI runs
 npm run lint              # Biome lint
-npm run audit             # drive the BUILT site in a browser and assert 500 things
+npm run audit             # drive the BUILT site in a browser and assert 510 checks
 npm run llms              # regenerate public/llms-full.txt from the rendered page
 npm run shots             # re-capture the app screenshots
 npm run og                # regenerate the social preview card
@@ -68,43 +69,48 @@ npx playwright install chromium
 
 ## What is on the page
 
-Twenty-five sections, in the order they are argued. The `id` is the anchor.
+Twenty-nine sections, in the order they are argued. The `id` is the anchor.
 
 | #   | `id`          | Section                                                      |
 | --- | ------------- | ------------------------------------------------------------ |
-| 1   | —             | Hero — what it is, what it costs, where the data goes         |
+| 1   | —             | Hero — the promise keywords, what it is, where the data goes  |
 | 2   | `product`     | The product — the real window, with the parts named           |
-| 3   | `whats-new`   | New in 3.0 — the headlines, then release by release           |
-| 4   | `beyond`      | More than a Pomodoro — the surfaces the app has               |
-| 5   | `focus`       | Focus sessions — the timer, the alerts, the tones             |
-| 6   | `planner`     | Day planner — tasks laid onto focus blocks                    |
-| 7   | `tasks`       | Tasks — the board, quick add, recurrence, import and export   |
-| 8   | `matrix`      | Eisenhower matrix — Q1 to Q4, and the space coming back       |
-| 9   | `time`        | Time by Task — the work the hours actually went to            |
-| 10  | `habits`      | Habits and journal                                            |
-| 11  | `hydration`   | The water reminder                                            |
-| 12  | `insights`    | Insights — ten real charts, and the readings beside them      |
-| 13  | `reminders`   | Standing reminders — the reminder that does not give up       |
-| 14  | `your-data`   | Your data — local SQLite, backups, the visit counter          |
-| 15  | `desktop`     | The desktop app — tray, always-on-top, the mini widget        |
-| 16  | `quiet`       | Quiet controls and answerable alerts                          |
-| 17  | `devices`     | Every screen — layouts, touch, keyboard, install modes        |
-| 18  | `how`         | How it works — four steps                                     |
-| 19  | `learn`       | **Learn the method** — what a Pomodoro is, how to plan a day  |
-| 20  | `guides`      | **Guides** — the eight written pages, and the way in          |
-| 21  | `about`       | About the maker — the person, the day job, the open source    |
-| 22  | `why`         | Why DeepWork — the strengths                                 |
-| 23  | `compare`     | How it compares — ten moments, one honest table               |
-| 24  | `get-started` | Get started — browser, desktop, install as an app             |
-| 25  | `faq`         | Common questions                                              |
-| 26  | —             | Footer                                                        |
+| 3   | `promise`     | The DeepWork promise — completely private and offline story   |
+| 4   | `whats-new`   | New in 7.1 — the headline areas, then release by release      |
+| 5   | `beyond`      | More than a Pomodoro — the surfaces the app has               |
+| 6   | `focus`       | Focus sessions — the timer, the alerts, the tones             |
+| 7   | `planner`     | Day planner — tasks laid onto focus blocks                    |
+| 8   | `tasks`       | Tasks — the board, quick add, recurrence, import and export   |
+| 9   | `matrix`      | Eisenhower matrix — Q1 to Q4, the space and the all-folded view |
+| 10  | `time`        | Time by Task — the work the hours actually went to            |
+| 11  | `goals`       | Goals, Breakdown & schedule and the daily task breakdown      |
+| 12  | `progress`    | Progress & adaptive rescheduling                              |
+| 13  | `voice`       | Offline voice, language and the privacy boundary              |
+| 14  | `habits`      | Habits and journal                                            |
+| 15  | `hydration`   | Hydration and stand-and-walk reminders                        |
+| 16  | `insights`    | Insights — ten real charts, and the deterministic readings    |
+| 17  | `reminders`   | Standing reminders — the reminder that does not give up       |
+| 18  | `your-data`   | Your data — local SQLite, voice privacy, backups, counters    |
+| 19  | `desktop`     | The desktop app — tray, always-on-top, the mini widget        |
+| 20  | `quiet`       | Quiet controls and answerable alerts                          |
+| 21  | `devices`     | Every screen — layouts, touch, keyboard, install modes        |
+| 22  | `how`         | How it works — four steps                                     |
+| 23  | `learn`       | **Learn the method** — what a Pomodoro is, how to plan a day  |
+| 24  | `guides`      | **Guides** — the eight written pages, and the way in          |
+| 25  | `about`       | About the maker — the person, the day job, the open source    |
+| 26  | `why`         | Why DeepWork — the strengths                                 |
+| 27  | `compare`     | How it compares — everyday moments, one honest table          |
+| 28  | `get-started` | Get started — browser, desktop, install as an app             |
+| 29  | `faq`         | Common questions                                              |
+| 30  | —             | Footer                                                        |
 
-Section 19 is the one that introduces the method. Section 20 is the bridge to the eight standalone
+Section 23 is the one that introduces the method. Section 24 is the bridge to the eight standalone
 guides under `/guides/`, which are the pages that earn search traffic rather than describe a
 product: everything else answers "what does DeepWork do?", while the guides answer "what is the
 Pomodoro Technique?", "how long should a session be?" and "where should my data live?" — questions
-somebody types into a search engine *before* they have heard of this app. Sections 3, 9, 13 and 16
-are the 3.0 story: what changed, the new report, the new reminder and the new quiet controls.
+somebody types into a search engine *before* they have heard of this app. Sections 3–4 and 11–13
+are the 7.1 story: the promise keywords, what changed since 3.0, Goals with Breakdown & schedule,
+Progress & adaptive rescheduling, and offline voice with three interface languages.
 
 Section 21 is the only one about a person. The biography is the author's own, read from his
 portfolio and checked against his public GitHub and npm profiles, and it carries no availability
@@ -478,13 +484,13 @@ and asserts 500 specific things:
 
 - crawler files exist and say the right things, and no invented rating is claimed;
 - the built `index.html` is not an empty shell, and a browser with **JavaScript disabled** renders
-  the one `h1`, the 24 sections, the 22 screenshots and the product claims — the check that a
+  the one `h1`, all 29 sections, the 25 screenshots and the product claims — the check that a
   prerendered page is present in the HTML but hidden by CSS would fail;
 - content is not left hidden waiting for a scroll reveal, at reduced motion and after real input
   scrolling, at ten widths;
 - no horizontal overflow at any of those widths, with the offending element named when there is one;
 - no console or page errors, exactly one `h1`, a heading for every section, every anchor resolves;
-- all 21 screenshots actually load;
+- all 25 screenshots actually load;
 - the theme toggle flips the document and the FAQ opens without scripting;
 - the home page's third-party requests are confined to the disclosed Google tag hosts, so a second
   tracker fails rather than shipping quietly;

@@ -1,6 +1,6 @@
 {
   "name": "deepwork-site",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The product website for DeepWork — a free, local-first focus timer, task manager and habit tracker that keeps your data on your own machine.",
   "private": true,
   "packageManager": "npm@11.12.1",

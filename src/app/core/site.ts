@@ -2,11 +2,12 @@
  * Every fact this site states about DeepWork, in one place.
  *
  * The rule this file exists to enforce: **nothing here is invented**. Each entry
- * was read out of the DeepWork repository at version 3.0.0 — the timer defaults
- * from `settings.model.ts`, the water ranges from `water.constants.ts`, the
- * export columns from the README and `task-export.service.ts`, and so on. If a
- * number on this site disagrees with the app, the app is right and this file is
- * the bug.
+ * was read out of the DeepWork repository at version 7.1.1 — the timer defaults
+ * from `settings.model.ts`, the water and movement ranges from
+ * `water.constants.ts` / `movement.constants.ts`, the alert answers from
+ * `notification.service.ts`, the goal, breakdown, progress and voice rules from
+ * specs 018–023, and so on. If a number on this site disagrees with the app, the
+ * app is right and this file is the bug.
  *
  * There are deliberately no user counts, download figures, star counts, ratings
  * or testimonials anywhere in this file, because the project publishes none and
@@ -23,7 +24,7 @@ export const SITE = {
    * site as a fact about the build being described, and it is also in the
    * `SoftwareApplication` structured data in `index.html`.
    */
-  version: '3.0.0',
+  version: '7.1.1',
   /** The browser build — the same app, with nothing to install. */
   webAppUrl: 'https://app.deepwork.rajatmalik.dev/',
   repoUrl: 'https://github.com/malikrajat/deepwork',
@@ -114,7 +115,7 @@ export const CONTACT_PAGE_URL = '/contact/';
  * with this constant — a privacy policy whose "last updated" line changes
  * without the policy changing is worse than no date at all.
  */
-export const LEGAL_UPDATED = '2026-11-17';
+export const LEGAL_UPDATED = '2026-12-20';
 
 /**
  * The day the contact page was last edited.
@@ -124,7 +125,7 @@ export const LEGAL_UPDATED = '2026-11-17';
  * what happens to a message did not change. A single shared date would make one
  * of the two pages claim an edit that never happened.
  */
-export const CONTACT_UPDATED = '2026-11-28';
+export const CONTACT_UPDATED = '2026-12-20';
 
 /**
  * The advertising that keeps the domain paid for.
@@ -258,14 +259,81 @@ export interface NavLink {
  */
 export const NAV_LINKS: readonly NavLink[] = [
   { id: 'whats-new', label: "What's new" },
+  { id: 'goals', label: 'Goals' },
+  { id: 'progress', label: 'Progress' },
+  { id: 'voice', label: 'Voice' },
   { id: 'focus', label: 'Focus' },
-  { id: 'planner', label: 'Planner' },
   { id: 'tasks', label: 'Tasks' },
-  { id: 'time', label: 'Time by Task' },
-  { id: 'reminders', label: 'Reminders' },
+  { id: 'your-data', label: 'Private' },
   { id: 'compare', label: 'Compare' },
-  { id: 'about', label: 'About' },
   { id: 'get-started', label: 'Get started' },
+];
+
+/**
+ * The promise, as keywords first and then as the reasoning behind them.
+ *
+ * The short list sits in the hero; the full list and the cards drive the
+ * promise section. They are one phrase each, all traceable to behaviour the
+ * application repository implements or to a limit it states plainly.
+ */
+export const HERO_KEYWORDS: readonly string[] = [
+  'Completely private',
+  'Completely offline',
+  'Secure by subtraction',
+  'Your data, your machine',
+  'No account',
+  'No card',
+  'Nothing to cancel',
+  'No cloud',
+];
+
+export const PROMISE_KEYWORDS: readonly string[] = [
+  ...HERO_KEYWORDS,
+  'No subscription',
+  'No tracking',
+  'No telemetry on the desktop',
+  'Free forever',
+  'MIT open source',
+  'Yours to keep',
+];
+
+export interface PromiseCard {
+  glyph: string;
+  title: string;
+  body: string;
+}
+
+export const PROMISE_CARDS: readonly PromiseCard[] = [
+  {
+    glyph: '⛁',
+    title: 'Your data, your machine',
+    body: 'A local SQLite database on the desktop, or this browser’s own storage on the web. Every launch copies the database and its write-ahead log into a backups folder before migrations run, and a damaged file stops startup instead of being replaced by an empty one. Export everything as one JSON file, or tasks as CSV; your records never depend on a server staying up.',
+  },
+  {
+    glyph: '⌀',
+    title: 'No account. No card. Nothing.',
+    body: 'No sign-up, no sign-in, no email address to hand over, no payment details, no trial, no subscription to cancel and no upsell. DeepWork is free and MIT-licensed — the whole application, not a cut-down tier.',
+  },
+  {
+    glyph: '⇣',
+    title: 'Completely offline',
+    body: 'The desktop app works with the network off: fonts, alert tones, the SQLite database, the analysis, the bundled speech model and the English, German and French interface packs all travel with it. The browser build registers a service worker so it keeps working after the first visit; field microphones in a browser tab use the browser’s own speech engine.',
+  },
+  {
+    glyph: '◈',
+    title: 'Completely private',
+    body: 'The “Offline AI” readings are deterministic rules and totals computed from your own rows — no model, no cloud, the same records and the same reading every time. The desktop app has no telemetry on your work. Voice audio stays in memory, optional temporary cache files are encrypted with XChaCha20 and pruned by TTL, and nothing is uploaded.',
+  },
+  {
+    glyph: '⛨',
+    title: 'Secure by subtraction',
+    body: 'No DeepWork server, no account system, no cloud sync and no cloud model: there is no backend to breach and no password to leak. The desktop app makes only a public GitHub release check, an installer download you press and links you open — and, only if you deliberately send a message from its Contact page, Web3Forms and hCaptcha. Release builds have no web inspector, only http, https and mailto links open, and one instance runs at a time.',
+  },
+  {
+    glyph: '⌘',
+    title: 'Open source, yours to keep',
+    body: 'The whole application is on GitHub under the MIT licence — read it, change it, ship your own version, including commercially. There is no lock-in, no licence server and no feature held back for a plan that does not exist.',
+  },
 ];
 
 export interface ReleaseNote {
@@ -276,94 +344,70 @@ export interface ReleaseNote {
 }
 
 /**
- * The changes since the site last described the app (2.0.17).
+ * The changes since the site last described the app (3.0.0).
  *
  * Kept here rather than in the section component because these are claims about
- * the product, and every one of them is a line in the application's
- * `CHANGELOG.md`: 2.0.18 through 2.0.22, the 3.0.0 entry, and the standing
- * reminders that are the newest arrival. The three headline features have their
- * own sections; this is everything else that changed a working day.
+ * the product, and every one of them is grounded in the application repository:
+ * the 3.1–3.6 changelog entries, the implemented goal, breakdown, daily
+ * breakdown, progress and voice specifications (018–022), the 7.0 voice and
+ * localisation work, and the 7.1 dictation fixes. The headline features have
+ * their own sections; this is everything else that changed a working day.
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
-    version: '3.0',
-    title: 'A tray menu for the work',
-    body: 'New task opens quick-add from wherever the app is, Settings brings the full window up on the right page, Pause offers 5, 10, 15 or 30 minutes, and the mute moved into a submenu of its own lengths.',
+    version: '7.1',
+    title: 'Dictation that waits for the phrase',
+    body: 'The desktop bundle ships the multilingual Whisper Small q5_1 model and always prefers it over an older model left by an upgrade, prefers the laptop’s built-in microphone array over communication headsets, and adds a manual Microphone selector on the Voice & language page. Each phrase is transcribed once when speech ends or Stop is pressed, so inference cannot interrupt the audio callback, and the floating overlay closes itself shortly after a dictation completes.',
   },
   {
-    version: '3.0',
-    title: 'A first launch that asks once',
-    body: 'One dialog offers to start DeepWork with the computer. Not now is an answer: it starts four or five quiet nudges a day, each with a Stop asking button, instead of asking the same question every launch.',
+    version: '7.0',
+    title: 'Goals, from the work you already recorded',
+    body: 'Goals reads tasks, focus sessions, journal notes, habits, planned blocks and optional pasted logs on this machine, ranks the top three suggested goals by urgency, leverage, alignment and timeline risk, cites the evidence behind each one, and turns them into structured goals with dates, cadence, milestones, parent links and live timeline checks. It calls no model and uploads nothing.',
   },
   {
-    version: '3.0',
-    title: 'A taskbar reminder that tells the truth',
-    body: 'Windows will not let an ordinary app pin itself. DeepWork asks the shell first; where the request would be refused, the button becomes Yes, show me and opens the app list where you can pin it.',
+    version: '7.0',
+    title: 'A breakdown and schedule for every goal',
+    body: 'Breakdown & schedule decomposes each goal into daily action blocks, multi-day blocks or milestones with finish-to-start dependencies, reserves one collision-free focus block per actionable item inside your planner window, and validates overlaps, dependencies and bounds on every render. Suggested plans can be tracked with one click.',
   },
   {
-    version: '3.0',
-    title: 'A matrix that gives its space back',
-    body: 'A folded quadrant becomes a one-line strip and the open quadrants reflow into the room. The dividers drag by mouse or arrow keys, and the split is remembered as a share of the board.',
+    version: '7.0',
+    title: 'Today, split into 25-minute steps',
+    body: 'The daily task breakdown orders today’s tasks and goal leaves by the Eisenhower matrix (Q1 to Q4), splits each objective into chunks of 25 minutes or less, reserves buffers and inserts a mandatory 5-minute break after 50 minutes of continuous focus. Every step carries [TODO] / [IN_PROGRESS] / [COMPLETED] chips, start and end times, a parent and session ID, and editable actual minutes.',
   },
   {
-    version: '3.0',
-    title: 'Settings that fill the screen',
-    body: 'Settings and About now pack as many 380–600 px cards as the window fits, with the reading measure kept inside each card, instead of a 560 px strip in the middle of a 1920 px monitor.',
+    version: '7.0',
+    title: 'Progress that notices a slipped week',
+    body: 'Progress & adaptive rescheduling rolls up completion, planned and actual time, weekly velocity, projections, charts and bottlenecks across goals, milestones, tasks and subtasks. Log a disruption with its dates and capacity and it proposes shifted milestones, re-placed sessions and task deadline changes while preserving completed work — and changes nothing until you apply it. Proactive check-ins, a tailored routine, productivity tips and a feedback loop are computed locally by deterministic rules.',
   },
   {
-    version: '3.0',
-    title: 'An app that knows how it is running',
-    body: 'The desktop app, an installed web app and a browser tab are three different surfaces. The install dialog explains the one route this browser actually has, and an installed web app is told what it cannot do.',
+    version: '7.0',
+    title: 'Offline voice and a language studio',
+    body: 'The desktop app runs Whisper.cpp in-process against the bundled multilingual Whisper Small model — no sidecar, no model download, no cloud fallback. Ctrl/Cmd+Shift+V opens a global overlay with waveform states, interim and translated previews and an On-device only badge; the Voice & language page adds a dictation pad, pipeline tester, custom vocabulary, spoken punctuation, hands-free task and goal creation, and a nine-language embedded dictionary translator. Temporary audio cache files are encrypted with XChaCha20 and pruned by TTL.',
   },
   {
-    version: '3.0',
-    title: 'Every question answerable where it is asked',
-    body: 'The startup, taskbar and water questions carry Yes and Not now on their desktop notification, and the completion alert carries Pause, Next, Resume and Hold up — so answering does not mean finding the window.',
+    version: '7.0',
+    title: 'Three offline interface languages',
+    body: 'English (en-US), German (de-DE) and French (fr-FR) ship as bundled locale packs with full key parity, reactive switching in Settings, OS-locale detection, Intl dates, times, numbers and calendar weeks, and localised window, tray and installer strings. No online translation API is called. Separately, the voice translator covers nine languages including Hindi, Japanese, Chinese and Arabic.',
   },
   {
-    version: '2.0.22',
-    title: 'A timeline that says what is running',
-    body: 'The session in progress is drawn inside the span it was booked for, and its own start and end times sit on the card instead of in a hover tooltip.',
+    version: '3.6',
+    title: 'An overview when every quadrant is folded',
+    body: 'Folding all four matrix quadrants gives the board its own overview: a summary tile for each quadrant with its count, description and next two tasks, one click to reopen a quadrant and an Open all action. Focus moves into the quadrant you reopen, and the tiles stack into one column on a phone. Task tooltips now appear only over the title, and the collapsed navigation rail is wide enough for its group labels without a sideways scrollbar.',
   },
   {
-    version: '2.0.22',
-    title: 'Today stays today',
-    body: 'Add to Today now carries the day it was set on. Yesterday’s starred work no longer follows you into this morning’s board, and a session started without a task is no longer filed against last week’s task.',
+    version: '3.4',
+    title: 'Quick jump and fewer clicks everywhere',
+    body: 'Every page shares the same header language, Ctrl/Cmd+K or Jump to anything searches destinations, actions and today’s open tasks from anywhere, and the sidebar is grouped into Overview, Plan, Review, Rituals and App. Tasks and Today gain Focus next, Calendar and Matrix gain Focus first, Habits gains Check in all and All / Still to do / At risk filters, Reminders gains one-tap times, Settings gains live search, Time by Task gains a share-of-focus bar, and Journal gains Write today.',
   },
   {
-    version: '2.0.21',
-    title: 'The database is protected like the only copy it is',
-    body: 'The file is checked read-only before it is opened; a database that is there and unreadable stops startup instead of being replaced by an empty one; and every launch copies it into a backups folder before migrations touch it.',
+    version: '3.3',
+    title: 'A dashboard built around the timer',
+    body: 'The Dashboard was rebuilt as a focus workspace: a page header, a calmer glass timer card, a live activity rail of today’s sessions, a session-cycle card, an insight row, a full-width day timeline and a wellbeing row. Ctrl/Cmd+K opens a command palette on the Dashboard, ? opens a shortcut panel (Space start or pause, S skip, R reset, F fullscreen, N next task, E edit the linked task, M mini widget), and status, focus and accessibility treatments now cover reduced motion, contrast and forced colors.',
   },
   {
-    version: '2.0.20',
-    title: 'Edit a task where you read it',
-    body: 'A pencil on every board and matrix card, an edit control in the calendar, and Edit task on the dashboard’s current-focus card all open the one task form with the task already in its fields.',
-  },
-  {
-    version: '2.0.20',
-    title: 'Add to the day you are looking at',
-    body: 'Today carries Add task, each date section has its own +, and every matrix quadrant has one that opens the form already in that quadrant.',
-  },
-  {
-    version: '2.0.20',
-    title: 'An update you can turn down for good',
-    body: 'The update card gained Skip this version — that release is never offered again — while closing it and Remind me later are a twelve-hour snooze, not a silent goodbye.',
-  },
-  {
-    version: '2.0.19',
-    title: 'Always on top now stays on top',
-    body: 'The flag is written straight to the window and read back from it, and a watcher re-asserts it when another application, a display change or a fullscreen window takes the spot away.',
-  },
-  {
-    version: '2.0.18',
-    title: 'A drink is 30 ml, and the reminder is on',
-    body: 'The water nudge is on by default and counts the smallest thing anyone would call a drink, so a day of sipping adds up honestly instead of a handful of guesses at half a litre each.',
-  },
-  {
-    version: '2.0.18',
-    title: 'A visitor count, said out loud',
-    body: 'The hosted web app counts visits with GoatCounter. It is off with one switch, never runs in the desktop build, and sends the page — never a task, a journal entry or an identifier.',
+    version: '3.1',
+    title: 'Start focus from wherever the task is',
+    body: 'Today, Tasks, Matrix and Calendar carry the same Start focus control, offered for open work in the day’s active Eisenhower quadrant (Do First, then Schedule, Delegate and Eliminate) so finishing the last Do First task moves the button everywhere at once. Starting a task while a session is running asks first, and confirming records the running block as interrupted. Board cards on Today and future dates gain a right-click menu for Edit task, Start focus, Add to or Remove from Today, Move to quadrant and Status.',
   },
 ];
 
@@ -435,7 +479,7 @@ export const REMINDER_RHYTHMS: readonly ReminderRhythm[] = [
 export const QUIET_CONTROLS: readonly Strength[] = [
   {
     title: 'Focus mode',
-    body: 'Hides the navigation and puts the timer on its own. Every reminder keeps running, because a focus session is exactly when the completion alert matters.',
+    body: 'Hides the navigation and puts the timer on its own. Timer alerts still arrive, because a focus session is exactly when the completion alert matters.',
   },
   {
     title: 'Pause reminders',
@@ -447,23 +491,23 @@ export const QUIET_CONTROLS: readonly Strength[] = [
   },
 ];
 
-/** What the completion alert can be answered with, in the app’s words. */
+/** What the completion alert can be answered with, in the app’s current words. */
 export const ALERT_ACTIONS: readonly Strength[] = [
   {
     title: 'Pause',
-    body: 'Pauses whatever is running when it is pressed, even if the alert has been in the notification centre for a while.',
+    body: 'Stops whatever is running when it is pressed, even if the alert has been in the notification centre for a while.',
   },
   {
-    title: 'Next',
-    body: 'Moves to the next session and starts it, so one answer carries on rather than leaving a full clock behind a second press.',
+    title: 'Skip current',
+    body: 'Leaves the finished session behind and starts whatever comes next, so one press carries on instead of leaving the full clock waiting.',
   },
   {
-    title: 'Resume',
-    body: 'Starts the session that is waiting.',
+    title: 'Start',
+    body: 'Starts the waiting session — or continues a paused one from where it left off rather than restarting it.',
   },
   {
-    title: 'Hold up',
-    body: 'Closes the alert and leaves the clock exactly as it was.',
+    title: 'Silent',
+    body: 'Closes the alert and leaves the clock exactly as it was. Closing the alert is an answer; a system notification swiped away is not, and comes back after three minutes.',
   },
 ];
 
@@ -600,8 +644,10 @@ export const INPUT_NOTES = {
     'The outer padding follows `env(safe-area-inset-*)`, so the navigation and content clear the notch, the rounded corners and the home indicator.',
   ],
   keyboard: [
-    'Escape closes the navigation drawer — and is what closes the topmost layer first.',
-    'Task cards move along the board with 1, 2, 3 and the arrow keys.',
+    'Escape closes the topmost layer first — the voice overlay, quick jump or a dialog — and closes the navigation drawer too.',
+    'Ctrl/Cmd+K opens quick jump on every page (and the richer command palette on the Dashboard); ? opens the shortcut panel there.',
+    'Task cards move along the board with 1, 2, 3 and the arrow keys; matrix dividers resize with arrows, Home and End.',
+    'Ctrl/Cmd+Shift+V starts or stops voice dictation, Ctrl+Shift+Q opens the quiet panel, and Ctrl+Shift+F toggles focus mode.',
     'Nothing depends on hover, so no action is unreachable without a pointer.',
   ],
 } as const;
@@ -659,17 +705,17 @@ export const FAQ: readonly FaqItem[] = [
   {
     question: 'Is DeepWork really free?',
     answer:
-      'Yes. There is no paid tier, no subscription and no account to create. The web app and the desktop installers are free to download and use.',
+      'Yes. There is no paid tier, no subscription and no account to create, and no card is asked for at any point. The web app and the desktop installers are free to download and use.',
   },
   {
     question: 'Where is my data kept?',
     answer:
-      'On your machine. The desktop app writes to a local SQLite database and the browser build keeps its data in your own browser storage. There is no DeepWork server and no sync. The desktop makes only the public GitHub release check, an installer download you press, and links you open; the hosted web app also counts visits, and that is the one exception — see “Does the web app count my visit?”.',
+      'On your machine. The desktop app writes to a local SQLite database and the browser build keeps its data in your own browser storage — tasks, focus sessions, habits, journal entries, goals, plans, progress state, voice vocabulary and transcript history all stay local. There is no DeepWork server and no sync. The desktop makes only the public GitHub release check, an installer download you press, links you open, and — only if you deliberately send a message from its Contact page — Web3Forms and hCaptcha; the hosted web app also counts visits, and that is the one extra exception — see “Does the web app count my visit?”.',
   },
   {
     question: 'Does it work offline?',
     answer:
-      'The desktop app works entirely offline: its fonts, sounds and database are all local. The browser build registers a service worker, so it keeps working after the first visit and can be installed to your home screen or desktop.',
+      'The desktop app works entirely offline: its fonts, sounds, database, analysis, bundled offline speech model and English, German and French interface packs are all local, and so are the nine-language dictionary translator and spoken commands. The browser build registers a service worker, so it keeps working after the first visit and can be installed to your home screen or desktop; field microphones in a browser tab use the browser’s own speech engine rather than the desktop’s bundled model.',
   },
   {
     question: 'Do I need an account?',
@@ -697,6 +743,26 @@ export const FAQ: readonly FaqItem[] = [
       'A page that groups every focus session by the work’s title rather than by the task row. A daily Code review is a new task every morning, so counting rows would scatter the history; Time by Task shows one line with one all-time total, the sessions and active days, the first and last session, and whether the work repeats daily, weekly, monthly or is a one-off. It is at /time, and Ctrl+7 opens it.',
   },
   {
+    question: 'What are Goals, Breakdown & schedule?',
+    answer:
+      'Goals turns the tasks, focus sessions, journal notes, habits, planned blocks and optional pasted task or activity logs on your machine into structured goals with dates, cadence, milestones, parent links, timeline validation and an evidence trail. Breakdown & schedule decomposes each goal into dated action blocks or milestones with finish-to-start dependencies, reserves one collision-free focus block per actionable item, and breaks today’s open work into 25-minute micro-tasks with mandatory 5-minute breaks. Everything is deterministic arithmetic over your own records — no model is called and nothing leaves the machine. They are at /goals and /breakdown.',
+  },
+  {
+    question: 'How does Progress & adaptive rescheduling work?',
+    answer:
+      'Progress rolls up completion, planned and actual time, weekly velocity, future finish projections, charts and bottlenecks across goals, milestones, tasks and subtasks. When sickness, travel, a personal event or extra workload takes capacity out of the week, log the disruption with its dates and available capacity; Progress proposes new dates, re-places unfinished items and reserved sessions around it, preserves completed work, and shows every change before anything moves. Check-ins, a tailored routine, productivity tips and a feedback loop are computed by deterministic local rules, and applying a proposal records it so the same disruption is never double-counted. It is at /progress.',
+  },
+  {
+    question: 'Does offline voice dictation really stay offline?',
+    answer:
+      'Yes on the desktop. Whisper.cpp runs inside the app against the bundled multilingual Whisper Small model, ggml-small-q5_1.bin — there is no sidecar process, no model download, no cloud speech service and no network fallback. Microphone audio stays in an in-memory ring buffer, optional temporary cache files are encrypted with XChaCha20 and pruned by TTL, and the voice pipeline reports zero network requests. In a browser tab, field microphones use the browser’s own voice typing; the voice studio, dictionary translation, vocabulary, commands and pipeline tester work offline there too.',
+  },
+  {
+    question: 'What languages does DeepWork speak?',
+    answer:
+      'The interface ships offline in English (en-US), German (de-DE) and French (fr-FR), follows your operating system language or can be switched in Settings, and formats dates, times, numbers and calendar weeks for the chosen locale; the desktop window, tray and installer follow it too. Separately, the embedded voice dictionary translator supports nine languages — English, Hindi, Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic — including script detection and right-to-left Arabic. No online translation API is called.',
+  },
+  {
     question: 'What is a standing reminder?',
     answer:
       'A reminder for the things a normal reminder is worst at — a presentation, a class, a dose, a train — where you may be standing in front of a room and cannot answer. It is stored rather than scheduled, so closing the laptop does not cancel it; it escalates rather than repeating on a stopwatch; and it keeps asking until you press Done, Snooze 10 min or Stop. There is no close cross and no timeout.',
@@ -709,7 +775,7 @@ export const FAQ: readonly FaqItem[] = [
   {
     question: 'What is the difference between pause, mute and focus mode?',
     answer:
-      'A pause stops the timer, the cards and the system notifications together, and restarts only a timer it stopped. A mute changes the sound only — cards still arrive — and expires by itself, even after a restart. Focus mode hides the navigation and leaves every reminder running, because a focus session is exactly when the completion alert matters.',
+      'A pause stops the timer, the cards and the system notifications together, and restarts only a timer it stopped. A mute changes the sound only — cards still arrive — and expires by itself, even after a restart. Focus mode hides the navigation and leaves every timer alert and reminder running, because a focus session is exactly when the completion alert matters.',
   },
   {
     question: 'Does the web app count my visit?',
@@ -724,7 +790,17 @@ export const FAQ: readonly FaqItem[] = [
   {
     question: 'Does DeepWork use AI?',
     answer:
-      'Yes — an offline one. DeepWork’s AI reads the sessions, tasks, habits and journal entries you already have, turns them into plain-language analysis, and shows you where your day is going, what is working and what to aim for next — so you can set a target and stay ahead of it. It runs on your own machine, from your own data: nothing is uploaded, there is no account and there is no cloud model to trust.',
+      'No. The plain-language readings, goal extraction, focus alignment, breakdowns, projections, routines and tips are deterministic rules and totals written into the app and computed on your machine from your own records. Same records, same reading, every time. The app’s “Offline AI” label refers to that local rule-based analysis — there is no model in the loop, no cloud AI and nothing sent anywhere to be analysed.',
+  },
+  {
+    question: 'Is DeepWork secure?',
+    answer:
+      'Its security comes from subtraction: there is no DeepWork server, no account system, no cloud sync and no cloud model, so there is no backend holding your work and no password to leak. The desktop app’s only network calls are the public GitHub release check, an installer download you choose, links you open, and — only when you press Send on its Contact page — Web3Forms and hCaptcha; release builds have no web inspector, only http, https and mailto links can open, and only one instance runs at a time. The honest limits are stated too — the installers are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn on first launch, and the app’s security posture is documented in the repository.',
+  },
+  {
+    question: 'Why do Windows and macOS warn about the installer?',
+    answer:
+      'The installers are unsigned, with no code-signing certificate or notarization ticket yet. On Windows, SmartScreen may say “Windows protected your PC” and UAC says Unknown publisher — choose More info → Run anyway only if you trust the source. On macOS 15 or later, try opening once, then use System Settings → Privacy & Security → Security → Open Anyway, or clear the quarantine flag with xattr -dr com.apple.quarantine /Applications/DeepWork.app. If a release publishes a SHA-256 checksum, compare it before installing.',
   },
 ];
 
@@ -757,6 +833,18 @@ export const COMPARISON: readonly ComparisonRow[] = [
     deepwork: 'One line, one all-time total, one rhythm — Time by Task',
   },
   {
+    moment: 'A vague ambition on a note',
+    typical: 'A goal field and a blank calendar',
+    deepwork:
+      'Goals + Breakdown turn records and logs into dated milestones and reserved focus blocks',
+  },
+  {
+    moment: 'The plan meets a sick week',
+    typical: 'Everything slips silently',
+    deepwork:
+      'Log the disruption; an approved proposal shifts unfinished work and preserves what is done',
+  },
+  {
     moment: 'A reminder lands while you are presenting',
     typical: 'A toast that fades in four seconds',
     deepwork: 'Keeps asking, on the card and the notification; never opens a window',
@@ -787,19 +875,31 @@ export const COMPARISON: readonly ComparisonRow[] = [
     deepwork: 'Hours per work, with consistency and the sessions behind the total',
   },
   {
+    moment: 'You want to dictate a task',
+    typical: 'A cloud speech API',
+    deepwork:
+      'Whisper.cpp inside the desktop app, bundled model, hands-free task creation — zero network',
+  },
+  {
+    moment: 'Another language',
+    typical: 'A cloud translation toggle',
+    deepwork:
+      'English, German and French interface packs offline; a 9-language dictionary translator',
+  },
+  {
     moment: 'Your data',
     typical: 'An account and a cloud',
-    deepwork: 'A local database, JSON backup, no account',
+    deepwork: 'A local database, JSON backup, no account, no card, no cloud',
   },
   {
     moment: 'Offline',
     typical: 'Partly',
-    deepwork: 'The whole app',
+    deepwork: 'The whole app — voice and language included',
   },
   {
     moment: 'Price',
     typical: 'A subscription',
-    deepwork: 'Free, MIT, yours to keep',
+    deepwork: 'Free, MIT, yours to keep; nothing to cancel',
   },
 ];
 
@@ -807,19 +907,31 @@ export const COMPARISON: readonly ComparisonRow[] = [
 export const STRENGTHS: readonly Strength[] = [
   {
     title: 'Free, with nothing held back',
-    body: 'No tiers, no trial, no feature kept for a plan that does not exist.',
+    body: 'No tiers, no trial, no account, no card and no feature kept for a plan that does not exist.',
   },
   {
     title: 'Open source under MIT',
     body: 'The whole app is on GitHub under a permissive licence — read it, change it, ship your own version.',
   },
   {
-    title: 'Local-first by construction',
-    body: 'A SQLite file on your machine. No account, no cloud, no sync server to trust.',
+    title: 'Completely private, local-first by construction',
+    body: 'A SQLite file on your machine. No account, no cloud, no sync server to trust, and deterministic analysis computed from your own rows.',
+  },
+  {
+    title: 'Completely offline — not just the timer',
+    body: 'Fonts, tones, database, analysis, the bundled speech model and three interface language packs all ship with the app; the embedded dictionary translator covers nine languages without a network call.',
+  },
+  {
+    title: 'A goal-to-schedule loop',
+    body: 'Goals extract structured objectives from your records, Breakdown & schedule reserves collision-free focus blocks and 25-minute daily steps, and Progress projects pace and adapts around disruptions.',
+  },
+  {
+    title: 'Offline voice and language',
+    body: 'Whisper.cpp runs inside the desktop app, Ctrl+Shift+V dictates from any page, spoken commands create real tasks and goals, and English, German and French are bundled for the interface.',
   },
   {
     title: 'More than a timer',
-    body: 'Focus sessions, a day planner, tasks, matrix, habits, journal, hydration and analytics in one app.',
+    body: 'Focus sessions, a day planner, tasks, matrix, Time by Task, standing reminders, habits, journal, hydration and movement nudges, and analytics in one app.',
   },
   {
     title: 'Runs everywhere you work',
@@ -827,11 +939,11 @@ export const STRENGTHS: readonly Strength[] = [
   },
   {
     title: 'Honest about its behaviour',
-    body: 'Reminders that wait for an answer, alerts that repeat until you deal with them, and logs you can actually read.',
+    body: 'Reminders that wait for an answer, alerts that repeat until you deal with them, unsigned installers stated plainly, and logs you can actually read.',
   },
   {
     title: 'No dark patterns',
-    body: 'No streak guilt, no artificial urgency, no upsell.',
+    body: 'No streak guilt, no artificial urgency, no upsell, no subscription and nothing to cancel.',
   },
 ];
 

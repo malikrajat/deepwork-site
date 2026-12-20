@@ -115,11 +115,13 @@
         <p class="eyebrow">Legal</p>
         <h1 class="doc__title">Privacy policy</h1>
         <p class="doc__lead">
-          DeepWork is a timer, a task list and a habit tracker that keeps its data on your own
-          machine. This policy describes the little that happens outside it.
+          DeepWork is a timer, task manager, goal planner and offline voice studio that keeps its
+          data on your own machine. Completely private, completely offline: your data, your machine,
+          no account, no card, nothing to cancel. This policy describes the little that happens
+          outside it.
         </p>
         <p class="doc__meta">
-          <span><time datetime="2026-11-17">Last updated 17 November 2026</time></span>
+          <span><time datetime="2026-12-20">Last updated 20 December 2026</time></span>
           <span>Covers this website and the DeepWork app</span>
         </p>
       </header>
@@ -145,9 +147,10 @@
         <div class="callout">
           <span class="callout__title">The short version</span>
           <p>
-            <strong>Your DeepWork data is not collected.</strong> No account, no profile and nothing
-            sold. Whatever you write in DeepWork is yours, and it stays on your own machine. Nothing
-            is charged, and nothing is taken from you.
+            <strong>Your DeepWork data is not collected.</strong> No account, no card, no profile
+            and nothing sold. Whatever you write in DeepWork is yours, and it stays on your own
+            machine. Nothing is charged, and nothing is taken from you — and there is nothing to
+            cancel.
           </p>
           <p>
             Five things exist outside it. The GoatCounter count of visits, the captcha on the
@@ -224,10 +227,10 @@
           <h3>The Google tag</h3>
           <p>
             The front page also loads <strong>Google Tag Manager</strong>, which in turn loads
-            <strong>Google Analytics</strong>. That is the one third-party script on the main page.
-            Google receives the page address, the referring page, your IP address, a description of
-            your browser and device, and an approximate location derived from the request, and it
-            sets its own analytics cookies to recognise a returning browser.
+            <strong>Google Analytics</strong>. It is the page's measurement tag. Google receives the
+            page address, the referring page, your IP address, a description of your browser and
+            device, and an approximate location derived from the request, and it sets its own
+            analytics cookies to recognise a returning browser.
           </p>
           <p>
             Google processes that under
@@ -352,7 +355,9 @@
                 <tr>
                   <th scope="row">Your DeepWork data</th>
                   <td data-label="Holds">
-                    Tasks, sessions, habits, journal entries and settings — only in the web app
+                    Tasks, sessions, habits, journal entries, goals, plans, daily breakdowns,
+                    progress state, voice vocabulary and text-only history, and settings — only in
+                    the web app
                   </td>
                   <td data-label="Why">
                     The app works. It is written by the app into your browser's storage or into a
@@ -380,7 +385,9 @@
             The browser build at <code>app.deepwork.rajatmalik.dev</code> has no account and no
             sign-in. Everything you enter is kept in your own browser storage, on your own device,
             and is not sent anywhere. The web app can also be installed, and then it keeps working
-            offline.
+            offline. Its analysis, goal extraction, breakdowns, progress rules, translation,
+            vocabulary and spoken commands run locally; field microphones in a browser tab use the
+            browser's own speech engine rather than the desktop build's bundled offline model.
           </p>
           <p>
             It counts visits with the same counter and the same promises — one pageview per load, no
@@ -400,11 +407,29 @@
           <h2>The desktop app</h2>
           <p>
             The Windows, macOS and Linux builds keep everything in a local
-            <strong>SQLite database</strong> on your computer. There is no DeepWork server, no
-            account and no sync: nothing you record is uploaded, and there is no telemetry about
-            your work.
+            <strong>SQLite database</strong> on your computer — including goals, plans, daily
+            breakdowns, progress state, voice vocabulary and text-only transcript history. There is
+            no DeepWork server, no account, no card and no sync: nothing you record is uploaded, and
+            there is no telemetry about your work. The plain-language analysis, goals, breakdowns,
+            projections, routines and tips are deterministic rules computed on your machine; no
+            model is called.
           </p>
-          <p>The desktop app makes three kinds of network request, and no others:</p>
+          <p>
+            <strong>Voice stays local on the desktop.</strong> Whisper.cpp runs inside the app
+            against the multilingual Whisper Small model bundled in the installer — no sidecar
+            process, no model download, no cloud speech service and no network fallback. Microphone
+            access happens only while you dictate; audio frames stay in an in-memory ring buffer. If
+            optional temporary caching is enabled, files are encrypted with XChaCha20 under a
+            device-local key and pruned by TTL (five minutes by default), and you can clear them at
+            any time. Transcript history is optional, capped at 50 text entries, and backup/restore
+            never includes audio payloads or the cache key. The interface is bundled offline in
+            English, German and French, and the embedded dictionary translator covers nine languages
+            without an online API.
+          </p>
+          <p>
+            The desktop app makes three kinds of background network request, and no others, plus one
+            request you have to deliberately start:
+          </p>
           <ul>
             <li>
               <strong>a release check</strong> — it asks the public GitHub API whether a newer
@@ -417,7 +442,13 @@
             </li>
             <li>
               <strong>a link you open</strong> — the app opens it in your browser, where the
-              destination's own policy applies.
+              destination's own policy applies;
+            </li>
+            <li>
+              <strong>a message you send from the app's Contact page</strong> — pressing Send posts
+              the fields you filled in to Web3Forms, which relays them to the developer's inbox, and
+              loads hCaptcha to protect the form, exactly as the website's contact page does. If you
+              never use that form, neither service is contacted.
             </li>
           </ul>
           <p>
@@ -588,6 +619,14 @@
           </p>
           <ul>
             <li>
+              <strong>20 December 2026</strong> — updated for DeepWork 7.1.1: goals, plans, daily
+              breakdowns, progress state and voice data are described where the app stores them;
+              desktop dictation, the encrypted temporary cache, the bundled offline speech model and
+              the three offline interface languages are named; the analysis is described as
+              deterministic local rules; and the app's Contact page is named as the one deliberate
+              use of Web3Forms and hCaptcha from the desktop build.
+            </li>
+            <li>
               <strong>17 November 2026</strong> — the guides gained Google AdSense advertising and
               the site gained Consent Mode v2 defaults and a <a href="/cookies/">cookies page</a>;
               this policy names the advertising, the cookies, web beacons and the opt-outs, and
@@ -634,7 +673,10 @@
 
     <footer class="footer">
       <div class="shell footer__inner">
-        <span>© 2026 DeepWork · maintained by Rajat Malik</span>
+        <span
+          >© 2026 DeepWork · maintained by Rajat Malik · Completely private · Completely offline ·
+          Your data, your machine · No account · No card · Nothing to cancel</span
+        >
         <nav class="footer__links" aria-label="Footer">
           <a href="/">Home</a>
           <a href="/guides/">Guides</a>

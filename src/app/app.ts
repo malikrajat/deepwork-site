@@ -10,6 +10,7 @@ import { Faq } from './sections/faq';
 import { Focus } from './sections/focus';
 import { Footer } from './sections/footer';
 import { GetStarted } from './sections/get-started';
+import { Goals } from './sections/goals';
 import { Guides } from './sections/guides';
 import { Habits } from './sections/habits';
 import { Hero } from './sections/hero';
@@ -21,11 +22,14 @@ import { Matrix } from './sections/matrix';
 import { Nav } from './sections/nav';
 import { Planner } from './sections/planner';
 import { Privacy } from './sections/privacy';
+import { Progress } from './sections/progress';
+import { PromiseSection } from './sections/promise';
 import { Quiet } from './sections/quiet';
 import { Reminders } from './sections/reminders';
 import { Showcase } from './sections/showcase';
 import { Tasks } from './sections/tasks';
 import { Time } from './sections/time';
+import { Voice } from './sections/voice';
 import { WhatsNew } from './sections/whats-new';
 import { Why } from './sections/why';
 
@@ -50,6 +54,7 @@ import { Why } from './sections/why';
     Nav,
     Hero,
     Showcase,
+    PromiseSection,
     WhatsNew,
     Beyond,
     Focus,
@@ -57,6 +62,9 @@ import { Why } from './sections/why';
     Tasks,
     Matrix,
     Time,
+    Goals,
+    Progress,
+    Voice,
     Habits,
     Hydration,
     Insights,

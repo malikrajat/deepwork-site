@@ -84,17 +84,16 @@ async function openQuietPanel(page) {
   await page.waitForTimeout(700);
 }
 
-/** Start the four-second session that raises the completion alert. */
+/** Resume the short seeded session and wait for the completion alert to ring. */
 async function completeSession(page) {
   const resume = page.getByRole('button', { name: /^Resume$/ }).first();
   if ((await resume.count()) > 0) {
     await resume.click();
-    // The alert is on screen for a few seconds; capture it while it is up
-    // rather than after it has been auto-dismissed.
-    // The alert slides in about six seconds after the four-second session is
-    // started, and stays up; wait past the slide rather than for a selector,
-    // because the host element exists before the toast is drawn.
-    await page.waitForTimeout(9000);
+    await page.locator('.toast-container.alerting').first().waitFor({
+      state: 'visible',
+      timeout: 20000,
+    });
+    await page.waitForTimeout(800);
   }
 }
 
@@ -115,11 +114,15 @@ const SHOTS = [
   { name: 'calendar-dark', route: '/calendar' },
   { name: 'time-dark', route: '/time' },
   { name: 'time-detail', route: '/time', prepare: openTimeDetail },
+  { name: 'goals-dark', route: '/goals' },
+  { name: 'breakdown-dark', route: '/breakdown' },
+  { name: 'progress-dark', route: '/progress' },
   { name: 'analytics-dark', route: '/analytics' },
   { name: 'habits-dark', route: '/habits' },
   { name: 'journal-dark', route: '/journal' },
   { name: 'reminders-dark', route: '/reminders', standing: true },
-  { name: 'completion-dark', route: '/', timer: SOON, prepare: completeSession },
+  { name: 'voice-dark', route: '/voice' },
+  { name: 'completion-dark', route: '/', timer: 'soon', prepare: completeSession },
   { name: 'settings-dark', route: '/settings' },
   { name: 'install-dark', route: '/', keepBanner: true, prepare: openInstallDialog },
   { name: 'dashboard-light', route: '/', colorScheme: 'light' },
@@ -142,7 +145,7 @@ const SHOTS = [
  * rather than pretending otherwise.
  */
 const DETAILS = [
-  { name: 'focus-clock', route: '/', selector: '.timer-card' },
+  { name: 'focus-clock', route: '/', selector: '.timer-card', prepare: linkTask },
   { name: 'water-card', route: '/', selector: '.water-card' },
   { name: 'reminder-card', route: '/reminders', selector: '.reminder-card', standing: true },
   { name: 'quiet-sheet', route: '/matrix', selector: '.quiet-sheet', prepare: openQuietPanel },
@@ -175,17 +178,31 @@ async function capture(browser, job, { detail = false } = {}) {
       if (hideBanner) localStorage.setItem('deepwork_install_dismissed', '1');
     },
     {
-      seed: buildDemo({ standing: job.standing === true, timer: job.timer ?? null }),
+      seed: buildDemo({
+        standing: job.standing === true,
+        timer:
+          job.timer === 'soon'
+            ? { ...SOON, startedAt: new Date().toISOString() }
+            : (job.timer ?? null),
+      }),
       hideBanner: !job.keepBanner,
     },
   );
 
   const page = await context.newPage();
-  await page.goto(`${BASE}${job.route}`, { waitUntil: 'networkidle', timeout: 30000 });
+  // `load` rather than `networkidle`: pages such as Settings poll local
+  // storage and the opt-out visitor counter, and one slow background request
+  // should not fail a capture whose UI is already painted.
+  await page.goto(`${BASE}${job.route}`, { waitUntil: 'load', timeout: 30000 });
+  await page
+    .locator('.sidebar')
+    .first()
+    .waitFor({ state: 'visible', timeout: 15000 })
+    .catch(() => {});
 
   // Let the data layer settle: the browser build loads its store, then the
   // pages paint their real numbers.
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(2200);
 
   for (const selector of DISMISSERS) {
     if (job.keepBanner && selector.includes('install-banner')) continue;

@@ -45,8 +45,9 @@
           <span>{{ site.name }}</span>
         </a>
         <p class="footer__about">
-          A free focus timer, task manager and habit tracker that keeps its data on your own
-          machine.
+          A free focus timer, task manager, goal planner and offline voice studio that keeps its
+          data on your own machine — completely private, completely offline, no account, no card,
+          nothing to cancel.
         </p>
 
         @if (!hasLicense) {
@@ -81,7 +82,10 @@
 
     <div class="footer__bottom">
       <span>© {{ year }} {{ site.name }} · v{{ site.version }} · {{ sourceLabel }}</span>
-      <span>Free to use. No account, no upsell. Advertising pays for the hosting.</span>
+      <span
+        >Your data, your machine · No account · No card · Nothing to cancel · Free to use;
+        advertising pays for the hosting.</span
+      >
       <span>
         Built by
         <a [href]="site.authorUrl" target="_blank" rel="noopener">{{ site.author }}</a>

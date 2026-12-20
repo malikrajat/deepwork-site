@@ -16,6 +16,7 @@
         name="name"
         type="text"
         autocomplete="name"
+        maxlength="120"
         formControlName="name"
         required
       />
@@ -27,6 +28,7 @@
         name="email"
         type="email"
         autocomplete="email"
+        maxlength="200"
         formControlName="email"
         required
       />
@@ -50,6 +52,7 @@
     <textarea
       id="message"
       name="message"
+      maxlength="6000"
       formControlName="message"
       required
       placeholder="What happened, what you expected, and anything you have already tried."

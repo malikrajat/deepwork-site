@@ -1,83 +1,229 @@
 # DeepWork
 
-> DeepWork is a free, local-first Pomodoro timer, task manager and standing-reminder
-> app for Windows, macOS and Linux desktops, and for any modern web browser. It
-> runs entirely offline and keeps every byte of data in a local SQLite database:
-> no account, no cloud sync, no telemetry on the user's work, no subscription. It
-> is more than a countdown — focus sessions, a daily timeline planner, a task
-> board, an Eisenhower matrix, Time by Task reporting, standing reminders, habits,
-> journalling, hydration reminders and on-device analytics all live in one window.
+> DeepWork is a free, local-first focus timer, task manager, goal planner and offline voice
+> studio for Windows, macOS and Linux desktops, and for any modern web browser. It runs entirely
+> offline and keeps every byte of data in a local SQLite database (or the browser's own storage in
+> the web build): completely private, completely offline, your data, your machine — no account, no
+> card, no cloud sync, no telemetry on the user's work, no subscription and nothing to cancel. It
+> is MIT-licensed and more than a countdown: focus sessions, a daily timeline planner, a task
+> board, an Eisenhower matrix, Time by Task reporting, standing reminders, Goals and Breakdown &
+> schedule with a daily 25-minute task breakdown, Progress with approved adaptive rescheduling,
+> habits, journalling, hydration and movement nudges, deterministic on-device analysis, offline
+> voice dictation and translation, and English, German and French interface packs all live in one
+> window.
 
-Key facts, all verifiable against the repository:
+## The promise, in keywords
 
-- **Price:** free. No paid tier, no trial, no account, no card.
+- **Completely private** — no account, no card, no cloud, no tracking of your work; the plain-language
+  analysis is deterministic rules and totals computed from your own rows, not a model, and desktop
+  voice audio stays on your machine.
+- **Completely offline** — fonts, alert tones, the SQLite database, the analysis, the bundled Whisper
+  speech model and three interface language packs all ship with the desktop app; the embedded
+  dictionary translator covers nine languages without a network call.
+- **Secure by subtraction** — no DeepWork server, no account system, no cloud sync and no
+  cloud model. The desktop app makes only a public GitHub release check, an installer
+  download you press, links you open, and — only if you deliberately send a message from its
+  Contact page — Web3Forms and hCaptcha. Release builds have no web inspector, only http, https and
+  mailto links open, and one instance runs at a time. The honest limits are stated too: installers
+  are unsigned, so Windows SmartScreen and macOS Gatekeeper may ask first.
+- **Your data, your machine** — a local database, JSON backup and CSV export; you can take it,
+  inspect it or delete it yourself.
+- **No account · No card · Nothing to cancel** — no sign-up, no sign-in, no email collected, no
+  payment details, no trial, no subscription and no upsell. **Free forever · MIT open source ·
+  Yours to keep.**
+
+## Key facts, all verifiable against the repository
+
+- **Price:** free. No paid tier, no trial, no account, no card, nothing to cancel.
 - **Platforms:** Windows 10+ (.exe/.msi), macOS Intel and Apple Silicon (.dmg/.app), Linux
   (.AppImage/.deb/.rpm), and the web app in any modern browser — including on a phone or tablet.
-  There is no native iOS or Android app.
-- **Data:** a local SQLite file on the user's own machine. The desktop app's own network calls are
-  the public GitHub release check, an installer download the user presses, and links the user opens.
-  The hosted web app has one more: an opt-out GoatCounter visit count that sends the page, never a
-  task, a journal entry or an identifier. The desktop build is never counted.
+  There is no native iOS or Android app. Installers are unsigned.
+- **Data:** a local SQLite file on the user's own machine. Desktop data includes tasks, focus
+  sessions, habits, journal entries, goals, plans, daily breakdowns, progress state, reminders,
+  water/movement records, voice vocabulary, text-only transcript history and settings. The desktop
+  app's own network calls are the public GitHub release check, an installer download the user
+  presses, links the user opens, and — only if the user deliberately sends a message from the app's
+  Contact page — Web3Forms and hCaptcha. The hosted web app has one more: an opt-out GoatCounter
+  visit count that sends the page, never a task, a journal entry or an identifier. The desktop
+  build is never counted.
 - **Backups:** every launch copies the database and its write-ahead log into a `backups` folder
-  before migrations run; an unreadable database stops startup instead of being replaced.
-- **Version described here:** 3.0.0
+  before migrations run; an unreadable database stops startup instead of being replaced. JSON
+  backup/restore includes the local records and voice vocabulary/history text; it never includes
+  audio payloads or the voice cache key.
+- **Voice privacy:** the desktop app runs Whisper.cpp in-process against the bundled multilingual
+  Whisper Small q5_1 model (`ggml-small-q5_1.bin`); no sidecar, no model download, no cloud
+  fallback. Audio stays in an in-memory ring buffer; optional temporary cache files are encrypted
+  with XChaCha20 under a device-local 256-bit key, pruned by TTL (five minutes by default) and can
+  be cleared. Browser-tab field microphones use the browser's own speech engine; the voice studio,
+  dictionary translation, vocabulary, commands and pipeline tester work offline there too.
+- **Analysis:** deterministic rules and totals, not AI or a cloud model. Same records, same
+  reading, every time. The app's “Offline AI” label refers to that local rule-based analysis.
+- **Languages:** interface in English (en-US), German (de-DE) and French (fr-FR), bundled offline
+  with OS-locale detection, live switching and Intl formatting; window, tray and installer strings
+  follow the locale. Separately, the embedded voice dictionary translator covers English, Hindi,
+  Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic.
+- **Version described here:** 7.1.1.
 - **Licence:** MIT. The licence text is at
   https://github.com/malikrajat/deepwork/blob/main/LICENSE — you may read it, change it and ship
   your own version, including commercially.
 - **Limitations, stated plainly:** no cloud or multi-device sync, no team or collaboration
-  features, and no native mobile app.
+  features, no native mobile app, and installers are unsigned.
 
 Canonical page: https://deepwork.rajatmalik.dev/
 Web app: https://app.deepwork.rajatmalik.dev/
 Downloads: https://github.com/malikrajat/deepwork/releases/latest
 
-## New in 3.0
+## New in 7.1
 
-- [Time by Task](https://deepwork.rajatmalik.dev/#time): every focus session grouped by the
-  work's title rather than the task row, so a daily Code review is one line with one all-time total,
-  sessions, active days, first and last session, and a detected rhythm (daily, weekly, monthly,
-  multi-day, one-off or untasked). Ranges are Today, This week, This month, This year, All time and
-  Custom; opening a row shows the period and all-time totals, average session, consistency, a
-  week-by-week breakdown and the sessions themselves. Untasked time is shown, not hidden.
-- [Standing reminders](https://deepwork.rajatmalik.dev/#reminders): a stored reminder, not a
-  scheduled timer, for a presentation, a class, a dose or a train. It escalates instead of repeating
-  on a stopwatch — insistent is 3, 5, 10, 15, 20 then every 30 minutes, with longer ladders for
-  Steady and Gentle — survives a closed laptop and a restart, asks one at a time and says how many
-  are behind it. A crossed notification returns after three minutes. The only exits are Done,
-  Snooze 10 min and Stop; there is no close cross, and it never brings the window forward.
-- [Quiet controls](https://deepwork.rajatmalik.dev/#quiet): one Focus & reminders panel on the
-  sidebar, the phone's top bar, Settings and Ctrl+Shift+Q. Pause stops the timer, cards and system
-  notifications together and restarts only a timer it stopped. A sound mute lasts 30 minutes, 1
-  hour or the rest of today and expires by itself. Focus mode hides the navigation and leaves every
-  reminder running. The completion alert carries Pause, Next, Resume and Hold up; a crossed alert
-  comes back after three minutes, and on Windows the app asks the shell whether a notification is
-  welcome before it shows a suggestion.
+- **Goals** (https://deepwork.rajatmalik.dev/#goals): reads tasks, focus sessions, journal notes,
+  habits, planned blocks and optional pasted task/activity logs on the machine and turns them into
+  structured goals with action-stated names, start/end dates, cadence, breakdown method,
+  milestones, parent links, linked tasks, an evidence trail and live timeline validation. Focus
+  alignment scores 0–100 from deep-work ratio, task leverage, consistency and inverse shallow load.
+  The top three suggestions are ranked by deadline urgency, task leverage, alignment and timeline
+  risk. Status chips: On Track, At Risk / Overlap Warning, Blocked / Overdue, Planned, Completed.
+- **Breakdown & schedule** (https://deepwork.rajatmalik.dev/#goals): decomposes each goal into daily
+  action blocks (1–7 days), multi-day blocks (8–15 days) or milestones with 1–3 child tasks (16+
+  days) with finish-to-start dependencies, reserves one collision-free focus block per actionable
+  item inside its window at your focus length inside the planner day window, snapped to 5 minutes,
+  avoiding existing planned blocks and other generated sessions. The daily task breakdown orders
+  today's open tasks and goal leaves Q1 → Q2 → Q3 → Q4, then priority and deadline; splits each
+  objective into chunks of 25 minutes or less; inserts a mandatory 5-minute break after 50 minutes
+  of continuous focus; and gives every step [TODO] / [IN_PROGRESS] / [COMPLETED] chips, start/end
+  markers, buffers, parent and session IDs, editable actual minutes and an activation gate for
+  dependencies.
+- **Progress & adaptive rescheduling** (https://deepwork.rajatmalik.dev/#progress): rolls up
+  completion, planned and actual time, breakdown efficiency, weekly velocity and projections across
+  goals, milestones, subtasks and tasks; draws five charts (completed vs remaining, goal status
+  mix, time allocation, deep work per week, planned vs actual velocity); lists bottlenecks with
+  concrete suggestions; and lets you log a disruption (sickness, personal event, travel, workload or
+  other) with dates, capacity and notes. A proposal shifts unfinished milestones, re-places
+  remaining items and reserved sessions around blackout days, shifts task deadlines, preserves
+  completed work and lists every change; nothing moves until you apply it, and an applied disruption
+  is never double-counted. Proactive check-ins, a tailored routine, productivity tips and a 1–5
+  feedback loop are deterministic local rules.
+- **Offline voice & language** (https://deepwork.rajatmalik.dev/#voice): the Voice & language page
+  (`/voice`) has runtime status and local model folders, a live dictation pad, an offline pipeline
+  tester, the translation workbench, custom vocabulary (built-in DeepWork terms plus user terms
+  with weights 1–10, languages, kinds and mis-recognition variants; Learn from workspace), engine,
+  quantization, accelerator and DSP controls, latency budget, privacy and encrypted-cache controls,
+  transcript history, haptics, accessibility settings and a command cheat sheet. Ctrl/Cmd+Shift+V
+  opens a global overlay on every page with a 24-bar waveform, Listening / Processing / Completed
+  / Error states, interim and translated previews, detected and target languages, latency and an
+  On-device only badge; it closes itself shortly after a dictation completes and Esc dismisses it.
+  Spoken punctuation and formatting commands work in nine languages; “new task finish the report by
+  tomorrow high priority #work” creates a real task, and “new goal …” creates a structured goal.
+  The 7.1 release prefers the laptop's built-in microphone array over communication headsets, adds a
+  manual Microphone selector, and transcribes each phrase once when speech ends or Stop is pressed.
+  The embedded dictionary translator covers English, Hindi, Spanish, French, German, Portuguese,
+  Japanese, Chinese (Simplified) and Arabic with script detection and RTL/CJK handling.
+- **Three offline interface languages:** English (en-US), German (de-DE) and French (fr-FR) ship
+  as pre-bundled ICU catalogues with full key parity, reactive switching in Settings, OS-locale
+  detection, Intl date/time/number/percentage/week formatting and localised window, tray and
+  installer strings. No online translation API is called.
+- **A rebuilt workspace** (since 3.0): the Dashboard is a focus workspace with a live activity
+  rail, session-cycle card, insight row, day timeline and wellbeing row; Ctrl/Cmd+K opens a command
+  palette on the Dashboard and quick jump on every page; ? opens the shortcut panel; the sidebar is
+  grouped into Overview, Plan, Review, Rituals and App; every page shares the same header language;
+  Start focus is offered from Today, Tasks, Matrix and Calendar for open work in the day's active
+  Eisenhower quadrant; board cards on Today and future dates have a right-click menu; folding all
+  four matrix quadrants gives an overview of summary tiles; and the body reminders now default to
+  off with a 50 ml default drink and a two-minute stand-and-walk nudge.
 
 ## Focus sessions
 
-- [Focus sessions](https://deepwork.rajatmalik.dev/#focus): the Pomodoro workflow — 25-minute focus sessions, 5-minute short breaks and 15-minute long breaks by default, four sessions before a long break, every length configurable. A circular ring fills as the session runs. A finished session rings, raises a system notification and repeats until it is answered, moving through a twelve-colour palette; each completion also draws one of twenty-four written lines for focus and twenty-four for breaks. The alert can be answered with Pause, Next, Resume or Hold up, and Next starts the next session.
+- [Focus sessions](https://deepwork.rajatmalik.dev/#focus): the Pomodoro workflow — 25-minute focus
+  sessions, 5-minute short breaks and 15-minute long breaks by default, four sessions before a long
+  break, every length configurable. A circular ring fills as the session runs. A finished session
+  rings, raises a system notification and repeats until answered, moving through a twelve-colour
+  palette; each completion also draws one of twenty-four written lines for focus and twenty-four
+  for breaks. The completion alert carries **Pause**, **Skip current**, **Start** and **Silent**;
+  a system notification swiped away is not an answer and returns after three minutes. Tones are
+  synthesised locally (bell, chime, ding or none). Works offline.
 
-## Planning and tasks
+## Planning, tasks, goals and progress
 
-- [Day planner](https://deepwork.rajatmalik.dev/#planner): queued tasks are laid onto a timeline of focus blocks, with breaks reserved between them, in Eisenhower-quadrant order. Tasks can be pinned to a time, span several blocks, or be pulled into the day by "Fit day". The day reports its own focus minutes, break minutes, pomodoros and task count.
-- [Tasks and matrix](https://deepwork.rajatmalik.dev/#tasks): a To Do / In Progress / Done board with drag and drop and full keyboard control (`1`, `2`, `3`, arrow keys, `Enter`). Quick add is on every page and on `Ctrl+N`. Tasks carry a title, description, priority P1–P4, deadline, quadrant, tags and a repeat rule (daily, weekly or monthly, with weekdays and an end date). Every card that shows a task carries a way into the one editor; date sections, Today and every quadrant have their own add button. The star that puts a task on Today is scoped to the day. Import from Excel or CSV with a validated preview, and export to CSV with 24 columns.
-- [Eisenhower matrix](https://deepwork.rajatmalik.dev/#matrix): four quadrants — Q1 Do First, Q2 Schedule, Q3 Delegate, Q4 Eliminate — that decide the order the planner schedules from and that analytics reports completion against. A collapsed quadrant becomes a one-line strip and the open ones reflow; dividers drag by mouse or arrow keys, with a 15% minimum, and the split is remembered as a share of the board.
+- [Day planner](https://deepwork.rajatmalik.dev/#planner): queued tasks laid onto a timeline of focus
+  blocks, with breaks reserved between them, in Eisenhower-quadrant order. Tasks can be pinned to a
+  time, span several blocks, or be pulled into the day by Fit day. The day reports its own focus
+  minutes, break minutes, pomodoros and task count.
+- [Tasks and matrix](https://deepwork.rajatmalik.dev/#tasks): a To Do / In Progress / Done board
+  with drag and drop and full keyboard control (1, 2, 3, arrow keys, Enter). Quick add is on every
+  page and on Ctrl+N (desktop). Tasks carry a title, description, priority P1–P4, deadline,
+  quadrant, tags and a repeat rule (daily, weekly or monthly, with weekdays and an end date). Every
+  card carries a way into the one editor; date sections, Today and every quadrant have their own
+  add button; Today has All / Open / Done filters and Focus next; right-click a Today or future
+  card for Edit task, Start focus, Add to or Remove from Today, Move to quadrant and Status. Import
+  from Excel or CSV with a validated preview, and export to CSV with 24 columns.
+- [Eisenhower matrix](https://deepwork.rajatmalik.dev/#matrix): four quadrants — Q1 Do First,
+  Q2 Schedule, Q3 Delegate, Q4 Eliminate — that decide the order the planner schedules from and
+  that analytics reports completion against. A collapsed quadrant becomes a one-line strip and the
+  open ones reflow; folding all four gives a summary tile per quadrant with its count, description
+  and next two tasks, one click to reopen and Open all; dividers drag by mouse or arrow keys with a
+  15% minimum, and the split is remembered as a share of the board.
+- [Time by Task](https://deepwork.rajatmalik.dev/#time): every focus session grouped by the work's
+  title rather than the task row, so a daily Code review is one line with one all-time total,
+  sessions, active days, first and last session, and a detected rhythm (daily, weekly, monthly,
+  multi-day, one-off or untasked). Ranges are Today, This week, This month, This year, All time and
+  Custom; a share-of-focus bar shows the period's allocation; opening a row shows the period and
+  all-time totals, average session, consistency, a week-by-week breakdown and the sessions
+  themselves. Untasked time is shown, not hidden.
 
 ## Habits, wellbeing and reflection
 
-- [Habits and journal](https://deepwork.rajatmalik.dev/#habits): habits with a name and an icon, a one-press check-in, current and best streaks, a completion percentage, an all-time count and a 30-day strip showing exactly which days were missed. The journal is one dated entry per day with writing prompts, saved as you type, with days written, words all-time, average entry, streaks and 30-day consistency.
-- [Hydration](https://deepwork.rajatmalik.dev/#hydration): a water reminder that is on out of the box and asks rather than announces, with two answers. One drink counts as 30 ml by default — the smallest thing anyone would call a drink — with intervals from 15 to 180 minutes, drink sizes up to 1000 ml, targets of 1.5 to 3 litres, and a 09:00–18:00 working-hours window. It never stacks an unanswered question, stays quiet outside working hours, can be answered from the desktop notification (Yes, drank / Not now), and counts the glass by itself when the window is minimised. This is a habit nudge, not medical advice.
+- [Habits and journal](https://deepwork.rajatmalik.dev/#habits): habits with a name and an icon, a
+  one-press check-in, Check in all, All / Still to do / At risk filters, current and best streaks,
+  a completion percentage, an all-time count and a 30-day strip showing exactly which days were
+  missed. The journal is one dated entry per day with writing prompts, Write today, Voice typing,
+  saved as you type, with days written, words all-time, average entry, streaks and 30-day
+  consistency.
+- [Hydration and movement](https://deepwork.rajatmalik.dev/#hydration): two body reminders that
+  are off by default and offered rather than imposed, with a one-click Set up offer while off.
+  Water counts 50 ml by default (choices from 30 ml to 1000 ml), with intervals from 15 to 180
+  minutes, targets of 1.5 to 3 litres, working hours 09:00–18:00, Yes I drank / Not now answers and
+  Undo. Stand & walk offers a two-minute walk with I'm up and Snooze 10 min, intervals of 20, 30,
+  45, 60, 90 or 120 minutes (45 default), working hours 09:00–18:00 and a rotating deck of lines.
+  Both are habit nudges, not medical advice.
 
-## Insight and privacy
+## Insight, voice and privacy
 
-- [Insights](https://deepwork.rajatmalik.dev/#insights): a 12-week focus heatmap, focus by hour of day with the peak window called out, average focus by weekday, task flow (created against closed), completion by quadrant, habit consistency, journalling statistics, and average session length with the share of interrupted sessions. Every chart is paired with a plain-language reading from the app's offline AI, which runs on the user's machine over their own rows and sends nothing anywhere.
-- [Your data](https://deepwork.rajatmalik.dev/#your-data): local SQLite storage with a backup before every migration and a read-only preflight check, no accounts, no cloud, five rolling log files the user can open and copy, a full JSON backup and CSV export as real exits, and fonts that ship with the app so it renders identically offline. The hosted web app counts visits (disclosed, switchable off, never in the desktop build) and this page counts its own the same way; the front page and the guides also load a disclosed Google Analytics tag and carry disclosed Google AdSense advertising. The app itself carries no advertising.
-- [Desktop app](https://deepwork.rajatmalik.dev/#desktop): the desktop build adds a tray icon whose menu can add a task, open Settings and pause for 5 to 30 minutes; an always-on-top window that re-asserts itself; a 136×76 draggable floating mini widget with the same countdown ring; a first-launch question about starting with the computer; and an honest taskbar-pin reminder that asks Windows whether pinning is allowed. Updates download and start the right installer for the platform, Later is a twelve-hour snooze, and Skip this version ends that release.
-- [Common questions](https://deepwork.rajatmalik.dev/#faq): free, offline, where the data lives, why there is no sync, platform support, team use, offline AI, Time by Task, standing reminders, pause versus mute versus focus mode, the visit counter and database recovery.
+- [Insights](https://deepwork.rajatmalik.dev/#insights): a 12-week focus heatmap, focus by hour of
+  day with the peak window called out, average focus by weekday, task flow (created against closed),
+  completion by quadrant, habit consistency, journalling statistics, and average session length
+  with the share of interrupted sessions. Every chart is paired with a plain-language reading
+  computed on the machine from the user's own rows by deterministic rules and totals — no model,
+  nothing uploaded.
+- [Your data](https://deepwork.rajatmalik.dev/#your-data): local SQLite storage with a backup before
+  every migration and a read-only preflight check, no accounts, no card, no cloud, five rolling log
+  files the user can open and copy, a full JSON backup and CSV export as real exits, and fonts that
+  ship with the app so it renders identically offline. The hosted web app counts visits (disclosed,
+  switchable off, never in the desktop build) and this page counts its own the same way; the front
+  page and the guides also load a disclosed Google Analytics tag and carry disclosed Google AdSense
+  advertising. The app itself carries no advertising.
+- [Desktop app](https://deepwork.rajatmalik.dev/#desktop): the desktop build adds a tray icon whose
+  menu can add a task, open Settings and pause for 5 to 30 minutes; an always-on-top window that
+  re-asserts itself; a 136×76 draggable floating mini widget with the same countdown ring; a
+  first-launch question about starting with the computer, always on top and keeping it in the tray;
+  the bundled offline Whisper speech model; and an honest taskbar-pin reminder that asks Windows
+  whether pinning is allowed. Updates download and start the right installer for the platform,
+  Later is a twelve-hour snooze, and Skip this version ends that release. Installers are unsigned.
+- [Common questions](https://deepwork.rajatmalik.dev/#faq): free, offline, where the data lives, why
+  there is no sync, platform support, team use, Goals and Breakdown, Progress, offline voice,
+  languages, whether DeepWork uses AI (no — deterministic rules), security, unsigned installers,
+  Time by Task, standing reminders, pause versus mute versus focus mode, the visit counter and
+  database recovery.
 
 ## The maker
 
-- [About the maker](https://deepwork.rajatmalik.dev/#about): Rajat Malik, a frontend architect and engineering lead in Gurgaon, India. Senior Lead Software Engineer at Siemens since 2020, and at Siemens Energy and HCL before that. Fifteen years of large web products — legacy Angular and React modernisation, micro-frontend boundaries, design systems, Core Web Vitals and WCAG 2.2 — for enterprise, energy, telecom and finance teams. Outside the day job he publishes MIT-licensed npm libraries, browser and editor extensions and two desktop apps (DeepWork and JsSandbox), writes The Angular Insider newsletter, and speaks on web performance and frontend architecture. DeepWork is his own project, built to the same standards. This section states what he does; it carries no availability status.
+- [About the maker](https://deepwork.rajatmalik.dev/#about): Rajat Malik, a frontend architect and
+  engineering lead in Gurgaon, India. Senior Lead Software Engineer at Siemens since 2020, and at
+  Siemens Energy and HCL before that. Fifteen years of large web products — legacy Angular and
+  React modernisation, micro-frontend boundaries, design systems, Core Web Vitals and WCAG 2.2 —
+  for enterprise, energy, telecom and finance teams. Outside the day job he publishes MIT-licensed
+  npm libraries, browser and editor extensions and two desktop apps (DeepWork and JsSandbox), writes
+  The Angular Insider newsletter, and speaks on web performance and frontend architecture. DeepWork
+  is his own project, built to the same standards. This section states what he does; it carries no
+  availability status.
 
 ## Guides
 
@@ -111,12 +257,12 @@ they want a product, and each one stands alone:
 ## Optional
 
 - [Privacy policy](https://deepwork.rajatmalik.dev/privacy/): what is and is not collected. No
-  account; the app's data stays on your machine. GoatCounter counts one pageview on the home page
-  and in the web app (path, title, referrer, screen width, query string; no cookie, no stored IP)
-  and Do Not Track or Global Privacy Control is honoured. The home page and the guides load Google
-  Tag Manager and Google Analytics, and Google AdSense serves advertising on the home page and the
-  guides; both use Google's own cookies and are described in full. The legal documents load
-  neither and are not counted at all.
+  account; the app's data stays on your machine, including goals, plans, progress state and voice
+  data. GoatCounter counts one pageview on the home page and in the web app (path, title, referrer,
+  screen width, query string; no cookie, no stored IP) and Do Not Track or Global Privacy Control is
+  honoured. The home page and the guides load Google Tag Manager and Google Analytics, and Google
+  AdSense serves advertising on the home page and the guides; both use Google's own cookies and are
+  described in full. The legal documents load neither and are not counted at all.
 - [Cookies and choices](https://deepwork.rajatmalik.dev/cookies/): every cookie and storage key the
   site can use — Google Analytics, the AdSense advertising cookies, hCaptcha on the contact page —
   plus consent in the EEA, UK and Switzerland, and four ways to change a choice.

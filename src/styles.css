@@ -3354,3 +3354,90 @@ html[data-theme='light'] .about__portrait {
   padding-inline: 0.5rem;
   color: var(--text-3);
 }
+
+/* ===== The promise, hero keywords and 7.1 sections ====================== */
+.hero__claim {
+  max-width: 36rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.15rem, 1rem + 0.75vw, 1.55rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.hero__keywords {
+  max-width: 36rem;
+  margin-bottom: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.hero__keywords .chip {
+  white-space: normal;
+}
+
+.promise__keywords {
+  justify-content: center;
+  max-width: 62rem;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+.promise__keywords .chip {
+  white-space: normal;
+}
+.promise__cards {
+  margin-top: 0;
+}
+.promise__caveat {
+  max-width: 62rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: clamp(1.15rem, 2.2vw, 1.6rem) clamp(1.25rem, 2.6vw, 2rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--text-2);
+}
+.promise__caveat strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.voice__languages {
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.voice__languages .chip {
+  white-space: normal;
+}
+
+.hydration__movement {
+  display: grid;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+.hydration__movement .option-table {
+  margin-bottom: 0;
+}
+.hydration__quote {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.water-band .shot {
+  display: block;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+.water-band .caption {
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .promise__keywords {
+    justify-content: flex-start;
+  }
+  .promise__caveat {
+    font-size: var(--fs-xs);
+  }
+}

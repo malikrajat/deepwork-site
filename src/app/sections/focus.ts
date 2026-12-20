@@ -20,9 +20,9 @@ import { Reveal } from '../core/reveal';
 export class Focus {
   readonly shot = {
     src: 'screenshots/focus-clock.webp',
-    width: 762,
+    width: 750,
     height: 560,
-    alt: 'The DeepWork focus clock: a circular ring around the session timer, with the session type and its controls.',
+    alt: 'The DeepWork focus clock: a circular ring around a 25:00 focus session, with the session type, linked task picker, Start Focus, skip and reset controls and the four-session cycle bar below.',
   };
 
   readonly sessionTypes = [
@@ -42,7 +42,7 @@ export class Focus {
     },
     {
       title: 'An alert you can answer',
-      body: 'The completion alert carries Pause, Next, Resume and Hold up. Next moves on and starts the next session, and a crossed alert comes back after three minutes — because swiping it away is not an answer.',
+      body: 'The completion alert carries Pause, Skip current, Start and Silent. Skip current moves on and starts whatever comes next, Start continues the waiting session, and a swiped system notification comes back after three minutes — because crossing is not an answer.',
     },
     {
       title: 'Tones generated, not downloaded',

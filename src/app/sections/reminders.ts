@@ -5,7 +5,7 @@ import { Reveal } from '../core/reveal';
 import { REMINDER_RHYTHMS } from '../core/site';
 
 /**
- * Standing Reminders — the newest feature in the 3.0 line.
+ * Standing Reminders — added in the 3.0 line, with one-tap times added in 3.4.
  *
  * A reminder is a stored record, not a scheduled timer: `reminder.service.ts`
  * compares `dueAt` with the wall clock on launch, which is why a closed laptop
@@ -23,19 +23,23 @@ export class Reminders {
     src: 'screenshots/reminders-dark.webp',
     width: 1440,
     height: 900,
-    alt: 'The Reminders page: two standing reminders, the Presentation — Room 4 card on its third ask with Done, Snooze 10 min and Stop, and one more waiting behind it.',
+    alt: 'The DeepWork Reminders page: a Write one down form with one-tap times, the standing Presentation — Room 4 card on its third ask with Done, Snooze 10 min and Stop, and one more waiting behind it.',
   };
 
   readonly cardShot = {
     src: 'screenshots/reminder-card.webp',
     width: 440,
-    height: 257,
-    alt: 'A standing reminder card: Standing reminder · third ask, Presentation — Room 4, still standing — reminder 3, with Done, Snooze 10 min and Stop and no close cross.',
+    height: 288,
+    alt: 'A standing reminder card: Standing reminder · third ask, Presentation — Room 4, still standing — reminder 3, one thing at a time, with Done, Snooze 10 min and Stop and no close cross.',
   };
 
   readonly rhythms = REMINDER_RHYTHMS;
 
   readonly points = [
+    {
+      title: 'Write it in one sentence.',
+      body: 'A title, an optional context line, a date and time and a rhythm are enough; five one-tap times — In 15 min, In 30 min, In 1 hour, Tonight 20:00 and Tomorrow 09:00 — mean a reminder can be set without opening a picker.',
+    },
     {
       title: 'It escalates, not repeats',
       body: 'A quick first nudge, then longer gaps — three, five, ten, fifteen, twenty minutes, then every thirty for Insistent. The gap is measured from the last actual ring, so a snooze cannot shorten it.',
