@@ -23,7 +23,7 @@ export class Tasks {
     src: 'screenshots/today-dark.webp',
     width: 1440,
     height: 900,
-    alt: 'The DeepWork Today page: the same To Do, In Progress and Done board, showing only the work that belongs to today.',
+    alt: 'The DeepWork Today page: All 4, Open 3 and Done 1 filter chips above the To Do, In Progress and Done columns, with a search field, Focus next and Add task actions.',
   };
 
   readonly columns = [
@@ -57,11 +57,12 @@ export class Tasks {
 
   readonly boardNotes = [
     'Cards are dragged between columns — the colour is the status, everywhere at once.',
-    'On Tasks the board is filed by date and the sections fold away, so a long list stays readable.',
-    'Today shows only today: an overdue task, one dated today, or one written today and starred onto it.',
-    'The star that puts a task on Today carries the day it was set on, so yesterday’s starred work expires instead of following you in.',
+    'Right-click a Today or future board card for Edit task, Start focus, Add to or Remove from Today, Move to quadrant and Status; past date sections leave the browser’s own menu alone.',
+    'Start focus sits beside Edit on Today, the Tasks board, the Matrix and the Calendar, offered for open work in the day’s active Eisenhower quadrant — so finishing the last Do First task moves the button everywhere at once.',
+    'On Tasks the board is filed by date and the sections fold away, so a long list stays readable; Today gains All / Open / Done filter chips and a filter-aware empty state.',
+    'Today means today: a task dated today, an overdue task still open, or one written today with no deadline. Starring carries the day it was set on, so yesterday’s starred work expires instead of following you in.',
     'Unfinished work carries forward by default. Turn it off and yesterday closes itself.',
-    'A pencil on every card — board, matrix, calendar, dashboard — opens the one task form with the task already in its fields.',
+    'A pencil on every card — board, matrix, calendar, dashboard — opens the one task form with the task already in its fields, and Focus next starts the next open task without hunting for it.',
     'Every date section has its own +, Today has Add task, and each matrix quadrant has one that opens the form in that quadrant.',
   ] as const;
 }

@@ -19,7 +19,7 @@
 
     <meta
       name="description"
-      content="A free Pomodoro timer, task manager and standing-reminder app for Windows, macOS, Linux and any browser. Offline AI turns your own day into clear analysis, reminders keep asking, and your data never leaves your machine."
+      content="DeepWork is a free Pomodoro timer, task manager, goal planner and offline voice app for Windows, macOS, Linux and any browser. Completely private and completely offline: your data stays on your machine, with no account, no card, no cloud and nothing to cancel."
     />
     <link rel="canonical" href="https://deepwork.rajatmalik.dev/" />
 
@@ -47,7 +47,7 @@
     <meta property="og:title" content="DeepWork — Free Pomodoro Timer, Tasks &amp; Reminders" />
     <meta
       property="og:description"
-      content="A free Pomodoro timer, task manager and standing-reminder app for desktop and browser. Offline AI analysis, reminders that keep asking, no account, no cloud."
+      content="A free focus timer, task manager, goal planner and offline voice studio for desktop and browser. Completely private, completely offline, your data on your machine — no account, no card, no cloud, nothing to cancel."
     />
     <meta property="og:url" content="https://deepwork.rajatmalik.dev/" />
     <meta property="og:image" content="https://deepwork.rajatmalik.dev/og-image.png" />
@@ -56,14 +56,14 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="The DeepWork dashboard, with its focus clock and today's tasks."
+      content="The DeepWork dashboard, with its focus clock, daily goal, live activity rail and current focus card."
     />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DeepWork — Free Pomodoro Timer, Tasks &amp; Reminders" />
     <meta
       name="twitter:description"
-      content="A free Pomodoro timer, task manager and standing-reminder app for desktop and browser. Offline AI analysis, reminders that keep asking, no account, no cloud."
+      content="A free focus timer, task manager, goal planner and offline voice studio for desktop and browser. Completely private, completely offline, your data on your machine — no account, no card, no cloud, nothing to cancel."
     />
     <meta name="twitter:image" content="https://deepwork.rajatmalik.dev/og-image.png" />
     <meta
@@ -175,10 +175,12 @@
             "@id": "https://deepwork.rajatmalik.dev/#website",
             "url": "https://deepwork.rajatmalik.dev/",
             "name": "DeepWork",
-            "alternateName": "DeepWork — focus timer, tasks and habits",
-            "description": "The product site for DeepWork: a free Pomodoro timer, task manager and habit tracker that keeps its data on your own machine.",
+            "alternateName": "DeepWork — private, offline focus timer, tasks and goals",
+            "description": "The product site for DeepWork: a free, local-first focus timer, task manager, goal planner and offline voice studio that keeps its data on your own machine — no account, no card, no cloud.",
             "inLanguage": "en",
-            "publisher": { "@id": "https://deepwork.rajatmalik.dev/#author" }
+            "publisher": {
+              "@id": "https://deepwork.rajatmalik.dev/#author"
+            }
           },
           {
             "@type": "Person",
@@ -186,7 +188,10 @@
             "name": "Rajat Malik",
             "url": "https://rajatmalik.dev/",
             "jobTitle": "Senior Lead Software Engineer",
-            "worksFor": { "@type": "Organization", "name": "Siemens" },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Siemens"
+            },
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Gurgaon",
@@ -218,13 +223,13 @@
             "@type": "SoftwareApplication",
             "@id": "https://deepwork.rajatmalik.dev/#app",
             "name": "DeepWork",
-            "alternateName": "DeepWork — Pomodoro timer, tasks and reminders",
+            "alternateName": "DeepWork — Pomodoro timer, tasks, goals and offline voice",
             "applicationCategory": "ProductivityApplication",
-            "applicationSubCategory": "Pomodoro timer, task manager, standing reminders",
+            "applicationSubCategory": "Pomodoro timer, task manager, goals planner, offline voice dictation and translation",
             "operatingSystem": "Windows, macOS, Linux, Web browser",
-            "softwareVersion": "3.0.0",
+            "softwareVersion": "7.1.1",
             "isAccessibleForFree": true,
-            "description": "A free, local-first focus timer, task manager and standing-reminder app. Pomodoro-style focus sessions, a day planner, a task board and Eisenhower matrix, Time by Task reporting, habits, journalling, hydration reminders and offline AI analysis, all stored in a local SQLite database with no account and no cloud.",
+            "description": "A free, local-first focus timer, task manager, goal planner and offline voice studio. Pomodoro-style focus sessions with answerable alerts, a day planner, task board, Eisenhower matrix, Goals and Breakdown & schedule, Progress & adaptive rescheduling, Time by Task, standing reminders, habits, journalling, hydration and movement nudges, deterministic on-device analysis, English/German/French offline interface packs, and local voice dictation and translation — all stored in a local SQLite database (browser storage in the web build) with no account, no card, no cloud and nothing to cancel.",
             "url": "https://deepwork.rajatmalik.dev/",
             "installUrl": "https://app.deepwork.rajatmalik.dev/",
             "downloadUrl": "https://github.com/malikrajat/deepwork/releases/latest",
@@ -232,29 +237,44 @@
             "sameAs": "https://github.com/malikrajat/deepwork",
             "license": "https://github.com/malikrajat/deepwork/blob/main/LICENSE",
             "screenshot": "https://deepwork.rajatmalik.dev/screenshots/dashboard-dark.webp",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "author": { "@id": "https://deepwork.rajatmalik.dev/#author" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://deepwork.rajatmalik.dev/#author"
+            },
             "featureList": [
-              "Pomodoro-style focus timer with work, short break and long break sessions",
-              "Daily timeline planner that schedules queued tasks into focus blocks",
-              "Task board with To Do, In Progress and Done columns and drag and drop",
-              "Eisenhower matrix for prioritising tasks across four quadrants",
-              "Time by Task: focus sessions grouped by the work’s title, with rhythm, consistency and a detail sheet",
+              "Pomodoro-style focus timer with work, short break and long break sessions, an animated ring and answerable completion alerts",
+              "Completion alerts carrying Pause, Skip current, Start and Silent, with a crossed notification returning after three minutes",
+              "Quiet controls: pause, timed sound mute, and focus mode on every surface, with answerable notifications",
+              "Day planner that lays queued tasks onto a timeline of focus blocks with breaks reserved",
+              "Task board with To Do, In Progress and Done columns, drag and drop, right-click actions and Start focus from every surface",
+              "Today view with All / Open / Done filters and Focus next",
+              "Eisenhower matrix with four quadrants, collapsible strips and an all-folded overview of summary tiles",
+              "Goals: structured objectives extracted offline from tasks, sessions, journal notes, habits and logs, with evidence, milestones and timeline validation",
+              "Breakdown & schedule: dated action blocks or milestones with finish-to-start dependencies and collision-free reserved focus blocks",
+              "Daily task breakdown: today’s objectives split into 25-minute steps with mandatory 5-minute breaks after 50 minutes of continuous focus",
+              "Progress & adaptive rescheduling: roll-ups, velocity, projections, five charts, bottlenecks, disruption logging and approved reschedule proposals",
+              "Proactive progress check-ins, a tailored deep-work routine, productivity tips and a 1–5 feedback loop computed by local rules",
+              "Time by Task: focus sessions grouped by work title with all-time totals, rhythm, consistency and a share-of-focus bar",
               "Standing reminders that keep asking across a closed laptop and a restart until Done, Snooze or Stop",
-              "Quiet controls: pause, a timed sound mute, and focus mode on every surface",
-              "Answerable completion alerts with Pause, Next, Resume and Hold up, and a crossed alert that returns in three minutes",
-              "A matrix that reflows around folded quadrants, with draggable dividers",
-              "Habit tracking with streaks and a 30-day check-in strip",
-              "Daily journal with writing statistics",
-              "Water reminder and hydration tracking against a daily target",
-              "Offline AI analysis: plain-language readings of your own sessions, tasks, habits and journal",
-              "On-device analytics: a 12-week focus heatmap, focus by hour and weekday, task flow and habit consistency",
+              "Offline voice dictation on desktop: Whisper.cpp in-process against a bundled Whisper Small model, global overlay on Ctrl/Cmd+Shift+V, custom vocabulary, spoken punctuation and hands-free task and goal creation",
+              "Embedded nine-language dictionary translator covering English, Hindi, Spanish, French, German, Portuguese, Japanese, Chinese and Arabic, with script detection and RTL/CJK handling",
+              "Offline interface languages in English, German and French with OS locale detection, live switching and locale-aware formatting",
+              "Habit tracking with streaks, a 30-day check-in strip, Check in all and All / Still to do / At risk filters",
+              "Daily journal with writing statistics, Write today and writing-versus-focus correlation",
+              "Water reminder off by default with a 50 ml default drink, fixed choices, notification answers and Undo",
+              "Stand-and-walk reminder off by default with a two-minute walk, I’m up and Snooze 10 min",
+              "On-device analytics: a 12-week focus heatmap, focus by hour and weekday, task flow, habit consistency and deterministic plain-language readings",
               "Recurring tasks (daily, weekly or monthly) with weekdays and an end date",
-              "Import tasks from Excel or CSV, and export to CSV with 24 columns",
-              "Desktop tray, an always-on-top window and a draggable floating mini widget",
-              "Local SQLite storage with no account, no cloud sync and no telemetry on your work",
-              "Dark, light and system themes",
-              "Works offline: fonts ship with the app and alert tones are generated"
+              "Import tasks from Excel or CSV with a validated preview, and export to CSV with 24 columns",
+              "Command palette and quick jump on Ctrl/Cmd+K, keyboard shortcut panel on ?, and a grouped sidebar",
+              "Desktop tray, an always-on-top window, a draggable floating mini widget and start with system",
+              "Local SQLite storage on desktop (browser storage in the web build), JSON backup and restore, no account, no card, no cloud sync and no telemetry on your work",
+              "Completely private, completely offline and secure by subtraction: no DeepWork server, no account system, no cloud sync and no cloud model; unsigned installers are stated plainly",
+              "Dark, light and system themes; bundled fonts and locally generated tones work offline, and the browser build registers a service worker"
             ]
           },
           {
@@ -266,7 +286,7 @@
                 "name": "Is DeepWork really free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. There is no paid tier, no subscription and no account to create. The web app and the desktop installers are free to download and use."
+                  "text": "Yes. There is no paid tier, no subscription and no account to create, and no card is asked for at any point. The web app and the desktop installers are free to download and use."
                 }
               },
               {
@@ -274,7 +294,7 @@
                 "name": "Where is my data kept?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "On your machine. The desktop app writes to a local SQLite database and the browser build keeps its data in your own browser storage. There is no DeepWork server and no sync. The desktop makes only the public GitHub release check, an installer download you press, and links you open; the hosted web app also counts visits, and that is the one exception — see “Does the web app count my visit?”."
+                  "text": "On your machine. The desktop app writes to a local SQLite database and the browser build keeps its data in your own browser storage — tasks, focus sessions, habits, journal entries, goals, plans, progress state, voice vocabulary and transcript history all stay local. There is no DeepWork server and no sync. The desktop makes only the public GitHub release check, an installer download you press, links you open, and — only if you deliberately send a message from its Contact page — Web3Forms and hCaptcha; the hosted web app also counts visits, and that is the one extra exception — see “Does the web app count my visit?”."
                 }
               },
               {
@@ -282,7 +302,7 @@
                 "name": "Does it work offline?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The desktop app works entirely offline: its fonts, sounds and database are all local. The browser build registers a service worker, so it keeps working after the first visit and can be installed to your home screen or desktop."
+                  "text": "The desktop app works entirely offline: its fonts, sounds, database, analysis, bundled offline speech model and English, German and French interface packs are all local, and so are the nine-language dictionary translator and spoken commands. The browser build registers a service worker, so it keeps working after the first visit and can be installed to your home screen or desktop; field microphones in a browser tab use the browser’s own speech engine rather than the desktop’s bundled model."
                 }
               },
               {
@@ -327,6 +347,38 @@
               },
               {
                 "@type": "Question",
+                "name": "What are Goals, Breakdown & schedule?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Goals turns the tasks, focus sessions, journal notes, habits, planned blocks and optional pasted task or activity logs on your machine into structured goals with dates, cadence, milestones, parent links, timeline validation and an evidence trail. Breakdown & schedule decomposes each goal into dated action blocks or milestones with finish-to-start dependencies, reserves one collision-free focus block per actionable item, and breaks today’s open work into 25-minute micro-tasks with mandatory 5-minute breaks. Everything is deterministic arithmetic over your own records — no model is called and nothing leaves the machine. They are at /goals and /breakdown."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Progress & adaptive rescheduling work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Progress rolls up completion, planned and actual time, weekly velocity, future finish projections, charts and bottlenecks across goals, milestones, tasks and subtasks. When sickness, travel, a personal event or extra workload takes capacity out of the week, log the disruption with its dates and available capacity; Progress proposes new dates, re-places unfinished items and reserved sessions around it, preserves completed work, and shows every change before anything moves. Check-ins, a tailored routine, productivity tips and a feedback loop are computed by deterministic local rules, and applying a proposal records it so the same disruption is never double-counted. It is at /progress."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does offline voice dictation really stay offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes on the desktop. Whisper.cpp runs inside the app against the bundled multilingual Whisper Small model, ggml-small-q5_1.bin — there is no sidecar process, no model download, no cloud speech service and no network fallback. Microphone audio stays in an in-memory ring buffer, optional temporary cache files are encrypted with XChaCha20 and pruned by TTL, and the voice pipeline reports zero network requests. In a browser tab, field microphones use the browser’s own voice typing; the voice studio, dictionary translation, vocabulary, commands and pipeline tester work offline there too."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What languages does DeepWork speak?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The interface ships offline in English (en-US), German (de-DE) and French (fr-FR), follows your operating system language or can be switched in Settings, and formats dates, times, numbers and calendar weeks for the chosen locale; the desktop window, tray and installer follow it too. Separately, the embedded voice dictionary translator supports nine languages — English, Hindi, Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic — including script detection and right-to-left Arabic. No online translation API is called."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "What is a standing reminder?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -346,7 +398,7 @@
                 "name": "What is the difference between pause, mute and focus mode?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A pause stops the timer, the cards and the system notifications together, and restarts only a timer it stopped. A mute changes the sound only — cards still arrive — and expires by itself, even after a restart. Focus mode hides the navigation and leaves every reminder running, because a focus session is exactly when the completion alert matters."
+                  "text": "A pause stops the timer, the cards and the system notifications together, and restarts only a timer it stopped. A mute changes the sound only — cards still arrive — and expires by itself, even after a restart. Focus mode hides the navigation and leaves every timer alert and reminder running, because a focus session is exactly when the completion alert matters."
                 }
               },
               {
@@ -370,7 +422,23 @@
                 "name": "Does DeepWork use AI?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes — an offline one. DeepWork’s AI reads the sessions, tasks, habits and journal entries you already have, turns them into plain-language analysis, and shows you where your day is going, what is working and what to aim for next — so you can set a target and stay ahead of it. It runs on your own machine, from your own data: nothing is uploaded, there is no account and there is no cloud model to trust."
+                  "text": "No. The plain-language readings, goal extraction, focus alignment, breakdowns, projections, routines and tips are deterministic rules and totals written into the app and computed on your machine from your own records. Same records, same reading, every time. The app’s “Offline AI” label refers to that local rule-based analysis — there is no model in the loop, no cloud AI and nothing sent anywhere to be analysed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is DeepWork secure?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Its security comes from subtraction: there is no DeepWork server, no account system, no cloud sync and no cloud model, so there is no backend holding your work and no password to leak. The desktop app’s only network calls are the public GitHub release check, an installer download you choose, links you open, and — only when you press Send on its Contact page — Web3Forms and hCaptcha; release builds have no web inspector, only http, https and mailto links can open, and only one instance runs at a time. The honest limits are stated too — the installers are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn on first launch, and the app’s security posture is documented in the repository."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do Windows and macOS warn about the installer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The installers are unsigned, with no code-signing certificate or notarization ticket yet. On Windows, SmartScreen may say “Windows protected your PC” and UAC says Unknown publisher — choose More info → Run anyway only if you trust the source. On macOS 15 or later, try opening once, then use System Settings → Privacy & Security → Security → Open Anyway, or clear the quarantine flag with xattr -dr com.apple.quarantine /Applications/DeepWork.app. If a release publishes a SHA-256 checksum, compare it before installing."
                 }
               }
             ]

@@ -26,14 +26,14 @@ export class Time {
     src: 'screenshots/time-dark.webp',
     width: 1440,
     height: 900,
-    alt: 'The Time by Task page: this month’s focused time, sessions, active days and tasks, a What this says reading, and Code review as one line with 56 hours 46 minutes, 170 sessions and 85 days of history.',
+    alt: 'The Time by Task page: this month’s focused time, sessions, active days and tasks, a share-of-focus allocation bar, a What this says reading, and Code review grouped as one line with its all-time total and rhythm.',
   };
 
   readonly detailShot = {
     src: 'screenshots/time-detail.webp',
     width: 1440,
     height: 900,
-    alt: 'The Time by Task detail sheet for Code review: this period and all-time totals, average session, 71% consistency, a week-by-week breakdown and the recent sessions with their dates and durations.',
+    alt: 'The Time by Task detail sheet for Code review: this period and all-time totals, average session, consistency, a week-by-week breakdown and the recent sessions with their dates and durations.',
   };
 
   readonly ranges = TIME_RANGES;
@@ -54,7 +54,7 @@ export class Time {
     },
     {
       title: 'The sessions are still there',
-      body: 'Open a row for the breakdown by week, the averages and the individual sessions behind the number.',
+      body: 'Open a row for the breakdown by week, the averages and the individual sessions behind the number. A share-of-focus bar shows how the period divides between the work you actually did.',
     },
     {
       title: 'Untasked time is shown',

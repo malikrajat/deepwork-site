@@ -110,12 +110,18 @@ function isBlockedAdNoise(text) {
 
 /** Every section the navigation promises. */
 const SECTION_IDS = [
+  'product',
+  'promise',
   'whats-new',
+  'beyond',
   'focus',
   'planner',
   'tasks',
   'matrix',
   'time',
+  'goals',
+  'progress',
+  'voice',
   'habits',
   'hydration',
   'insights',
@@ -242,8 +248,17 @@ async function main() {
   const llms = fs.existsSync('public/llms.txt') ? fs.readFileSync('public/llms.txt', 'utf8') : '';
   check(llms.length > 2000, `llms.txt is a real index (${llms.length} bytes)`);
   check(
-    ['Pomodoro', 'free', 'SQLite', 'no account'].every((fact) => llms.includes(fact)),
-    'llms.txt states the key facts in plain text',
+    [
+      'Pomodoro',
+      'free',
+      'SQLite',
+      'no account',
+      'Completely private',
+      'Completely offline',
+      'No card',
+      'Nothing to cancel',
+    ].every((fact) => llms.includes(fact)),
+    'llms.txt states the key facts and promise keywords in plain text',
   );
   // The application repository gained an MIT licence and the crawler index
   // claims it. If the licence ever changes, this fails rather than going
@@ -657,10 +672,18 @@ async function main() {
     check(noJs.images >= 10, `no-JS: the screenshots are in the document (found ${noJs.images})`);
     check(noJs.text.length > 12000, `no-JS: the page reads as prose (${noJs.text.length} chars)`);
     check(
-      ['Pomodoro', 'Eisenhower', 'Time by Task', 'SQLite'].every((phrase) =>
-        noJs.text.includes(phrase),
-      ),
-      'no-JS: the product claims are in the text, not in a script',
+      [
+        'Pomodoro',
+        'Eisenhower',
+        'Time by Task',
+        'SQLite',
+        'Completely private',
+        'Completely offline',
+        'No account',
+        'No card',
+        'Nothing to cancel',
+      ].every((phrase) => noJs.text.includes(phrase)),
+      'no-JS: the product claims and promise keywords are in the text, not in a script',
     );
 
     await context.close();

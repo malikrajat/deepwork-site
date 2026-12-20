@@ -2,7 +2,7 @@
   "id": "/deepwork-site/",
   "name": "DeepWork — Focus better. Work deeper.",
   "short_name": "DeepWork",
-  "description": "The DeepWork product site: a free Pomodoro timer, task manager and standing-reminder app that keeps its data on your own machine.",
+  "description": "The DeepWork product site: a free, completely private and offline focus timer, task manager, goal planner and voice studio that keeps your data on your own machine — no account, no card, nothing to cancel.",
   "lang": "en",
   "dir": "ltr",
   "start_url": ".",
@@ -65,6 +65,27 @@
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Standing reminders that keep asking until answered"
+    },
+    {
+      "src": "screenshots/goals-dark.webp",
+      "sizes": "1800x1125",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Goals: structured objectives extracted offline from your records"
+    },
+    {
+      "src": "screenshots/progress-dark.webp",
+      "sizes": "1800x1125",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Progress: velocity, projections, charts and adaptive rescheduling"
+    },
+    {
+      "src": "screenshots/voice-dark.webp",
+      "sizes": "1800x1125",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Offline voice and language: dictation, vocabulary, commands and translation"
     }
   ],
   "shortcuts": [
@@ -76,10 +97,17 @@
       "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
     },
     {
-      "name": "What's new in 3.0",
+      "name": "What's new in 7.1",
       "short_name": "What's new",
-      "description": "Time by Task, standing reminders and quiet controls",
+      "description": "Goals, Breakdown, Progress, offline voice and three languages",
       "url": "./#whats-new",
+      "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
+    },
+    {
+      "name": "The promise",
+      "short_name": "Private & offline",
+      "description": "Completely private, completely offline, no account, no card, nothing to cancel",
+      "url": "./#promise",
       "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
     },
     {

@@ -1,0 +1,61 @@
+<section class="section section--raised" id="progress">
+  <div class="shell">
+    <div class="section__head" dwReveal>
+      <p class="eyebrow">Progress &amp; adaptive rescheduling</p>
+      <h2 class="h2 section__title">
+        Know what is slipping<br />
+        <span class="grad">before the deadline does.</span>
+      </h2>
+      <p class="lead section__lead">
+        Progress rolls up every goal, milestone, task and subtask from your own focus sessions,
+        compares actual pace with the plan, projects finish dates, and — when life interrupts —
+        proposes a rescheduled plan you approve before anything moves. Every figure, chart, check-in
+        and tip is deterministic local arithmetic over your own records; no model is called and
+        nothing is uploaded.
+      </p>
+    </div>
+
+    <div dwReveal>
+      <div class="frame">
+        <div class="frame__bar">
+          <span class="frame__dots" aria-hidden="true">
+            <span class="frame__dot"></span>
+            <span class="frame__dot"></span>
+            <span class="frame__dot"></span>
+          </span>
+          <span class="frame__title">DeepWork — Progress &amp; adaptive rescheduling</span>
+        </div>
+        <img
+          class="frame__screen"
+          ngSrc="{{ shot.src }}"
+          [width]="shot.width"
+          [height]="shot.height"
+          [alt]="shot.alt"
+        />
+      </div>
+    </div>
+
+    <ul class="grid grid--3 block-start">
+      @for (card of cards; track card.title; let i = $index) {
+        <li class="card card--edge card--hover" dwReveal [dwRevealDelay]="i * 60">
+          <span class="card__icon" aria-hidden="true">{{ card.glyph }}</span>
+          <h3 class="card__title">{{ card.title }}</h3>
+          <p class="card__body">{{ card.body }}</p>
+        </li>
+      }
+    </ul>
+
+    <div class="grid grid--2 block-start">
+      <blockquote class="quote" dwReveal>
+        “Deterministic · offline · nothing leaves this machine.”
+        <cite>The line the Progress page prints under its own title.</cite>
+      </blockquote>
+      <p class="reading-note" dwReveal>
+        Applying a reschedule proposal updates the affected goal and its unfinished milestone dates,
+        re-runs the breakdown around the disrupted capacity and records what changed in the applied
+        history. Reopening the page never extends the same disruption twice — only a new one starts
+        a new proposal.
+      </p>
+    </div>
+  </div>
+</section>

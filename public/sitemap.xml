@@ -15,20 +15,20 @@
 >
   <url>
     <loc>https://deepwork.rajatmalik.dev/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
 
     <image:image>
       <image:loc>https://deepwork.rajatmalik.dev/screenshots/dashboard-dark.webp</image:loc>
-      <image:title>DeepWork dashboard — focus clock and today's tasks</image:title>
-      <image:caption>The DeepWork dashboard: a focus session running, today's tasks, and cards for the session cycle, the day's plan and today's water intake.</image:caption>
+      <image:title>DeepWork dashboard — focus clock, daily goal and live activity</image:title>
+      <image:caption>The DeepWork dashboard: a 25-minute focus session linked to Write the launch note, the daily focus goal at 4 of 8, the session cycle, and the live activity rail of today's sessions.</image:caption>
     </image:image>
 
     <image:image>
       <image:loc>https://deepwork.rajatmalik.dev/screenshots/tasks-dark.webp</image:loc>
       <image:title>DeepWork task board — To Do, In Progress, Done</image:title>
-      <image:caption>The Tasks page: a three-column board with cards coloured by status, and the task list beside it.</image:caption>
+      <image:caption>The Tasks page: the Today section as a three-column board with cards coloured by status, date sections below and Focus next, Export, Import and Add Task actions above.</image:caption>
     </image:image>
 
     <image:image>
@@ -64,7 +64,31 @@
     <image:image>
       <image:loc>https://deepwork.rajatmalik.dev/screenshots/reminders-dark.webp</image:loc>
       <image:title>DeepWork standing reminders</image:title>
-      <image:caption>The Reminders page: standing reminders, the current question with Done, Snooze 10 min and Stop, and the ones waiting behind it.</image:caption>
+      <image:caption>The Reminders page: a Write one down form with one-tap times, the standing reminder question with Done, Snooze 10 min and Stop, and one more waiting behind it.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://deepwork.rajatmalik.dev/screenshots/goals-dark.webp</image:loc>
+      <image:title>DeepWork Goals — structured objectives from your own records</image:title>
+      <image:caption>The Goals page: Goal extraction over local records, focus alignment, status chips and ranked immediate priorities.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://deepwork.rajatmalik.dev/screenshots/breakdown-dark.webp</image:loc>
+      <image:title>DeepWork Breakdown &amp; schedule — daily task breakdown in 25-minute steps</image:title>
+      <image:caption>The Breakdown &amp; schedule page: goal plans and focus blocks above the Daily task breakdown, with today's tasks split into 25-minute micro-tasks and mandatory breaks.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://deepwork.rajatmalik.dev/screenshots/progress-dark.webp</image:loc>
+      <image:title>DeepWork Progress &amp; adaptive rescheduling</image:title>
+      <image:caption>The Progress &amp; adaptive rescheduling page: deep-work totals, completion rate, actual vs planned velocity, macro analytics tiles and donut charts for completed vs remaining, goal status mix and time allocation.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://deepwork.rajatmalik.dev/screenshots/voice-dark.webp</image:loc>
+      <image:title>DeepWork Voice &amp; language — offline dictation and translation</image:title>
+      <image:caption>The Voice &amp; language page: zero network calls, local Whisper.cpp engine and latency budget, dictation states, runtime status and tabs for the dictation pad, pipeline tester, translation, vocabulary, engine and DSP, privacy and cache, and accessibility.</image:caption>
     </image:image>
 
     <image:image>
@@ -76,7 +100,7 @@
     <image:image>
       <image:loc>https://deepwork.rajatmalik.dev/screenshots/completion-dark.webp</image:loc>
       <image:title>DeepWork answerable completion alert</image:title>
-      <image:caption>The dashboard with a completion alert offering Pause, Next, Resume and Hold up on the alert itself.</image:caption>
+      <image:caption>The dashboard with a completion alert offering Pause, Skip current, Start and Silent on the alert itself.</image:caption>
     </image:image>
 
     <image:image>
@@ -105,19 +129,19 @@
   -->
   <url>
     <loc>https://deepwork.rajatmalik.dev/privacy/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://deepwork.rajatmalik.dev/terms/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://deepwork.rajatmalik.dev/contact/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -188,7 +212,7 @@
   </url>
   <url>
     <loc>https://deepwork.rajatmalik.dev/about/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

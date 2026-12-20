@@ -5,8 +5,9 @@
       <h2 class="h2 section__title">Built for the device you are holding</h2>
       <p class="lead section__lead">
         Open DeepWork on a phone, a tablet, a laptop, a desktop monitor or a television browser and
-        you get the same application and the same features. What changes is the layout: it is built
-        around the width it is given, rather than shrunk until it fits.
+        you get the same application and the same core features. What changes is the layout: it is
+        built around the width it is given, rather than shrunk until it fits. Start it locally —
+        completely private, completely offline, no account and no card.
       </p>
     </div>
 
@@ -36,13 +37,16 @@
 
       <div class="story__body" dwReveal [dwRevealDelay]="90">
         <div class="chip-row">
-          <span class="chip chip--accent">New in 3.0</span>
+          <span class="chip chip--accent">Added in 3.0</span>
           <span class="chip">Desktop, installed or tab</span>
         </div>
         <h3 class="h3">It knows whether it is an app, a tab or a phone</h3>
         <p class="lead lead--sm">
           The three surfaces have different powers, and the app reads which one it is instead of
-          printing the same installation instructions to every browser.
+          printing the same installation instructions to every browser. The desktop build adds
+          native notifications, the tray and mini widget, and the bundled offline speech model; the
+          browser build installs as an app, works offline after the first visit and uses the
+          browser’s own engine for field microphones.
         </p>
         <ul class="feature-list">
           @for (point of installPoints; track point) {
@@ -136,10 +140,11 @@
     </div>
 
     <p class="disclaimer" dwReveal>
-      <strong>One thing that does not change:</strong> nothing syncs across these devices. Each
-      browser and each installation keeps its own local database, so the same app on two screens is
-      two separate sets of data — on purpose, and exactly as it is on the desktop. Moving work
-      between them is a CSV export and import, which is written down in the FAQ.
+      <strong>One thing that does not change:</strong> nothing syncs across these devices, because
+      there is no cloud to sync through. Each browser and each installation keeps its own local
+      data, so the same app on two screens is two separate sets of data — on purpose, your data,
+      your machine, no account, no card, nothing to cancel. Moving work between them is a JSON or
+      CSV export and import, which is written down in the FAQ.
     </p>
   </div>
 </section>

@@ -26,15 +26,15 @@ export class Quiet {
   readonly panelShot = {
     src: 'screenshots/quiet-sheet.webp',
     width: 460,
-    height: 508,
-    alt: 'The Focus & reminders panel: Focus mode with Enter focus, Pause reminders for 30 minutes, 1 hour, 4 hours or until resume, and a reminder sound mute for 30 minutes, 1 hour or the rest of today.',
+    height: 526,
+    alt: 'The Focus & reminders panel: Focus mode with Enter focus, Pause reminders for 30 minutes, 1 hour, 4 hours or until you resume, and a reminder sound mute for 30 minutes, 1 hour or the rest of today.',
   };
 
   readonly alertShot = {
     src: 'screenshots/completion-dark.webp',
     width: 1440,
     height: 900,
-    alt: 'The DeepWork dashboard with a completion alert in the corner: Focus session complete, with Pause, Next, Resume and Hold up as buttons on the alert itself.',
+    alt: 'The DeepWork dashboard with an answerable completion alert in the corner: Task is over, with Pause, Skip current, Start and Silent as buttons on the alert itself.',
   };
 
   readonly controls = QUIET_CONTROLS;

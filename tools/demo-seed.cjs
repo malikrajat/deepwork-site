@@ -53,7 +53,7 @@ const settings = {
   waterStart: '09:00',
   waterEnd: '18:00',
   waterIntervalMinutes: 60,
-  waterAmountMl: 250,
+  waterAmountMl: 50,
   waterGoalMl: 2000,
   waterAutoLogWhenMinimized: true,
   carryForwardTasks: true,
@@ -123,7 +123,7 @@ for (let i = 0; i < 6; i++) {
 const current = {
   id: nextId('task-now'),
   title: 'Write the launch note',
-  description: 'The three paragraphs that explain what changed in 3.0.',
+  description: 'The three paragraphs that explain what changed in 7.1.',
   status: 'in-progress',
   quadrant: 'urgent-important',
   priority: 1,
@@ -480,6 +480,98 @@ const standingReminders = [
   }),
 ];
 
+const slidesId = tasks.find((task) => task.title === 'Prepare the demo slides')?.id ?? null;
+
+/**
+ * Two tracked goals, so the Goals, Breakdown and Progress captures show a
+ * structured plan rather than only suggested extraction. Their windows sit
+ * around the capture date and their linked tasks exist in the seeded board.
+ */
+const goals = [
+  {
+    id: 'goal-launch',
+    name: 'Ship the DeepWork launch note and demo',
+    why: 'Two high-leverage launch tasks are open, with 4 h of focused writing already logged this month.',
+    domain: 'professional',
+    startDate: dayKey(21),
+    endDate: dayKey(-14),
+    frequency: {
+      cadence: 'weekly',
+      interval: 1,
+      days: [1, 3, 5],
+      sessionsPerWeek: 3,
+      note: 'Three focus blocks a week.',
+    },
+    breakdownMethod: 'weekly-sprints',
+    breakdownNote: 'Draft in the first week, review in the second, publish in the last.',
+    milestones: [
+      {
+        id: 'goal-launch-ms-1',
+        title: 'Finish the launch note draft',
+        targetDate: dayKey(7),
+        done: true,
+      },
+      {
+        id: 'goal-launch-ms-2',
+        title: 'Record the six-slide demo',
+        targetDate: dayKey(-2),
+        done: false,
+      },
+      {
+        id: 'goal-launch-ms-3',
+        title: 'Publish and announce',
+        targetDate: dayKey(-10),
+        done: false,
+      },
+    ],
+    parentId: null,
+    linkedTaskIds: [current.id, ...writingIds.slice(0, 2), slidesId].filter(Boolean),
+    focusAlignment: 88,
+    origin: 'extracted',
+    createdAt: iso(at(21, 9)),
+    updatedAt: iso(at(1, 17)),
+    completedAt: null,
+  },
+  {
+    id: 'goal-reading',
+    name: 'Turn the Shape Up notes into a team playbook',
+    why: 'Reading is a regular habit and the open reading task sits in the neither quadrant for a reason.',
+    domain: 'personal',
+    startDate: dayKey(14),
+    endDate: dayKey(-21),
+    frequency: {
+      cadence: 'daily',
+      interval: 1,
+      days: [],
+      sessionsPerWeek: 2,
+      note: 'Two short reading blocks a week.',
+    },
+    breakdownMethod: 'checklist',
+    breakdownNote: 'Read, summarise, then share one page with the team.',
+    milestones: [
+      {
+        id: 'goal-reading-ms-1',
+        title: 'Finish chapter 4 notes',
+        targetDate: dayKey(-1),
+        done: false,
+      },
+      {
+        id: 'goal-reading-ms-2',
+        title: 'Write the one-page playbook',
+        targetDate: dayKey(-14),
+        done: false,
+      },
+    ],
+    parentId: null,
+    linkedTaskIds: [],
+    focusAlignment: 72,
+    origin: 'manual',
+    createdAt: iso(at(14, 20)),
+    updatedAt: iso(at(2, 20)),
+    completedAt: null,
+  },
+];
+
 const timerState = {
   isRunning: false,
   type: 'work',
@@ -499,6 +591,7 @@ function buildDemo({ standing = false, timer = null } = {}) {
     deepwork_habitEntries: habitEntries,
     deepwork_journal: journal,
     deepwork_waterIntake: waterIntake,
+    deepwork_goals: goals,
     deepwork_timerState: timer ? { ...timerState, ...timer } : timerState,
     'deepwork.standingReminders.v1': standing ? standingReminders : futureReminders,
   };

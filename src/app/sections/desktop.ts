@@ -22,14 +22,14 @@ export class Desktop {
     src: 'screenshots/settings-dark.webp',
     width: 1440,
     height: 900,
-    alt: 'DeepWork Settings: focus session lengths, notification sound and repeat interval, water reminder options, desktop behaviour switches, theme and log tools.',
+    alt: 'DeepWork Settings: a search field and section chips for Timer, Tasks, Notifications, Water, Movement, Appearance, Language, Quiet, Data and Shortcuts, with timer lengths, Carry forward unfinished tasks, Focus & quiet controls and notification options visible.',
   };
 
   readonly switches = [
     {
       name: 'Start with system',
       state: 'Asked once',
-      body: 'A full dialog on first launch offers to start DeepWork when you sign in, leading with what that is worth. No installer writes a startup entry — you ask for it, in the app — and an install whose entry already exists never sees the question.',
+      body: 'A first-launch dialog offers to start DeepWork when you sign in, along with always on top and keeping it running in the tray — nothing is switched on unless you ask. No installer writes a startup entry, and an install whose entry already exists never sees the question.',
     },
     {
       name: 'Always on top',

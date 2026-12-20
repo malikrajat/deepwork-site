@@ -122,7 +122,7 @@
           to sign in to — just the three routes below, and a form that reaches the same inbox.
         </p>
         <p class="doc__meta">
-          <span><time datetime="2026-11-28">Last updated 28 November 2026</time></span>
+          <span><time datetime="2026-12-20">Last updated 20 December 2026</time></span>
           <span>No account needed</span>
           <span>Read by a person</span>
           <span>No phone line</span>
@@ -216,11 +216,25 @@
               <div class="field field--split">
                 <div class="field">
                   <label for="name">Your name</label>
-                  <input id="name" name="name" type="text" autocomplete="name" required />
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    maxlength="120"
+                    required
+                  />
                 </div>
                 <div class="field">
                   <label for="email">Your email</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required />
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="200"
+                    required
+                  />
                 </div>
               </div>
 
@@ -241,6 +255,7 @@
                 <textarea
                   id="message"
                   name="message"
+                  maxlength="6000"
                   required
                   placeholder="What happened, what you expected, and anything you have already tried."
                 ></textarea>
@@ -293,7 +308,10 @@
 
     <footer class="footer">
       <div class="shell footer__inner">
-        <span>© 2026 DeepWork · maintained by Rajat Malik</span>
+        <span
+          >© 2026 DeepWork · maintained by Rajat Malik · Completely private · Completely offline ·
+          Your data, your machine · No account · No card · Nothing to cancel</span
+        >
         <nav class="footer__links" aria-label="Footer">
           <a href="/">Home</a>
           <a href="/guides/">Guides</a>
