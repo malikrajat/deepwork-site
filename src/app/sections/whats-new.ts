@@ -7,11 +7,12 @@ import { RELEASE_NOTES } from '../core/site';
  * What's new since the site last described the app.
  *
  * The page last described 3.0.0. This section is the honest bridge from there
- * to 7.1.1: the new feature areas that earned their own sections link to those
+ * to 4.0.0: the new feature areas that earned their own sections link to those
  * sections, and everything else is a release-by-release list of the changes
  * that alter a working day. Every line is grounded in the application's
- * CHANGELOG and specs; the list is in `RELEASE_NOTES` so it can be checked in
- * one place.
+ * CHANGELOG, docs/software-gc.md, docs/memory-footprint.md,
+ * docs/security-audit.md and specs; the list is in `RELEASE_NOTES` so it can be
+ * checked in one place.
  */
 @Component({
   selector: 'dw-whats-new',
@@ -38,7 +39,13 @@ export class WhatsNew {
       href: '#voice',
       chip: 'New page · /voice',
       title: 'Offline voice & three languages',
-      body: 'Whisper.cpp runs inside the desktop app against a bundled model, Ctrl/Cmd+Shift+V dictates from any page, spoken commands create real tasks and goals, a nine-language dictionary translator runs offline, and the interface ships in English, German and French.',
+      body: 'Whisper.cpp runs inside the desktop app against a bundled model on a portable CPU backend, Ctrl/Cmd+Shift+V dictates from any page, spoken commands create real tasks and goals, a nine-language dictionary translator runs offline, and the interface ships in English, German and French.',
+    },
+    {
+      href: '#built-lean',
+      chip: 'New in 4.0',
+      title: 'Rust core, software GC & hardened security',
+      body: 'A size-optimised Rust core, WebView2 LOW memory target in the tray, SoftwareGcService with bounded caches and disposal scopes, strict CSP with allowlisted capabilities, SHA-256 verified updates and XChaCha20 + HMAC-SHA256 encrypted voice cache.',
     },
   ] as const;
 }

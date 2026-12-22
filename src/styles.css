@@ -95,10 +95,11 @@
     rgba(6, 182, 212, 0.16) 100%
   );
 
-  /* Text — three steps, all legible on the near-black surface. */
-  --text: #f2f0ff;
-  --text-2: #b6b2d0;
-  --text-3: #8b87ab;
+  /* Text — three steps aligned with the app's own 4.0 tokens, all legible on
+     the near-black surface (17:1, 9:1 and 5.5:1 against the background). */
+  --text: #f7f5ff;
+  --text-2: #cfcbe6;
+  --text-3: #aaa6c4;
 
   /* Semantic */
   --success: #34d399;
@@ -179,9 +180,9 @@ html[data-theme='light'] {
     rgba(8, 145, 178, 0.12) 100%
   );
 
-  --text: #0f172a;
-  --text-2: #475569;
-  --text-3: #5b6478;
+  --text: #0b1220;
+  --text-2: #334155;
+  --text-3: #4b5563;
 
   --success: #059669;
   --warning: #d97706;
@@ -865,10 +866,11 @@ html[data-theme='light'] .section--raised {
   gap: 0.5rem;
 }
 
-/* Nine links, the brand and two controls do not fit the shell at the 0.8rem
+/* Ten links, the brand and two controls do not fit the shell at the 0.8rem
    padding a narrower row gets away with, so above the drawer breakpoint the
-   padding tightens by 2.4px a side. That is invisible at this size, and it buys
-   the About link its room without shortening anybody's label. */
+   padding tightens to 0.65rem a side. That is invisible at this size, and it
+   buys the longer labels (Built lean, What's new, Get started) their room
+   without shortening anybody's label. */
 @media (min-width: 1181px) {
   .nav__link {
     padding-inline: 0.65rem;
@@ -2645,11 +2647,17 @@ html[data-theme='light'] .code {
   color: var(--text-3);
   line-height: 1.7;
 }
-/* One panel, centred and narrow: the list is read rather than compared, so it
-   does not earn a second column. */
+/* Strengths and honest limits side by side: the claim is easier to believe
+   when its boundary is written down beside it. */
 .why__grid {
-  max-width: 46rem;
+  max-width: 68rem;
   margin-inline: auto;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .why__grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
 }
 /* The claim, then the sentence that supports it. */
 .panel__list b {
@@ -2770,9 +2778,15 @@ html[data-theme='light'] .code {
 }
 
 .new__headlines {
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
   margin: 0;
   padding: 0;
+}
+@media (min-width: 780px) {
+  .new__headlines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .new__card {
   display: flex;
@@ -3355,7 +3369,7 @@ html[data-theme='light'] .about__portrait {
   color: var(--text-3);
 }
 
-/* ===== The promise, hero keywords and 7.1 sections ====================== */
+/* ===== The promise, hero keywords and USP/performance sections ========== */
 .hero__claim {
   max-width: 36rem;
   margin-bottom: 1rem;
@@ -3366,13 +3380,61 @@ html[data-theme='light'] .about__portrait {
   color: var(--text);
 }
 .hero__keywords {
-  max-width: 36rem;
-  margin-bottom: 1.5rem;
+  max-width: 37rem;
+  margin-bottom: 0.5rem;
   list-style: none;
   padding: 0;
 }
 .hero__keywords .chip {
   white-space: normal;
+}
+
+/* The four facts under the hero: one row of glass tiles. On a phone they sit
+   two-by-two, still readable at 320px because the value and label stack. */
+.usp-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .usp-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.usp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius);
+}
+.usp-stat__value {
+  font-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.usp-stat__label {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+/* The hero stats sit below the two-column hero, inside the same wide shell. */
+.hero__stats {
+  margin-top: clamp(2.5rem, 5vw, 4.25rem);
+  padding-top: 0;
+}
+.built__cards {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+.built__caveat p + p {
+  margin-top: 0.65rem;
 }
 
 .promise__keywords {

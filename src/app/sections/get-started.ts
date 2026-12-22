@@ -69,8 +69,8 @@ export class GetStarted {
   ];
 
   readonly notes = [
-    'Free, MIT-licensed, and yours to keep. No account, no card, no trial, no subscription — nothing to cancel.',
-    'Your data, your machine: completely private, completely offline. No cloud, no tracking of your work, nothing uploaded.',
+    'Free, MIT-licensed, and yours to keep. No account needed, no credit card, no trial, no subscription — nothing to cancel.',
+    'Your data, your machine: privacy-first, local-first and completely offline. No cloud, no tracking of your work, nothing uploaded. The desktop core is Rust (Tauri 2), built to stay fast, light on memory and quiet on battery.',
     'Windows 10 or later, recent macOS, or most Linux distributions — or any modern browser. The installers are unsigned, so Windows or macOS may ask before first launch; the FAQ explains the two clicks.',
   ] as const;
 }

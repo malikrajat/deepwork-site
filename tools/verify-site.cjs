@@ -112,6 +112,7 @@ function isBlockedAdNoise(text) {
 const SECTION_IDS = [
   'product',
   'promise',
+  'built-lean',
   'whats-new',
   'beyond',
   'focus',
@@ -257,8 +258,14 @@ async function main() {
       'Completely offline',
       'No card',
       'Nothing to cancel',
+      'Privacy first',
+      'Local first',
+      'Rust',
+      'No requestAnimationFrame loops',
+      '4.0.0',
+      '#built-lean',
     ].every((fact) => llms.includes(fact)),
-    'llms.txt states the key facts and promise keywords in plain text',
+    'llms.txt states the key facts, promise keywords and 4.0 engineering facts in plain text',
   );
   // The application repository gained an MIT licence and the crawler index
   // claims it. If the licence ever changes, this fails rather than going
@@ -592,6 +599,15 @@ async function main() {
   check(hasType('WebSite'), 'WebSite structured data is present');
   check(/"featureList"\s*:/.test(head), 'the application declares its feature list');
   check(
+    /"softwareVersion"\s*:\s*"([^"]+)"/.exec(head)?.[1] ===
+      /version:\s*'([^']+)'/.exec(siteSource)?.[1],
+    'the structured-data softwareVersion matches site.ts',
+  );
+  check(
+    /"featureList"\s*:\s*\[[\s\S]*?Rust-powered Tauri 2/.test(head),
+    'the feature list carries the Rust-powered core fact',
+  );
+  check(
     !/"aggregateRating"\s*:/.test(head),
     'no invented rating is claimed (the word may only appear in a comment)',
   );
@@ -682,8 +698,18 @@ async function main() {
         'No account',
         'No card',
         'Nothing to cancel',
+        'Privacy first',
+        'Local first',
+        'No account needed',
+        'No credit card',
+        'No tracking of your work',
+        'Rust-powered core',
+        'Rust core',
+        'Lean by design',
+        'Battery-minded',
+        '14.2 MB',
       ].every((phrase) => noJs.text.includes(phrase)),
-      'no-JS: the product claims and promise keywords are in the text, not in a script',
+      'no-JS: the product claims, promise keywords and performance facts are in the text, not in a script',
     );
 
     await context.close();
@@ -771,6 +797,41 @@ async function main() {
     await page.waitForTimeout(200);
     const open = await page.locator('.faq__item[open]').count();
     check(open >= 1, 'FAQ opens on click');
+
+    /* Structured data has to say the same words a visitor reads. The FAQPage
+       graph is checked against the rendered FAQ rather than trusted to have
+       been edited alongside `FAQ` in site.ts. */
+    const faqSync = await page.evaluate(() => {
+      const rendered = Array.from(document.querySelectorAll('.faq__item')).map((item) => ({
+        q: (item.querySelector('.faq__question')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        a: (item.querySelector('.faq__answer')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      }));
+      const graph = Array.from(
+        document.querySelectorAll('script[type="application/ld+json"]'),
+      ).flatMap((script) => {
+        try {
+          const data = JSON.parse(script.textContent || '{}');
+          return Array.isArray(data['@graph']) ? data['@graph'] : [data];
+        } catch {
+          return [];
+        }
+      });
+      const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
+      const structured = (faqNode?.mainEntity ?? []).map((item) => ({
+        q: (item.name ?? '').replace(/\s+/g, ' ').trim(),
+        a: (item.acceptedAnswer?.text ?? '').replace(/\s+/g, ' ').trim(),
+      }));
+      return { rendered, structured };
+    });
+    check(
+      faqSync.rendered.length >= 15 &&
+        faqSync.structured.length === faqSync.rendered.length &&
+        faqSync.rendered.every(
+          (item, index) =>
+            item.q === faqSync.structured[index]?.q && item.a === faqSync.structured[index]?.a,
+        ),
+      `FAQPage structured data matches the ${faqSync.rendered.length} visible FAQ answers`,
+    );
 
     if (errors.length) notes.push(`  errors: ${errors.slice(0, 4).join(' | ')}`);
 
