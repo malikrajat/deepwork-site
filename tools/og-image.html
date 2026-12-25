@@ -42,7 +42,7 @@
         position: relative;
         font-family: 'Inter', system-ui, sans-serif;
         background: #080613;
-        color: #f2f0ff;
+        color: #f7f5ff;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -116,16 +116,18 @@
       }
 
       p.lead {
-        max-width: 30ch;
+        max-width: 28ch;
         font-size: 21px;
         line-height: 1.5;
-        color: #b6b2d0;
-        margin-bottom: 34px;
+        color: #cfcbe6;
+        margin-bottom: 30px;
       }
 
       .chips {
         display: flex;
+        flex-wrap: wrap;
         gap: 10px;
+        max-width: 560px;
       }
 
       .chip {
@@ -135,7 +137,7 @@
         background: rgba(255, 255, 255, 0.06);
         font-size: 15px;
         font-weight: 550;
-        color: #f2f0ff;
+        color: #f7f5ff;
       }
 
       .chip--accent {
@@ -190,7 +192,7 @@
         font-family: 'JetBrains Mono', monospace;
         font-size: 14px;
         letter-spacing: 0.06em;
-        color: #8b87ab;
+        color: #aaa6c4;
       }
     </style>
   </head>
@@ -206,13 +208,13 @@
         </div>
         <h1>Focus better.<br />Work <span class="grad">deeper</span>.</h1>
         <p class="lead">
-          Completely private. Completely offline. Your data, your machine — no account, no card,
-          nothing to cancel.
+          Privacy first. Local first. Your data, your machine — no account needed, no credit card,
+          no cloud, nothing to cancel.
         </p>
         <div class="chips">
-          <span class="chip chip--accent">Free · MIT licensed</span>
-          <span class="chip">No account · No card</span>
-          <span class="chip">Nothing to cancel</span>
+          <span class="chip chip--accent">Rust-powered core</span>
+          <span class="chip">No account needed · No credit card</span>
+          <span class="chip">Free · MIT licensed</span>
         </div>
       </div>
     </div>
@@ -226,6 +228,6 @@
       <img src="../public/screenshots/dashboard-dark.webp" alt="" />
     </div>
 
-    <div class="footer-line">WINDOWS · MACOS · LINUX · ANY BROWSER · YOUR DATA, YOUR MACHINE</div>
+    <div class="footer-line">WINDOWS · MACOS · LINUX · BROWSER · RUST CORE</div>
   </body>
 </html>

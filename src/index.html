@@ -19,7 +19,7 @@
 
     <meta
       name="description"
-      content="DeepWork is a free Pomodoro timer, task manager, goal planner and offline voice app for Windows, macOS, Linux and any browser. Completely private and completely offline: your data stays on your machine, with no account, no card, no cloud and nothing to cancel."
+      content="DeepWork is a free, privacy-first, local-first Pomodoro timer, task manager, goal planner and offline voice studio for Windows, macOS, Linux and any browser. Rust-powered and lightweight, completely offline: your data stays on your machine — no account needed, no credit card, no cloud and nothing to cancel."
     />
     <link rel="canonical" href="https://deepwork.rajatmalik.dev/" />
 
@@ -47,7 +47,7 @@
     <meta property="og:title" content="DeepWork — Free Pomodoro Timer, Tasks &amp; Reminders" />
     <meta
       property="og:description"
-      content="A free focus timer, task manager, goal planner and offline voice studio for desktop and browser. Completely private, completely offline, your data on your machine — no account, no card, no cloud, nothing to cancel."
+      content="A free, privacy-first, local-first focus timer, task manager, goal planner and offline voice studio for desktop and browser. Rust-powered, fast and light; completely private, completely offline, your data on your machine — no account needed, no credit card, no cloud, nothing to cancel."
     />
     <meta property="og:url" content="https://deepwork.rajatmalik.dev/" />
     <meta property="og:image" content="https://deepwork.rajatmalik.dev/og-image.png" />
@@ -63,7 +63,7 @@
     <meta name="twitter:title" content="DeepWork — Free Pomodoro Timer, Tasks &amp; Reminders" />
     <meta
       name="twitter:description"
-      content="A free focus timer, task manager, goal planner and offline voice studio for desktop and browser. Completely private, completely offline, your data on your machine — no account, no card, no cloud, nothing to cancel."
+      content="A free, privacy-first, local-first focus timer, task manager, goal planner and offline voice studio for desktop and browser. Rust-powered, fast and light; completely private, completely offline, your data on your machine — no account needed, no credit card, no cloud, nothing to cancel."
     />
     <meta name="twitter:image" content="https://deepwork.rajatmalik.dev/og-image.png" />
     <meta
@@ -227,9 +227,9 @@
             "applicationCategory": "ProductivityApplication",
             "applicationSubCategory": "Pomodoro timer, task manager, goals planner, offline voice dictation and translation",
             "operatingSystem": "Windows, macOS, Linux, Web browser",
-            "softwareVersion": "7.1.1",
+            "softwareVersion": "4.0.0",
             "isAccessibleForFree": true,
-            "description": "A free, local-first focus timer, task manager, goal planner and offline voice studio. Pomodoro-style focus sessions with answerable alerts, a day planner, task board, Eisenhower matrix, Goals and Breakdown & schedule, Progress & adaptive rescheduling, Time by Task, standing reminders, habits, journalling, hydration and movement nudges, deterministic on-device analysis, English/German/French offline interface packs, and local voice dictation and translation — all stored in a local SQLite database (browser storage in the web build) with no account, no card, no cloud and nothing to cancel.",
+            "description": "A free, privacy-first, local-first focus timer, task manager, goal planner and offline voice studio. Rust-powered Tauri 2 desktop core with a size-optimised release build, local SQLite storage, deterministic on-device analysis, offline voice dictation and translation, and English, German and French interface packs — no account needed, no credit card, no cloud, no telemetry on your work and nothing to cancel.",
             "url": "https://deepwork.rajatmalik.dev/",
             "installUrl": "https://app.deepwork.rajatmalik.dev/",
             "downloadUrl": "https://github.com/malikrajat/deepwork/releases/latest",
@@ -246,9 +246,19 @@
               "@id": "https://deepwork.rajatmalik.dev/#author"
             },
             "featureList": [
+              "Privacy first and local first: one SQLite database on your machine (browser storage in the web build), no account needed, no credit card, no cloud sync and nothing to cancel",
+              "Rust-powered Tauri 2 desktop core with a size-optimised release profile (opt-level \"s\", LTO, single codegen unit, panic abort, stripped symbols)",
+              "Fast local deterministic analysis — insights, goals, breakdowns, schedules and progress computed from your own rows with no model and no network round trip",
+              "Lean on memory: measured 14.2 MB Rust process working set on Windows 11, WebView2 LOW memory target while parked in the tray, SoftwareGcService, BoundedCache and DisposalScope",
+              "Battery-minded: no requestAnimationFrame loops, countdown tick only while a session runs, release check cached for six hours with a timeout and no polling",
+              "Small built UI (3.98 MB); bundled Inter and JetBrains Mono fonts; the 181 MB bundled Whisper Small q5_1 model is the one large file and enables offline dictation",
+              "Hardened desktop shell: strict CSP, explicit capability allowlist, no release web inspector, prototype freezing, single-instance lock and an http/https/mailto link allowlist",
+              "Verified updates pinned to github.com/malikrajat/deepwork/releases with asset byte-size and SHA-256 digest checks when GitHub supplies one",
+              "XChaCha20 + HMAC-SHA256 encrypt-then-MAC temporary voice cache, in-memory audio ring buffer, optional text-only transcript history and no audio in backups",
+              "Journal HTML sanitised with an inert DOMParser allowlist; CSV formula triggers neutralised; spreadsheet imports enforce archive byte, entry and duplicate limits and reject DTD/XML entities",
               "Pomodoro-style focus timer with work, short break and long break sessions, an animated ring and answerable completion alerts",
               "Completion alerts carrying Pause, Skip current, Start and Silent, with a crossed notification returning after three minutes",
-              "Quiet controls: pause, timed sound mute, and focus mode on every surface, with answerable notifications",
+              "Quiet controls: pause, timed sound mute and focus mode on every surface, with answerable notifications",
               "Day planner that lays queued tasks onto a timeline of focus blocks with breaks reserved",
               "Task board with To Do, In Progress and Done columns, drag and drop, right-click actions and Start focus from every surface",
               "Today view with All / Open / Done filters and Focus next",
@@ -256,11 +266,11 @@
               "Goals: structured objectives extracted offline from tasks, sessions, journal notes, habits and logs, with evidence, milestones and timeline validation",
               "Breakdown & schedule: dated action blocks or milestones with finish-to-start dependencies and collision-free reserved focus blocks",
               "Daily task breakdown: today’s objectives split into 25-minute steps with mandatory 5-minute breaks after 50 minutes of continuous focus",
-              "Progress & adaptive rescheduling: roll-ups, velocity, projections, five charts, bottlenecks, disruption logging and approved reschedule proposals",
-              "Proactive progress check-ins, a tailored deep-work routine, productivity tips and a 1–5 feedback loop computed by local rules",
-              "Time by Task: focus sessions grouped by work title with all-time totals, rhythm, consistency and a share-of-focus bar",
+              "Progress & adaptive rescheduling: roll-ups, velocity, projections, charts, bottlenecks, disruption logging and approved reschedule proposals",
+              "Proactive progress check-ins, a tailored deep-work routine, productivity tips and a local deterministic 1–5 feedback loop",
+              "Time by Task: focus sessions grouped by work title with all-time totals, rhythm, consistency and a share-of-focus bar in a virtualised list",
               "Standing reminders that keep asking across a closed laptop and a restart until Done, Snooze or Stop",
-              "Offline voice dictation on desktop: Whisper.cpp in-process against a bundled Whisper Small model, global overlay on Ctrl/Cmd+Shift+V, custom vocabulary, spoken punctuation and hands-free task and goal creation",
+              "Offline voice dictation on desktop: Whisper.cpp in-process on a portable CPU backend against a bundled Whisper Small q5_1 model, global overlay on Ctrl/Cmd+Shift+V, custom vocabulary, spoken punctuation and hands-free task and goal creation",
               "Embedded nine-language dictionary translator covering English, Hindi, Spanish, French, German, Portuguese, Japanese, Chinese and Arabic, with script detection and RTL/CJK handling",
               "Offline interface languages in English, German and French with OS locale detection, live switching and locale-aware formatting",
               "Habit tracking with streaks, a 30-day check-in strip, Check in all and All / Still to do / At risk filters",
@@ -272,8 +282,7 @@
               "Import tasks from Excel or CSV with a validated preview, and export to CSV with 24 columns",
               "Command palette and quick jump on Ctrl/Cmd+K, keyboard shortcut panel on ?, and a grouped sidebar",
               "Desktop tray, an always-on-top window, a draggable floating mini widget and start with system",
-              "Local SQLite storage on desktop (browser storage in the web build), JSON backup and restore, no account, no card, no cloud sync and no telemetry on your work",
-              "Completely private, completely offline and secure by subtraction: no DeepWork server, no account system, no cloud sync and no cloud model; unsigned installers are stated plainly",
+              "Local SQLite storage on desktop (browser storage in the web build), JSON backup and restore with newest-20 backup pruning, and CSV export",
               "Dark, light and system themes; bundled fonts and locally generated tones work offline, and the browser build registers a service worker"
             ]
           },
@@ -286,7 +295,15 @@
                 "name": "Is DeepWork really free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. There is no paid tier, no subscription and no account to create, and no card is asked for at any point. The web app and the desktop installers are free to download and use."
+                  "text": "Yes. There is no paid tier, no subscription and no account needed, and no credit card is asked for at any point. The web app and the desktop installers are free to download and use."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is DeepWork fast and lightweight?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes — and the numbers are measured rather than promised. The desktop shell is Rust (Tauri 2) and the repository’s Windows 11 measurement puts its own process at 14.2 MB working set (6.8 MB private); the whole window measured about 90 MB because roughly six-sevenths is the Chromium WebView2 runtime the operating system supplies. The app’s own built web UI is 3.98 MB (every page, font, icon and screenshot), and the one deliberately large file is the bundled 181 MB Whisper Small speech model that makes offline dictation work. While the window is parked in the tray WebView2 is asked for its LOW memory target; SoftwareGcService prunes bounded caches when hidden, every five minutes or at 72% heap pressure. There are no requestAnimationFrame loops, the one-second countdown tick exists only while a session runs, and the update check is one request cached for six hours. The installers are unsigned, so Windows SmartScreen and macOS Gatekeeper may ask first."
                 }
               },
               {
@@ -310,7 +327,7 @@
                 "name": "Do I need an account?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. There is nothing to sign up for and nothing to sign in to. Open the app and start working."
+                  "text": "No. There is no sign-up, no sign-in, no email address to hand over and no credit card to enter. Open the app and start working."
                 }
               },
               {
@@ -366,7 +383,7 @@
                 "name": "Does offline voice dictation really stay offline?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes on the desktop. Whisper.cpp runs inside the app against the bundled multilingual Whisper Small model, ggml-small-q5_1.bin — there is no sidecar process, no model download, no cloud speech service and no network fallback. Microphone audio stays in an in-memory ring buffer, optional temporary cache files are encrypted with XChaCha20 and pruned by TTL, and the voice pipeline reports zero network requests. In a browser tab, field microphones use the browser’s own voice typing; the voice studio, dictionary translation, vocabulary, commands and pipeline tester work offline there too."
+                  "text": "Yes on the desktop. Whisper.cpp runs inside the app against the bundled multilingual Whisper Small model, ggml-small-q5_1.bin — there is no sidecar process, no model download, no cloud speech service and no network fallback. It is compiled with whisper.cpp’s portable CPU backend, so it needs no GPU driver. Microphone audio stays in an in-memory ring buffer; optional temporary cache files are encrypted with XChaCha20 + HMAC-SHA256 (encrypt-then-MAC, constant-time tag check), bounded to 64 MB with a TTL, and pruned automatically. In a browser tab, field microphones use the browser’s own voice typing; the voice studio, dictionary translation, vocabulary, commands and pipeline tester work offline there too."
                 }
               },
               {
@@ -374,7 +391,7 @@
                 "name": "What languages does DeepWork speak?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The interface ships offline in English (en-US), German (de-DE) and French (fr-FR), follows your operating system language or can be switched in Settings, and formats dates, times, numbers and calendar weeks for the chosen locale; the desktop window, tray and installer follow it too. Separately, the embedded voice dictionary translator supports nine languages — English, Hindi, Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic — including script detection and right-to-left Arabic. No online translation API is called."
+                  "text": "The interface ships offline in English (en-US), German (de-DE) and French (fr-FR), follows your operating system language or can be switched in Settings, and formats dates, times, numbers and calendar weeks for the chosen locale; the desktop window, tray and installer follow it too. A missing language can be requested from the Language selector, which pre-fills the Contact page; the app’s language settings state that requested languages are added within two days. Separately, the embedded voice dictionary translator supports nine languages — English, Hindi, Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic — including script detection and right-to-left Arabic. No online translation API is called."
                 }
               },
               {
@@ -406,7 +423,7 @@
                 "name": "Does the web app count my visit?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The hosted browser build counts visits with GoatCounter, so “is anybody using this?” has an answer without DeepWork running a server. It sends the page — path, title, referrer, screen width, language and time zone — never a task, a journal entry or an identifier, and GoatCounter stores no IP address for it. Count my visits is a switch in Settings, and with it off the script is never fetched. The desktop build is never counted."
+                  "text": "The hosted browser build counts visits with GoatCounter, so “is anybody using this?” has an answer without DeepWork running a server. It sends the page — path, title, referrer, screen width, language and time zone — never a task, a journal entry or an identifier, and GoatCounter stores no IP address for it. Count my visits is a switch in Settings, and with it off the script is never fetched. No GoatCounter API token ships in the bundle; the details popup accepts a read-only token you make yourself, kept only in that browser. The desktop build is never counted."
                 }
               },
               {
@@ -414,7 +431,7 @@
                 "name": "What happens if my database is damaged?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A database that is present but unreadable stops startup with a card naming the file and the reason, instead of being replaced by an empty one that looks the same. Every launch also copies the database and its write-ahead log into a backups folder beside it before migrations run, and those copies are kept rather than rotated."
+                  "text": "A database that is present but unreadable stops startup with a card naming the file and the reason, instead of being replaced by an empty one that looks the same. Every launch also copies the database and its write-ahead log into a backups folder beside it before migrations run; the newest 20 backup groups are kept and older ones are pruned automatically."
                 }
               },
               {
@@ -430,7 +447,7 @@
                 "name": "Is DeepWork secure?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Its security comes from subtraction: there is no DeepWork server, no account system, no cloud sync and no cloud model, so there is no backend holding your work and no password to leak. The desktop app’s only network calls are the public GitHub release check, an installer download you choose, links you open, and — only when you press Send on its Contact page — Web3Forms and hCaptcha; release builds have no web inspector, only http, https and mailto links can open, and only one instance runs at a time. The honest limits are stated too — the installers are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn on first launch, and the app’s security posture is documented in the repository."
+                  "text": "Its security comes from subtraction: there is no DeepWork server, no account system, no cloud sync and no cloud model, so there is no backend holding your work and no password to leak. The desktop app is also hardened on purpose: a strict Content Security Policy with no Google origins, an explicit capability allowlist, no web inspector in release builds, prototype freezing, only http, https and mailto links opening in your real browser, a single running instance, and installer updates restricted to github.com/malikrajat/deepwork/releases that verify byte size and GitHub’s SHA-256 digest when supplied. Journal HTML is sanitised with an inert DOMParser allowlist, CSV exports neutralise formula triggers, spreadsheet imports cap archives and reject DTD/entity declarations, and temporary voice cache files use XChaCha20 + HMAC-SHA256. Its only network calls are the public GitHub release check, an installer download you choose, links you open, and — only when you press Send on its Contact page — Web3Forms and hCaptcha. The honest limits are stated too: installers are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn on first launch, and the repository’s security audit documents the rest."
                 }
               },
               {
@@ -438,7 +455,7 @@
                 "name": "Why do Windows and macOS warn about the installer?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The installers are unsigned, with no code-signing certificate or notarization ticket yet. On Windows, SmartScreen may say “Windows protected your PC” and UAC says Unknown publisher — choose More info → Run anyway only if you trust the source. On macOS 15 or later, try opening once, then use System Settings → Privacy & Security → Security → Open Anyway, or clear the quarantine flag with xattr -dr com.apple.quarantine /Applications/DeepWork.app. If a release publishes a SHA-256 checksum, compare it before installing."
+                  "text": "The installers are unsigned, with no code-signing certificate or notarization ticket yet. On Windows, SmartScreen may say “Windows protected your PC” and UAC says Unknown publisher — choose More info → Run anyway only if you trust the source. On macOS 15 or later, try opening once, then use System Settings → Privacy & Security → Security → Open Anyway, or clear the quarantine flag with xattr -dr com.apple.quarantine /Applications/DeepWork.app. Updates installed from inside DeepWork come only from the project’s GitHub releases and are checked against the release asset’s byte size and SHA-256 digest when GitHub supplies one. If a release publishes a SHA-256 checksum, compare it before installing."
                 }
               }
             ]

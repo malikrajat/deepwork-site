@@ -3,6 +3,7 @@ import { afterNextRender, Component } from '@angular/core';
 import { countPageview } from './core/analytics';
 import { About } from './sections/about';
 import { Beyond } from './sections/beyond';
+import { BuiltLean } from './sections/built-lean';
 import { Compare } from './sections/compare';
 import { Desktop } from './sections/desktop';
 import { Devices } from './sections/devices';
@@ -55,6 +56,7 @@ import { Why } from './sections/why';
     Hero,
     Showcase,
     PromiseSection,
+    BuiltLean,
     WhatsNew,
     Beyond,
     Focus,

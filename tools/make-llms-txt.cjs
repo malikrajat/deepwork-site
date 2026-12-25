@@ -98,7 +98,14 @@ function extract() {
     for (const node of Array.from(element.childNodes)) {
       if (node.nodeType === Node.TEXT_NODE) {
         parts.push(node.textContent ?? '');
-      } else if (node.nodeType === Node.ELEMENT_NODE && INLINE.test(node.tagName)) {
+      } else if (
+        node.nodeType === Node.ELEMENT_NODE &&
+        INLINE.test(node.tagName) &&
+        // An inline wrapper around blocks (a card's <a>, for example) is not a
+        // label: its blocks are printed in their own right, and including its
+        // textContent here would duplicate them as one glued-together bullet.
+        !node.querySelector(BLOCKS)
+      ) {
         parts.push(node.textContent ?? '');
       }
     }
@@ -197,7 +204,14 @@ async function main() {
   // Content checks rather than a length check: a length can be met by a file
   // that is missing exactly the parts a reader needs, which is what happened the
   // first time this ran.
-  const required = ['its colour is its status', 'Your queued tasks become focus blocks'];
+  const required = [
+    'its colour is its status',
+    'Your queued tasks become focus blocks',
+    'Privacy first',
+    'Rust core',
+    'Lean by design',
+    '14.2 MB',
+  ];
   const missing = required.filter((phrase) => !body.includes(phrase));
   if (missing.length > 0) {
     console.error(

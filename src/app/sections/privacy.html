@@ -5,10 +5,11 @@
       <h2 class="h2 section__title">It stays on your machine, and that is the feature</h2>
       <p class="lead section__lead">
         Most productivity apps ask you to hand over your working life before they will show you a
-        timer. DeepWork asks for nothing: no account, no card, no cloud, no analytics on your work.
-        Your data, your machine — a local SQLite file on the desktop, or this browser’s own storage
-        on the web. The hosted web app counts visits, and this page both counts its own and loads
-        Google Analytics; all three are disclosed here, and the app’s counter can be switched off.
+        timer. DeepWork asks for nothing: no account needed, no credit card, no cloud, no tracking
+        of your work. Your data, your machine — a local SQLite file on the desktop, or this
+        browser’s own storage on the web. The hosted web app counts visits, and this page both
+        counts its own and loads Google Analytics; all three are disclosed here, and the app’s
+        counter can be switched off.
       </p>
     </div>
 
@@ -110,8 +111,8 @@
         <h3 class="card__title">The microphone stays on the device</h3>
         <p class="card__body">
           Dictation is a feature of the app, not a speech API. On the desktop the local Whisper.cpp
-          runtime does the work in-process against a model that ships with the installer; the
-          dictionary translator covers nine languages from embedded data.
+          runtime does the work in-process against a model that ships with the installer, on a
+          portable CPU backend; the dictionary translator covers nine languages from embedded data.
         </p>
         <ul class="feature-list">
           @for (line of voice; track line) {
@@ -138,10 +139,29 @@
         <p class="card__body">
           Each file rolls over at 512&nbsp;KB, keeps its five most recent archives, and can never
           grow past roughly 15&nbsp;MB. Identical lines inside two seconds are folded into one with
-          a count, so a repeating fault cannot flood the file.
+          a count, so a repeating fault cannot flood the file. The frontend keeps only a 300-line
+          ring in memory.
         </p>
       </article>
     </div>
+
+    <article class="card card--edge block-start" dwReveal>
+      <p class="eyebrow">Hardened, not just isolated</p>
+      <h3 class="card__title">No backend to breach — and a locked-down shell</h3>
+      <p class="card__body">
+        Privacy is mostly subtraction, but the shell that remains is hardened on purpose: strict
+        CSP, allowlisted capabilities, verified updates and sanitised inputs. These are the
+        specifics the repository’s security audit records.
+      </p>
+      <ul class="feature-list">
+        @for (line of hardening; track line) {
+          <li class="feature-list__item">
+            <span class="feature-list__tick" aria-hidden="true">✓</span>
+            <span>{{ line }}</span>
+          </li>
+        }
+      </ul>
+    </article>
 
     <div class="grid grid--2 block-start">
       <article class="card" dwReveal>
@@ -150,7 +170,8 @@
           The fonts travel with the app, the alert tones are synthesised rather than downloaded, and
           the database is a file on your disk. Nothing in the app needs the network to look like
           itself or to keep your records — and the bundled speech model, three interface languages
-          and deterministic analysis mean the new features do not change that.
+          and deterministic analysis mean the new features do not change that. The desktop bundle
+          adds no Google tag, no analytics script and no font CDN.
         </p>
         <ul class="feature-list">
           <li class="feature-list__item">
@@ -181,10 +202,11 @@
         <p class="eyebrow">No account · No card · Nothing</p>
         <h3 class="card__title">Free, open source, yours to keep</h3>
         <p class="card__body">
-          DeepWork has no paid tier, no sign-up, no payment details and no subscription to cancel.
-          The whole application is on GitHub under the MIT licence — read it, change it, ship your
-          own version — and your records are portable through a plain JSON backup or a 24-column
-          CSV. There is no lock-in and nothing to cancel because there is nothing to bill.
+          DeepWork has no paid tier, no sign-up, no credit card, no payment details and no
+          subscription to cancel. The whole application is on GitHub under the MIT licence — read
+          it, change it, ship your own version — and your records are portable through a plain JSON
+          backup or a 24-column CSV. There is no lock-in and nothing to cancel because there is
+          nothing to bill.
         </p>
         <p class="reading-note">
           The full data story, including analytics, advertising and cookies on this website, is in

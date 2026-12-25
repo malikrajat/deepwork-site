@@ -121,7 +121,7 @@
           outside it.
         </p>
         <p class="doc__meta">
-          <span><time datetime="2026-12-20">Last updated 20 December 2026</time></span>
+          <span><time datetime="2026-12-22">Last updated 22 December 2026</time></span>
           <span>Covers this website and the DeepWork app</span>
         </p>
       </header>
@@ -408,23 +408,27 @@
           <p>
             The Windows, macOS and Linux builds keep everything in a local
             <strong>SQLite database</strong> on your computer — including goals, plans, daily
-            breakdowns, progress state, voice vocabulary and text-only transcript history. There is
-            no DeepWork server, no account, no card and no sync: nothing you record is uploaded, and
-            there is no telemetry about your work. The plain-language analysis, goals, breakdowns,
-            projections, routines and tips are deterministic rules computed on your machine; no
-            model is called.
+            breakdowns, progress state, voice vocabulary and text-only transcript history. Every
+            launch checks it read-only and copies it and its write-ahead log into a backups folder
+            before migrations run; the newest 20 backup groups are kept and older ones are pruned
+            automatically. There is no DeepWork server, no account, no credit card and no sync:
+            nothing you record is uploaded, and there is no telemetry about your work in the desktop
+            app. The plain-language analysis, goals, breakdowns, projections, routines and tips are
+            deterministic rules computed on your machine; no model is called.
           </p>
           <p>
             <strong>Voice stays local on the desktop.</strong> Whisper.cpp runs inside the app
-            against the multilingual Whisper Small model bundled in the installer — no sidecar
-            process, no model download, no cloud speech service and no network fallback. Microphone
-            access happens only while you dictate; audio frames stay in an in-memory ring buffer. If
-            optional temporary caching is enabled, files are encrypted with XChaCha20 under a
-            device-local key and pruned by TTL (five minutes by default), and you can clear them at
-            any time. Transcript history is optional, capped at 50 text entries, and backup/restore
-            never includes audio payloads or the cache key. The interface is bundled offline in
-            English, German and French, and the embedded dictionary translator covers nine languages
-            without an online API.
+            against the multilingual Whisper Small model bundled in the installer on a portable CPU
+            backend — no sidecar process, no model download, no cloud speech service, no GPU driver
+            requirement and no network fallback. Microphone access happens only while you dictate;
+            audio frames stay in an in-memory ring buffer. If optional temporary caching is enabled,
+            files are encrypted with XChaCha20 + HMAC-SHA256 (encrypt-then-MAC) under a device-local
+            key and pruned by TTL (five minutes by default); desktop cache is capped at 64 MB and
+            browser cache at 128 clips / 64 MB, and you can clear them at any time. Transcript
+            history is optional, capped at 50 text entries, and backup/restore never includes audio
+            payloads or the cache key. The interface is bundled offline in English, German and
+            French, and the embedded dictionary translator covers nine languages without an online
+            API.
           </p>
           <p>
             The desktop app makes three kinds of background network request, and no others, plus one
@@ -618,6 +622,14 @@
             described here. There is no mailing list to notify, so the date is the notice.
           </p>
           <ul>
+            <li>
+              <strong>22 December 2026</strong> — updated for DeepWork 4.0.0: the desktop app's
+              security hardening is reflected (strict CSP and allowlisted capabilities, no release
+              web inspector, no Google analytics in the desktop build, pinned and SHA-256 verified
+              updates, sanitised journal and spreadsheet inputs); temporary voice cache is described
+              as XChaCha20 + HMAC-SHA256 with bounded cache sizes; and launch backups are described
+              as keeping the newest 20 groups. No new category of data is collected.
+            </li>
             <li>
               <strong>20 December 2026</strong> — updated for DeepWork 7.1.1: goals, plans, daily
               breakdowns, progress state and voice data are described where the app stores them;

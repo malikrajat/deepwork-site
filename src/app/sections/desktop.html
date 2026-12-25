@@ -69,14 +69,18 @@
           window, cached for six hours so it does not spend a rate limit, and reporting nothing
           back. A newer build shows up as a small pill beside the version, a system notification,
           and a card that offers Update when the release carries something it can run, or Download
-          when it does not.
+          when it does not. Update URLs are pinned to github.com/malikrajat/deepwork/releases, and
+          the downloaded asset is checked against the release’s byte size and SHA-256 digest when
+          GitHub supplies one.
         </p>
         <ul class="feature-list">
           <li class="feature-list__item">
             <span class="feature-list__tick" aria-hidden="true">✓</span>
             <span
-              ><b>Windows</b> — the setup is downloaded with a progress bar and started; DeepWork
-              closes behind it.</span
+              ><b>Windows</b> — the setup is downloaded from this project’s GitHub releases with a
+              progress bar; only the file DeepWork wrote to its own temp folder can run, and the
+              asset’s byte size and GitHub’s SHA-256 digest (when supplied) are verified first.
+              DeepWork closes behind the installer.</span
             >
           </li>
           <li class="feature-list__item">

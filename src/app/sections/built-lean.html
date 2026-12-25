@@ -1,0 +1,41 @@
+<section class="section built" id="built-lean">
+  <div class="shell">
+    <div class="section__head section__head--center" dwReveal>
+      <p class="eyebrow">Under the hood · Rust core · Fast · Light · Efficient</p>
+      <h2 class="h2 section__title">
+        Rust core.<br />
+        <span class="grad">Lean by design.</span>
+      </h2>
+      <p class="lead section__lead">
+        DeepWork’s desktop shell, database guard, logging, updater and voice cache are Rust (Tauri
+        2), and its analysis is plain local arithmetic. Nothing streams, nothing syncs and nothing
+        animates per frame: memory, disk and battery are treated as budgets — measured, bounded and
+        stated plainly.
+      </p>
+    </div>
+
+    <ul class="usp-stats" aria-label="Measured resource facts" dwReveal>
+      @for (stat of stats; track stat.label; let i = $index) {
+        <li class="card usp-stat" dwReveal [dwRevealDelay]="i * 60">
+          <strong class="usp-stat__value mono">{{ stat.value }}</strong>
+          <span class="usp-stat__label">{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
+
+    <div class="grid grid--3 built__cards">
+      @for (card of cards; track card.title; let i = $index) {
+        <article class="card card--edge card--hover" dwReveal [dwRevealDelay]="i * 60">
+          <span class="card__icon" aria-hidden="true">{{ card.glyph }}</span>
+          <h3 class="card__title">{{ card.title }}</h3>
+          <p class="card__body">{{ card.body }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="promise__caveat built__caveat" dwReveal>
+      <p><strong>Stated plainly:</strong> {{ caveats[0] }}</p>
+      <p>{{ caveats[1] }}</p>
+    </div>
+  </div>
+</section>
