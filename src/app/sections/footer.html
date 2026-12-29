@@ -59,6 +59,12 @@
             need a specific licence.
           </p>
         }
+
+        <a class="sponsor-button" [href]="site.sponsorUrl" target="_blank" rel="noopener">
+          <span class="sponsor-button__heart" aria-hidden="true">♥</span>
+          Sponsor on GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
       @for (column of columns; track column.heading) {

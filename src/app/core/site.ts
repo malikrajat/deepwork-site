@@ -44,6 +44,8 @@ export const SITE = {
   /** The author’s developer profiles and projects, linked from the footer. */
   npmUrl: 'https://www.npmjs.com/~rajatmalik',
   githubUrl: 'https://github.com/malikrajat',
+  /** GitHub Sponsors — voluntary support for the app, the guides and this site. */
+  sponsorUrl: 'https://github.com/sponsors/malikrajat',
   jsSandboxUrl: 'https://github.com/malikrajat/JsSandbox',
   mediumUrl: 'https://medium.com/@codewithrajat',
   devToUrl: 'https://dev.to/codewithrajat',

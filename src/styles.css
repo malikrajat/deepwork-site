@@ -643,6 +643,22 @@ html[data-theme='light'] .section--raised {
   transform: translateY(-2px);
 }
 
+/* GitHub Sponsors' own pink. It is the one colour borrowed from outside the
+   app's palette, kept to the sponsor button so it reads as a ways-out link
+   rather than another product action. */
+.btn--sponsor {
+  background: rgba(234, 74, 170, 0.12);
+  border-color: rgba(234, 74, 170, 0.42);
+  color: var(--text);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+.btn--sponsor:hover {
+  background: rgba(234, 74, 170, 0.22);
+  border-color: #ea4aaa;
+  transform: translateY(-2px);
+}
+
 .btn--lg {
   min-height: 52px;
   padding: 0.9rem 1.7rem;
@@ -1724,6 +1740,42 @@ html[data-theme='light'] .footer {
   gap: 0.35rem;
   font-size: var(--fs-sm);
   font-weight: 600;
+}
+
+/* The GitHub Sponsors link under the footer blurb, on every page. */
+.sponsor-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(234, 74, 170, 0.42);
+  border-radius: var(--radius-pill);
+  background: rgba(234, 74, 170, 0.12);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    color 0.22s var(--ease),
+    transform 0.22s var(--ease);
+}
+.sponsor-button:hover {
+  border-color: #ea4aaa;
+  background: rgba(234, 74, 170, 0.22);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+.sponsor-button:active {
+  transform: translateY(1px);
+}
+.sponsor-button__heart {
+  color: #ea4aaa;
+  font-size: 0.85rem;
+  line-height: 1;
 }
 
 .footer__newsletter {
