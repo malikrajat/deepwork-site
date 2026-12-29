@@ -8,9 +8,10 @@
       </h2>
       <p class="lead section__lead">
         DeepWork’s voice stack turns speech into structured work without sending a byte off the
-        machine: local audio capture and DSP, a bundled Whisper.cpp model in the desktop app, custom
-        vocabulary, spoken commands and a nine-language dictionary translator. The interface itself
-        ships offline in English, German and French — with no online translation API.
+        machine: local audio capture and DSP, a bundled Whisper.cpp model in the desktop app on a
+        portable CPU backend, custom vocabulary, spoken commands and a nine-language dictionary
+        translator. The interface itself ships offline in English, German and French — with no
+        online translation API.
       </p>
     </div>
 
@@ -66,11 +67,16 @@
           <p class="card__body">
             Script detection recognises Devanagari, Arabic, Kana/Han and Latin-script languages;
             Arabic is handled right-to-left and CJK spacing follows its own rules. “Translate to
-            Spanish” or “switch language to Hindi” works without leaving dictation.
+            Spanish” or “switch language to Hindi” works without leaving dictation. If your language
+            is missing from the interface, the Language selector offers a request option that
+            pre-fills the Contact page; the app’s language settings state that requested languages
+            are added within two days.
           </p>
           <p class="reading-note">
             This is the voice translator’s language list. The interface itself ships in English,
-            German and French, with every label, window and installer string bundled locally.
+            German and French, with every label, window and installer string bundled locally. Voice
+            memory is bounded on purpose: the desktop cache is capped at 64 MB, the browser cache at
+            128 clips / 64 MB, and old-format caches are ignored and pruned.
           </p>
         </article>
       </div>

@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
 
 import { Reveal } from '../core/reveal';
-import { STRENGTHS } from '../core/site';
+import { HONEST_LIMITS, STRENGTHS } from '../core/site';
 
 /**
- * Why DeepWork.
+ * Why DeepWork — and what it is not.
  *
- * A single panel of the things the app is genuinely good at, each traced back
- * to the repository. The list lives in `core/site.ts` so the wording is
- * maintained in one place.
+ * Two panels side by side: the things the app is genuinely good at, and the
+ * honest boundaries of the promise. Both lists live in `core/site.ts` so the
+ * wording is maintained and checked in one place.
  */
 @Component({
   selector: 'dw-why',
@@ -17,4 +17,5 @@ import { STRENGTHS } from '../core/site';
 })
 export class Why {
   readonly strengths = STRENGTHS;
+  readonly limits = HONEST_LIMITS;
 }

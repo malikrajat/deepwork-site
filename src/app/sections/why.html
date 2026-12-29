@@ -2,11 +2,11 @@
   <div class="shell">
     <div class="section__head section__head--center" dwReveal>
       <p class="eyebrow">Why DeepWork</p>
-      <h2 class="h2 section__title">What it is good at</h2>
+      <h2 class="h2 section__title">What it is good at — and what it is not</h2>
       <p class="lead section__lead">
         Every point below is something the app actually does — drawn from the product, not from a
-        roadmap. It is free, MIT-licensed, completely private and completely offline: your data,
-        your machine, no account, no card, nothing to cancel.
+        roadmap. It is free, MIT-licensed, privacy-first, local-first and completely offline: your
+        data, your machine, no account needed, no credit card, nothing to cancel.
       </p>
     </div>
 
@@ -18,6 +18,23 @@
         </h3>
         <ul class="panel__list">
           @for (item of strengths; track item.title) {
+            <li>
+              <span>
+                <b>{{ item.title }}</b>
+                <span>{{ item.body }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="panel panel--honest" dwReveal [dwRevealDelay]="120">
+        <h3 class="panel__title">
+          <span aria-hidden="true">!</span>
+          What it is not
+        </h3>
+        <ul class="panel__list">
+          @for (item of limits; track item.title) {
             <li>
               <span>
                 <b>{{ item.title }}</b>

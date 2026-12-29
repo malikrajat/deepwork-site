@@ -1,80 +1,146 @@
 # DeepWork
 
-> DeepWork is a free, local-first focus timer, task manager, goal planner and offline voice
-> studio for Windows, macOS and Linux desktops, and for any modern web browser. It runs entirely
-> offline and keeps every byte of data in a local SQLite database (or the browser's own storage in
-> the web build): completely private, completely offline, your data, your machine — no account, no
-> card, no cloud sync, no telemetry on the user's work, no subscription and nothing to cancel. It
-> is MIT-licensed and more than a countdown: focus sessions, a daily timeline planner, a task
-> board, an Eisenhower matrix, Time by Task reporting, standing reminders, Goals and Breakdown &
-> schedule with a daily 25-minute task breakdown, Progress with approved adaptive rescheduling,
-> habits, journalling, hydration and movement nudges, deterministic on-device analysis, offline
-> voice dictation and translation, and English, German and French interface packs all live in one
-> window.
+> DeepWork is a free, privacy-first, local-first focus timer, task manager, goal planner and
+> offline voice studio for Windows, macOS and Linux desktops, and for any modern web browser. It
+> runs entirely offline and keeps every byte of data in a local SQLite database (or the browser's
+> own storage in the web build): completely private, completely offline, your data, your machine —
+> no account needed, no credit card, no cloud sync, no telemetry on the user's work, no
+> subscription and nothing to cancel. Its desktop core is Rust (Tauri 2), built to stay fast, light
+> on memory and disk, and quiet on battery. It is MIT-licensed and more than a countdown: focus
+> sessions, a daily timeline planner, a task board, an Eisenhower matrix, Time by Task reporting,
+> standing reminders, Goals and Breakdown & schedule with a daily 25-minute task breakdown,
+> Progress with approved adaptive rescheduling, habits, journalling, hydration and movement nudges,
+> deterministic on-device analysis, offline voice dictation and translation, and English, German
+> and French interface packs all live in one window.
 
 ## The promise, in keywords
 
-- **Completely private** — no account, no card, no cloud, no tracking of your work; the plain-language
-  analysis is deterministic rules and totals computed from your own rows, not a model, and desktop
-  voice audio stays on your machine.
-- **Completely offline** — fonts, alert tones, the SQLite database, the analysis, the bundled Whisper
-  speech model and three interface language packs all ship with the desktop app; the embedded
-  dictionary translator covers nine languages without a network call.
-- **Secure by subtraction** — no DeepWork server, no account system, no cloud sync and no
-  cloud model. The desktop app makes only a public GitHub release check, an installer
-  download you press, links you open, and — only if you deliberately send a message from its
-  Contact page — Web3Forms and hCaptcha. Release builds have no web inspector, only http, https and
-  mailto links open, and one instance runs at a time. The honest limits are stated too: installers
+- **Privacy first** — no server, no account system, no cloud, no password to leak and no tracking of
+  your work. The desktop app loads no Google tag, no analytics script and no font CDN; the
+  plain-language analysis is deterministic rules and totals computed from your own rows, not a
+  model, and desktop voice audio stays on your machine.
+- **Local first** — one SQLite database on your disk (browser storage in the web build), JSON
+  backup and CSV export. Every launch checks the database read-only and copies it and its
+  write-ahead log into a backups folder before migrations run; the newest 20 backup groups are kept,
+  and a damaged file stops startup instead of being replaced by an empty one.
+- **No account needed · No credit card · No card · No cloud · Nothing to cancel** — no sign-up, no sign-in,
+  no email collected, no payment details, no trial, no subscription and no upsell. **Free · MIT
+  open source · Yours to keep.**
+- **Completely private** — optional temporary voice cache is encrypted with XChaCha20 +
+  HMAC-SHA256 (encrypt-then-MAC, DWVA2 format) under a device-local key, bounded to 64 MB on
+  desktop / 128 clips and 64 MB in the browser, pruned by TTL, and never included in backups.
+- **Completely offline** — fonts, alert tones, the SQLite database, the analysis, the bundled
+  Whisper speech model and three interface language packs all ship with the desktop app; the
+  embedded dictionary translator covers nine languages without a network call.
+- **Secure by subtraction — and hardened by construction** — no DeepWork server, no account
+  system, no cloud sync and no cloud model. The desktop shell adds a strict Content Security Policy
+  (no Google origins), an explicit capability allowlist, no web inspector in release builds,
+  prototype freezing, a single-instance lock, an http/https/mailto link allowlist, and installer
+  updates pinned to github.com/malikrajat/deepwork/releases with byte-size and SHA-256 digest
+  checks when GitHub supplies one. Journal HTML is sanitised with an inert DOMParser allowlist, CSV
+  exports neutralise formula triggers, and spreadsheet imports cap archive size, entry count and
+  duplicate entries and refuse DTD/entity declarations. The honest limits are stated too: installers
   are unsigned, so Windows SmartScreen and macOS Gatekeeper may ask first.
-- **Your data, your machine** — a local database, JSON backup and CSV export; you can take it,
-  inspect it or delete it yourself.
-- **No account · No card · Nothing to cancel** — no sign-up, no sign-in, no email collected, no
-  payment details, no trial, no subscription and no upsell. **Free forever · MIT open source ·
-  Yours to keep.**
+- **Rust-powered, fast, lean and battery-minded** — see the measured engineering facts below.
+
+## Performance, footprint and engineering facts
+
+Every figure below is verifiable against the application repository (docs/memory-footprint.md,
+docs/software-gc.md, docs/security-audit.md, src-tauri/tauri.conf.json and the built browser
+folder):
+
+- **Rust core (Tauri 2 + Angular 22).** The Rust backend owns the tray, windows, notifications,
+  single-instance lock, autostart, SQLite guard and migrations, bounded logging, updater, link
+  opener, localisation and voice cache. The release profile is tuned for size: opt-level "s",
+  link-time optimisation, one codegen unit, panic = "abort" and stripped symbols. The UI renders in
+  the OS webview (WebView2, WKWebView, WebKitGTK) instead of bundling a second browser.
+- **Memory.** In the repo's Windows 11 measurement the app's own Rust process used **14.2 MB
+  working set (6.8 MB private)**; the whole window measured about **90 MB**, roughly six-sevenths of
+  it Chromium WebView2 runtime. While the window is parked in the tray, WebView2 is asked to lower
+  its memory target to LOW. SoftwareGcService prunes bounded caches when the page is hidden, every
+  five minutes or at 72% heap pressure; BoundedCache enforces entry/byte/TTL limits; DisposalScope
+  releases timers, listeners, workers, media streams and audio contexts deterministically.
+  Browser voice audio is capped at 128 clips / 64 MB, desktop voice audio at 64 MB, desktop and
+  frontend log files roll at 512 KB with five archives per file, launch backups keep the newest 20
+  groups, and IPC payloads are capped (download 64 MB, transcription PCM 16 MB, cached clip 12 MB,
+  audio chunk 192k samples).
+- **Speed.** Insights, goals, breakdowns, projections, progress advice and the 25-minute daily plan
+  are deterministic local arithmetic over records already on disk — no model, no API, no round
+  trip. Every page route is lazy-loaded, Time by Task keeps only visible rows in the DOM, and the
+  nine-language dictionary translator is embedded data.
+- **Battery.** No requestAnimationFrame loops exist in the app; motion is CSS and clocks are
+  interval-driven. The one-second countdown interval is created on start and cleared on pause,
+  stop or reset. The release check is a single GET on startup, cached for six hours, with a
+  10-second timeout and at most one 90-second retry. There is no sync daemon, no telemetry and no
+  polling loop.
+- **Disk.** The app's own built web UI — every page, font, icon and screenshot — is **3.98 MB** on
+  the current build, with Inter and JetBrains Mono bundled inside it. The multilingual Whisper
+  Small q5_1 speech model (`ggml-small-q5_1.bin`) is **181 MB (190,085,487 bytes)**: the one large
+  file, bundled so dictation works offline with no download.
+- **Hardware.** Native installers ship for Windows x64 and x86, macOS Apple Silicon and Intel, and
+  Linux x64 (.deb, .rpm, .AppImage). Speech recognition runs on whisper.cpp's portable CPU backend
+  with a quantized q5_1 model, so no GPU driver or CUDA runtime is required. The interface supports
+  reduced motion, high contrast, forced colours and 320px-to-ultrawide layouts.
 
 ## Key facts, all verifiable against the repository
 
-- **Price:** free. No paid tier, no trial, no account, no card, nothing to cancel.
-- **Platforms:** Windows 10+ (.exe/.msi), macOS Intel and Apple Silicon (.dmg/.app), Linux
-  (.AppImage/.deb/.rpm), and the web app in any modern browser — including on a phone or tablet.
-  There is no native iOS or Android app. Installers are unsigned.
+- **Price:** free. No paid tier, no trial, no account needed, no credit card, nothing to cancel.
+- **Version described here:** 4.0.0.
+- **Platforms:** Windows 10+ (x64 and x86; .exe/.msi), macOS Intel and Apple Silicon (.dmg/.app),
+  Linux x64 (.AppImage/.deb/.rpm), and the web app in any modern browser — including on a phone or
+  tablet. There is no native iOS or Android app. Installers are unsigned.
 - **Data:** a local SQLite file on the user's own machine. Desktop data includes tasks, focus
   sessions, habits, journal entries, goals, plans, daily breakdowns, progress state, reminders,
   water/movement records, voice vocabulary, text-only transcript history and settings. The desktop
   app's own network calls are the public GitHub release check, an installer download the user
-  presses, links the user opens, and — only if the user deliberately sends a message from the app's
-  Contact page — Web3Forms and hCaptcha. The hosted web app has one more: an opt-out GoatCounter
-  visit count that sends the page, never a task, a journal entry or an identifier. The desktop
-  build is never counted.
+  presses (pinned to this repository's releases and size/SHA-256 checked), links the user opens,
+  and — only if the user deliberately sends a message from the app's Contact page — Web3Forms and
+  hCaptcha. The hosted web app has one more: an opt-out GoatCounter visit count that sends the page
+  — never a task, a journal entry or an identifier. No GoatCounter API token ships in the bundle.
+  The desktop build is never counted and its analytics bootstrap returns immediately under Tauri.
 - **Backups:** every launch copies the database and its write-ahead log into a `backups` folder
-  before migrations run; an unreadable database stops startup instead of being replaced. JSON
-  backup/restore includes the local records and voice vocabulary/history text; it never includes
-  audio payloads or the voice cache key.
-- **Voice privacy:** the desktop app runs Whisper.cpp in-process against the bundled multilingual
-  Whisper Small q5_1 model (`ggml-small-q5_1.bin`); no sidecar, no model download, no cloud
-  fallback. Audio stays in an in-memory ring buffer; optional temporary cache files are encrypted
-  with XChaCha20 under a device-local 256-bit key, pruned by TTL (five minutes by default) and can
-  be cleared. Browser-tab field microphones use the browser's own speech engine; the voice studio,
-  dictionary translation, vocabulary, commands and pipeline tester work offline there too.
+  before migrations run and keeps the newest 20 groups; an unreadable database stops startup
+  instead of being replaced. JSON backup/restore includes the local records and voice
+  vocabulary/history text; it never includes audio payloads or the voice cache key.
+- **Voice privacy:** the desktop app runs Whisper.cpp in-process on a portable CPU backend against
+  the bundled multilingual Whisper Small q5_1 model (`ggml-small-q5_1.bin`); no sidecar, no model
+  download, no cloud fallback. Audio stays in an in-memory ring buffer; optional temporary cache
+  files are encrypted with XChaCha20 + HMAC-SHA256 under a device-local 256-bit key, capped at
+  64 MB, pruned by TTL (five minutes by default) and can be cleared. Browser-tab field microphones
+  use the browser's own speech engine; the voice studio, dictionary translation, vocabulary,
+  commands and pipeline tester work offline there too.
 - **Analysis:** deterministic rules and totals, not AI or a cloud model. Same records, same
   reading, every time. The app's “Offline AI” label refers to that local rule-based analysis.
 - **Languages:** interface in English (en-US), German (de-DE) and French (fr-FR), bundled offline
   with OS-locale detection, live switching and Intl formatting; window, tray and installer strings
-  follow the locale. Separately, the embedded voice dictionary translator covers English, Hindi,
-  Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic.
-- **Version described here:** 7.1.1.
+  follow the locale. If a language is missing, the Settings Language selector offers a request
+  option that pre-fills the Contact page (the app notes requested languages are added within two
+  days). Separately, the embedded voice dictionary translator covers English, Hindi, Spanish,
+  French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic.
 - **Licence:** MIT. The licence text is at
   https://github.com/malikrajat/deepwork/blob/main/LICENSE — you may read it, change it and ship
   your own version, including commercially.
 - **Limitations, stated plainly:** no cloud or multi-device sync, no team or collaboration
-  features, no native mobile app, and installers are unsigned.
+  features, no native mobile app, installers are unsigned, the whole window's memory is mostly the
+  OS webview (~90 MB measured on Windows 11), and the bundled 181 MB speech model is the price of
+  offline dictation.
 
 Canonical page: https://deepwork.rajatmalik.dev/
 Web app: https://app.deepwork.rajatmalik.dev/
 Downloads: https://github.com/malikrajat/deepwork/releases/latest
 
-## New in 7.1
+## New in 4.0
 
+- **Built lean** (https://deepwork.rajatmalik.dev/#built-lean): the measured resource story —
+  Rust core compiled for size, WebView2 LOW memory target in the tray, SoftwareGcService,
+  BoundedCache and DisposalScope, no requestAnimationFrame loops, a six-hour update-check cache,
+  a 3.98 MB built UI and the 181 MB bundled Whisper model.
+- **Security hardening:** strict CSP with no Google origins, explicit capability allowlist, no
+  release web inspector, prototype freezing, single-instance lock; updater pinned to this
+  repository's releases and verified by byte size plus SHA-256 digest when supplied; DOMParser
+  journal sanitising; CSV formula neutralisation; XLSX/zip archive budgets and DTD/entity refusal;
+  http/https/mailto link allowlist; XChaCha20 + HMAC-SHA256 (DWVA2) voice cache; no GoatCounter
+  token in the bundle; web analytics loaded only outside Tauri with consent denied by default.
 - **Goals** (https://deepwork.rajatmalik.dev/#goals): reads tasks, focus sessions, journal notes,
   habits, planned blocks and optional pasted task/activity logs on the machine and turns them into
   structured goals with action-stated names, start/end dates, cadence, breakdown method,
@@ -113,10 +179,11 @@ Downloads: https://github.com/malikrajat/deepwork/releases/latest
   On-device only badge; it closes itself shortly after a dictation completes and Esc dismisses it.
   Spoken punctuation and formatting commands work in nine languages; “new task finish the report by
   tomorrow high priority #work” creates a real task, and “new goal …” creates a structured goal.
-  The 7.1 release prefers the laptop's built-in microphone array over communication headsets, adds a
-  manual Microphone selector, and transcribes each phrase once when speech ends or Stop is pressed.
-  The embedded dictionary translator covers English, Hindi, Spanish, French, German, Portuguese,
-  Japanese, Chinese (Simplified) and Arabic with script detection and RTL/CJK handling.
+  The desktop build prefers the laptop's built-in microphone array over communication headsets,
+  adds a manual Microphone selector, captures 16 kHz audio with AGC and transcribes each phrase once
+  when speech ends or Stop is pressed. The embedded dictionary translator covers English, Hindi,
+  Spanish, French, German, Portuguese, Japanese, Chinese (Simplified) and Arabic with script
+  detection and RTL/CJK handling.
 - **Three offline interface languages:** English (en-US), German (de-DE) and French (fr-FR) ship
   as pre-bundled ICU catalogues with full key parity, reactive switching in Settings, OS-locale
   detection, Intl date/time/number/percentage/week formatting and localised window, tray and
@@ -193,25 +260,31 @@ Downloads: https://github.com/malikrajat/deepwork/releases/latest
   with the share of interrupted sessions. Every chart is paired with a plain-language reading
   computed on the machine from the user's own rows by deterministic rules and totals — no model,
   nothing uploaded.
-- [Your data](https://deepwork.rajatmalik.dev/#your-data): local SQLite storage with a backup before
-  every migration and a read-only preflight check, no accounts, no card, no cloud, five rolling log
-  files the user can open and copy, a full JSON backup and CSV export as real exits, and fonts that
-  ship with the app so it renders identically offline. The hosted web app counts visits (disclosed,
-  switchable off, never in the desktop build) and this page counts its own the same way; the front
-  page and the guides also load a disclosed Google Analytics tag and carry disclosed Google AdSense
-  advertising. The app itself carries no advertising.
+- [The promise](https://deepwork.rajatmalik.dev/#promise): privacy first, local first, no account
+  needed, no credit card, no cloud, no tracking of your work, nothing to cancel — with the limits
+  stated beside the claims.
+- [Your data](https://deepwork.rajatmalik.dev/#your-data): local SQLite storage with a read-only
+  preflight check and pre-migration backups (newest 20 groups kept), no accounts, no card, no
+  cloud, five rolling log files the user can open and copy, a full JSON backup and CSV export as
+  real exits, accepted inputs hardened (DOMParser journal sanitising, CSV formula guards, bounded
+  spreadsheet archives), and fonts that ship with the app so it renders identically offline. The
+  hosted web app counts visits (disclosed, switchable off, no token shipped, never in the desktop
+  build) and this page counts its own the same way; the front page and the guides also load a
+  disclosed Google Analytics tag and carry disclosed Google AdSense advertising. The app itself
+  carries no advertising and the desktop app loads neither tag.
 - [Desktop app](https://deepwork.rajatmalik.dev/#desktop): the desktop build adds a tray icon whose
   menu can add a task, open Settings and pause for 5 to 30 minutes; an always-on-top window that
   re-asserts itself; a 136×76 draggable floating mini widget with the same countdown ring; a
   first-launch question about starting with the computer, always on top and keeping it in the tray;
   the bundled offline Whisper speech model; and an honest taskbar-pin reminder that asks Windows
-  whether pinning is allowed. Updates download and start the right installer for the platform,
-  Later is a twelve-hour snooze, and Skip this version ends that release. Installers are unsigned.
-- [Common questions](https://deepwork.rajatmalik.dev/#faq): free, offline, where the data lives, why
-  there is no sync, platform support, team use, Goals and Breakdown, Progress, offline voice,
-  languages, whether DeepWork uses AI (no — deterministic rules), security, unsigned installers,
-  Time by Task, standing reminders, pause versus mute versus focus mode, the visit counter and
-  database recovery.
+  whether pinning is allowed. Updates download and start the right installer for the platform from
+  this repository's GitHub releases after size/SHA-256 checks, Later is a twelve-hour snooze, and
+  Skip this version ends that release. Installers are unsigned.
+- [Common questions](https://deepwork.rajatmalik.dev/#faq): free, fast and lightweight, offline,
+  where the data lives, why there is no sync, platform support, team use, Goals and Breakdown,
+  Progress, offline voice, languages, whether DeepWork uses AI (no — deterministic rules), security,
+  unsigned installers, Time by Task, standing reminders, pause versus mute versus focus mode, the
+  visit counter and database recovery.
 
 ## The maker
 
@@ -265,7 +338,7 @@ they want a product, and each one stands alone:
   described in full. The legal documents load neither and are not counted at all.
 - [Cookies and choices](https://deepwork.rajatmalik.dev/cookies/): every cookie and storage key the
   site can use — Google Analytics, the AdSense advertising cookies, hCaptcha on the contact page —
-  plus consent in the EEA, UK and Switzerland, and four ways to change a choice.
+  plus consent in the EEA, UK, Switzerland and Brazil, and four ways to change a choice.
 - [About DeepWork and this site](https://deepwork.rajatmalik.dev/about/): who makes the app and
   writes the guides, how the claims are checked, how the writing is paid for, and how to report a
   correction. No availability badge and no invented reviews.

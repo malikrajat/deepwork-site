@@ -23,8 +23,8 @@ export class Hydration {
   readonly shot = {
     src: 'screenshots/water-card.webp',
     width: 376,
-    height: 180,
-    alt: 'The DeepWork water card: 1 L of 2 L today, a progress bar, four drinks, last drink at 15:25, next reminder time, a +50 ml button, Undo and a Reminder settings link.',
+    height: 216,
+    alt: 'The DeepWork water card: 50% of a 2 L goal, 1 L today, a progress bar, 4 drinks, last drink at 15:25, “Paused — back at 09:00”, a +50 ml button, Undo and a Reminder settings link.',
   };
 
   readonly settings = [

@@ -199,8 +199,9 @@ export class Footer {
     {
       heading: 'Product',
       links: [
-        { label: "What's new in 7.1", href: '#whats-new' },
+        { label: "What's new in 4.0", href: '#whats-new' },
         { label: 'The DeepWork promise', href: '#promise' },
+        { label: 'Built lean: Rust, fast, light', href: '#built-lean' },
         { label: 'Focus sessions', href: '#focus' },
         { label: 'Day planner', href: '#planner' },
         { label: 'Tasks & matrix', href: '#tasks' },

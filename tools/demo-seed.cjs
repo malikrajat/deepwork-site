@@ -123,7 +123,7 @@ for (let i = 0; i < 6; i++) {
 const current = {
   id: nextId('task-now'),
   title: 'Write the launch note',
-  description: 'The three paragraphs that explain what changed in 7.1.',
+  description: 'The three paragraphs that explain what changed in 4.0.',
   status: 'in-progress',
   quadrant: 'urgent-important',
   priority: 1,

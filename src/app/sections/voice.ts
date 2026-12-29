@@ -7,8 +7,9 @@ import { Reveal } from '../core/reveal';
  * Offline voice, language and the privacy boundary around both.
  *
  * Every fact here is grounded in spec 022 (voice), spec 023 (i18n) and the
- * 7.1.1 changelog fixes: the bundled Whisper Small q5_1 model, the in-process
- * whisper.cpp runtime, the encrypted TTL cache, the nine-language dictionary
+ * 4.0.0 changelog and security audit: the bundled Whisper Small q5_1 model,
+ * the in-process whisper.cpp runtime on its portable CPU backend, the bounded
+ * XChaCha20 + HMAC-SHA256 encrypted TTL cache, the nine-language dictionary
  * translator, spoken commands, the overlay shortcut, and the three bundled
  * interface locales. The browser boundary is stated rather than glossed over.
  */
@@ -60,12 +61,12 @@ export class Voice {
     {
       glyph: '⛨',
       title: 'Zero network, by construction',
-      body: 'The desktop app runs whisper.cpp inside the app process through whisper-rs against the bundled multilingual Whisper Small q5_1 model, ggml-small-q5_1.bin — no sidecar executable, no model download, no cloud fallback. An optional custom model in the app-data voice/models folder overrides the bundled one. The voice pipeline reports zero network requests and keeps telemetry off.',
+      body: 'The desktop app runs whisper.cpp inside the app process through whisper-rs against the bundled multilingual Whisper Small q5_1 model, ggml-small-q5_1.bin — no sidecar executable, no model download, no cloud fallback. It is compiled with whisper.cpp’s portable CPU backend, so the same build runs without a GPU driver or CUDA runtime, and optional custom models in the app-data voice/models folder override the bundled one. The voice pipeline reports zero network requests and keeps telemetry off.',
     },
     {
       glyph: '◉',
       title: 'Audio keeps its own counsel',
-      body: 'Microphone frames live in an in-memory ring buffer. If you enable temporary caching, files are encrypted with XChaCha20 under a locally generated 256-bit key and a SHA-256 keyed tag, pruned by TTL (five minutes by default), and can be cleared at any time. Backup and restore include preferences, vocabulary and text-only history — never audio payloads or the cache key; Clear all data clears them.',
+      body: 'Microphone frames live in an in-memory ring buffer. Temporary caching, if enabled, encrypts files with XChaCha20 + HMAC-SHA256 (encrypt-then-MAC, constant-time tag check, DWVA2 format) under a locally generated 256-bit device key. Both caches are bounded — 64 MB on desktop; 128 clips / 64 MB in a browser — pruned by TTL (five minutes by default), and clearable at any time. Backup and restore include preferences, vocabulary and text-only history — never audio payloads or the cache key; Clear all data clears them.',
     },
     {
       glyph: '⇄',
@@ -75,12 +76,12 @@ export class Voice {
     {
       glyph: '⌘',
       title: 'Three interface languages, bundled offline',
-      body: 'The interface ships in English (en-US), German (de-DE) and French (fr-FR) as pre-bundled ICU catalogues with full key parity. It follows your operating system language at launch or takes a manual switch in Settings, formats dates, times, numbers, percentages and calendar weeks for the locale, and localises the desktop window, tray menu and installer strings. Unsupported locales fall back to en-US; no online translation service is used.',
+      body: 'The interface ships in English (en-US), German (de-DE) and French (fr-FR) as pre-bundled ICU catalogues with full key parity. It follows your operating system language at launch or takes a manual switch in Settings, formats dates, times, numbers, percentages and calendar weeks for the locale, and localises the desktop window, tray menu and installer strings. Unsupported locales fall back to en-US; no online translation service is used. If your language is missing, the Language selector offers a request option that pre-fills the Contact page, and the app’s language settings state that requested languages are added within two days.',
     },
     {
       glyph: '🎙',
       title: 'The desktop microphone, handled properly',
-      body: 'The 7.1 release prefers the laptop’s built-in microphone array over communication headsets and virtual devices, adds a manual Microphone selector on the Voice & language page, captures 16 kHz audio with automatic gain control for quiet arm’s-length speech, trims silence and rejects steady noise, hum and non-speech captions. Each phrase is transcribed once when speech ends or Stop is pressed, so inference cannot interrupt capture.',
+      body: 'The desktop build prefers the laptop’s built-in microphone array over communication headsets and virtual devices, adds a manual Microphone selector on the Voice & language page, captures 16 kHz audio with automatic gain control for quiet arm’s-length speech, trims silence and rejects steady noise, hum and non-speech captions. Each phrase is transcribed once when speech ends or Stop is pressed, so inference cannot interrupt capture, and the overlay closes itself shortly after a dictation completes.',
     },
     {
       glyph: '◎',

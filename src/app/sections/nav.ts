@@ -77,16 +77,21 @@ export class Nav {
    *
    * A plain `getBoundingClientRect` read per link on every scroll event would
    * be a layout thrash; this reads once per link and only touches the `top`
-   * property, and the list is seven items long.
+   * property, and the list is ten items long. The section nearest the header
+   * wins, so the order of `NAV_LINKS` cannot make an earlier section keep the
+   * highlight while a later one is on screen.
    */
   private sectionAtViewportTop(): string {
     let current = '';
+    let nearest = -Infinity;
 
     for (const link of NAV_LINKS) {
       const element = document.getElementById(link.id);
       if (!element) continue;
 
-      if (element.getBoundingClientRect().top <= 160) {
+      const top = element.getBoundingClientRect().top;
+      if (top <= 160 && top > nearest) {
+        nearest = top;
         current = link.id;
       }
     }

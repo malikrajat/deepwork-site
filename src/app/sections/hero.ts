@@ -1,14 +1,14 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 
-import { HERO_KEYWORDS, SITE, SOURCE_LABEL } from '../core/site';
+import { HERO_KEYWORDS, HERO_STATS, SITE, SOURCE_LABEL } from '../core/site';
 
 /**
  * The first screen.
  *
- * The job of this component is to answer four questions before a visitor
- * scrolls: what it is, what it is not, what it costs, and where the data goes.
- * Everything else on the page is detail.
+ * The job of this component is to answer five questions before a visitor
+ * scrolls: what it is, what it is not, what it costs, where the data goes, and
+ * what running it asks of the machine. Everything else on the page is detail.
  *
  * The mockup is a real screenshot of the real application inside a browser
  * frame — not a redrawn illustration — and it is the only image on the page
@@ -25,6 +25,7 @@ export class Hero {
   readonly site = SITE;
   readonly sourceLabel = SOURCE_LABEL;
   readonly keywords = HERO_KEYWORDS;
+  readonly stats = HERO_STATS;
 
   /** The dashboard capture is 1440x900; the frame keeps that ratio. */
   readonly shot = {
@@ -36,7 +37,7 @@ export class Hero {
 
   readonly facts = [
     'Windows · macOS · Linux · any browser',
-    'Your data, your machine',
-    'No account · No card · Nothing',
+    'Rust core · Tauri 2 · SQLite on disk',
+    'No account · No credit card · Nothing to cancel',
   ] as const;
 }

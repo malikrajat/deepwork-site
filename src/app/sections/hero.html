@@ -1,129 +1,145 @@
 <section class="hero" id="top">
-  <div class="shell shell--wide hero__inner">
-    <div>
-      <p class="hero__badge rise rise--1">
-        <span class="chip__dot" aria-hidden="true"></span>
-        <strong>Free</strong>
-        <span class="hero__badge-sep" aria-hidden="true">·</span>
-        {{ sourceLabel }}
-        <span class="hero__badge-sep" aria-hidden="true">·</span>
-        v{{ site.version }}
-      </p>
+  <div class="shell shell--wide">
+    <div class="hero__inner">
+      <div>
+        <p class="hero__badge rise rise--1">
+          <span class="chip__dot" aria-hidden="true"></span>
+          <strong>Free</strong>
+          <span class="hero__badge-sep" aria-hidden="true">·</span>
+          {{ sourceLabel }}
+          <span class="hero__badge-sep" aria-hidden="true">·</span>
+          v{{ site.version }}
+        </p>
 
-      <h1 class="display hero__title rise rise--2">
-        Focus better.<br />
-        Work <span class="grad">deeper</span>.
-      </h1>
+        <h1 class="display hero__title rise rise--2">
+          Focus better.<br />
+          Work <span class="grad">deeper</span>.
+        </h1>
 
-      <p class="hero__claim rise rise--2">
-        Completely private. Completely offline.<br />
-        <span class="grad">Your data, your machine.</span>
-      </p>
+        <p class="hero__claim rise rise--2">
+          Privacy first. Local first.<br />
+          <span class="grad">Your data, your machine.</span>
+        </p>
 
-      <p class="lead hero__lead rise rise--3">
-        DeepWork is a free focus timer, task manager, goal planner and offline voice studio in one
-        window. No software can honestly promise to be completely secure — so DeepWork removes what
-        there is to attack: no server, no account, no cloud, no remote model. No account to create,
-        no card to enter, nothing to cancel. Your data and your words stay on your machine, and the
-        timer, analysis, dictation and translation keep working with the network off.
-      </p>
+        <p class="lead hero__lead rise rise--3">
+          DeepWork is a free focus timer, task manager, goal planner and offline voice studio in one
+          window. No account needed, no credit card, no cloud, no sync server and no telemetry on
+          your work. Your records live in a SQLite file on your machine, analysis and dictation run
+          locally, and the Rust-powered desktop core is built to stay fast, lean on memory and quiet
+          on battery — fully useful with the network off.
+        </p>
 
-      <ul class="chip-row hero__keywords rise rise--3" aria-label="The DeepWork promise">
-        @for (keyword of keywords; track keyword) {
-          <li class="chip chip--accent">{{ keyword }}</li>
-        }
-      </ul>
+        <ul class="chip-row hero__keywords rise rise--3" aria-label="The DeepWork promise">
+          @for (keyword of keywords; track keyword) {
+            <li class="chip chip--accent">{{ keyword }}</li>
+          }
+        </ul>
 
-      <p class="hero__new rise rise--3">
-        <a href="#whats-new">
-          New in 7.1 — Goals, Breakdown, Progress, offline voice and three languages
-          <span aria-hidden="true">→</span>
-        </a>
-      </p>
+        <p class="hero__new rise rise--3">
+          <a href="#whats-new">
+            New in 4.0 — software GC, security hardening, offline voice and goals
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
 
-      <div class="btn-row hero__actions rise rise--4">
-        <a class="btn btn--primary btn--lg" [href]="site.webAppUrl" target="_blank" rel="noopener">
-          Open the web app
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="btn-row hero__actions rise rise--4">
+          <a
+            class="btn btn--primary btn--lg"
+            [href]="site.webAppUrl"
+            target="_blank"
+            rel="noopener"
           >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
-        <a
-          class="btn btn--ghost btn--lg"
-          [href]="site.latestReleaseUrl"
-          target="_blank"
-          rel="noopener"
-        >
-          Download for desktop
-        </a>
-      </div>
-
-      <ul class="hero__facts rise rise--4">
-        @for (fact of facts; track fact) {
-          <li class="hero__fact">
+            Open the web app
             <svg
-              width="14"
-              height="14"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.4"
+              stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="m4 12 5 5L20 6" />
+              <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
-            <b>{{ fact }}</b>
-          </li>
-        }
-      </ul>
-    </div>
-
-    <div class="hero__media">
-      <div class="frame frame--hero">
-        <div class="frame__bar">
-          <span class="frame__dots" aria-hidden="true">
-            <span class="frame__dot"></span>
-            <span class="frame__dot"></span>
-            <span class="frame__dot"></span>
-          </span>
-          <span class="frame__title">DeepWork — Dashboard</span>
+          </a>
+          <a
+            class="btn btn--ghost btn--lg"
+            [href]="site.latestReleaseUrl"
+            target="_blank"
+            rel="noopener"
+          >
+            Download for desktop
+          </a>
         </div>
-        <img
-          class="frame__screen"
-          ngSrc="{{ shot.src }}"
-          [width]="shot.width"
-          [height]="shot.height"
-          [alt]="shot.alt"
-          priority
-        />
+
+        <ul class="hero__facts rise rise--4">
+          @for (fact of facts; track fact) {
+            <li class="hero__fact">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m4 12 5 5L20 6" />
+              </svg>
+              <b>{{ fact }}</b>
+            </li>
+          }
+        </ul>
       </div>
 
-      <!-- Callouts carrying the application's own labels, so the annotation and
-           the screenshot underneath it use the same vocabulary. -->
-      <div class="float float--a" aria-hidden="true">
-        <span>
-          <span class="float__label">Focus Time</span>
-          <span class="float__value">2 h 05 m today</span>
-        </span>
-      </div>
-      <div class="float float--b" aria-hidden="true">
-        <span>
-          <span class="float__label">Daily Goal</span>
-          <span class="float__value">4 of 8 sessions</span>
-        </span>
+      <div class="hero__media">
+        <div class="frame frame--hero">
+          <div class="frame__bar">
+            <span class="frame__dots" aria-hidden="true">
+              <span class="frame__dot"></span>
+              <span class="frame__dot"></span>
+              <span class="frame__dot"></span>
+            </span>
+            <span class="frame__title">DeepWork — Dashboard</span>
+          </div>
+          <img
+            class="frame__screen"
+            ngSrc="{{ shot.src }}"
+            [width]="shot.width"
+            [height]="shot.height"
+            [alt]="shot.alt"
+            priority
+          />
+        </div>
+
+        <!-- Callouts carrying the application's own labels, so the annotation and
+             the screenshot underneath it use the same vocabulary. -->
+        <div class="float float--a" aria-hidden="true">
+          <span>
+            <span class="float__label">Focus Time</span>
+            <span class="float__value">2 h 05 m today</span>
+          </span>
+        </div>
+        <div class="float float--b" aria-hidden="true">
+          <span>
+            <span class="float__label">Daily Goal</span>
+            <span class="float__value">4 of 8 sessions</span>
+          </span>
+        </div>
       </div>
     </div>
+
+    <ul class="usp-stats hero__stats" aria-label="DeepWork at a glance">
+      @for (stat of stats; track stat.label) {
+        <li class="card usp-stat">
+          <strong class="usp-stat__value mono">{{ stat.value }}</strong>
+          <span class="usp-stat__label">{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
   </div>
 </section>

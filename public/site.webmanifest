@@ -2,7 +2,7 @@
   "id": "/deepwork-site/",
   "name": "DeepWork — Focus better. Work deeper.",
   "short_name": "DeepWork",
-  "description": "The DeepWork product site: a free, completely private and offline focus timer, task manager, goal planner and voice studio that keeps your data on your own machine — no account, no card, nothing to cancel.",
+  "description": "The DeepWork product site: a free, privacy-first, local-first, Rust-powered focus timer, task manager, goal planner and voice studio that keeps your data on your own machine — no account needed, no credit card, no cloud, nothing to cancel.",
   "lang": "en",
   "dir": "ltr",
   "start_url": ".",
@@ -97,17 +97,24 @@
       "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
     },
     {
-      "name": "What's new in 7.1",
+      "name": "What's new in 4.0",
       "short_name": "What's new",
-      "description": "Goals, Breakdown, Progress, offline voice and three languages",
+      "description": "Software GC, security hardening, offline voice, goals and three languages",
       "url": "./#whats-new",
       "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
     },
     {
       "name": "The promise",
-      "short_name": "Private & offline",
-      "description": "Completely private, completely offline, no account, no card, nothing to cancel",
+      "short_name": "Privacy first",
+      "description": "Privacy first, local first: no account needed, no credit card, no cloud, no tracking of your work, nothing to cancel",
       "url": "./#promise",
+      "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
+    },
+    {
+      "name": "Built lean",
+      "short_name": "Built lean",
+      "description": "Rust core, measured memory, battery-minded loops and an offline speech model",
+      "url": "./#built-lean",
       "icons": [{ "src": "icons/128x128.png", "sizes": "128x128", "type": "image/png" }]
     },
     {

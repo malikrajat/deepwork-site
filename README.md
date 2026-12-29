@@ -1,8 +1,8 @@
 # DeepWork — the website
 
-The product site for **DeepWork**, a free focus timer, task manager, goal planner and offline
-voice studio that keeps its data on your own machine — completely private, completely offline, no
-account, no card, nothing to cancel.
+The product site for **DeepWork**, a free, privacy-first, local-first, Rust-powered focus timer,
+task manager, goal planner and offline voice studio that keeps its data on your own machine —
+completely private, completely offline, no account needed, no credit card, nothing to cancel.
 
 **This repository contains the website only.** The application lives at
 [malikrajat/deepwork](https://github.com/malikrajat/deepwork), and nothing here modifies it: this
@@ -11,6 +11,8 @@ project reads that repository, screenshots it and describes it.
 - **Site:** https://deepwork.rajatmalik.dev/
 - **Web app:** https://app.deepwork.rajatmalik.dev/
 - **Downloads:** https://github.com/malikrajat/deepwork/releases/latest
+
+[![Sponsor DeepWork on GitHub Sponsors](https://img.shields.io/badge/Sponsor%20DeepWork-%E2%9D%A4-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/malikrajat)
 
 ---
 
@@ -53,7 +55,7 @@ Everything else:
 npm run format            # Biome over TS/JSON/scripts, then Prettier over HTML/CSS
 npm run format:check      # what CI runs
 npm run lint              # Biome lint
-npm run audit             # drive the BUILT site in a browser and assert 510 checks
+npm run audit             # drive the BUILT site in a browser and assert 514 checks
 npm run llms              # regenerate public/llms-full.txt from the rendered page
 npm run shots             # re-capture the app screenshots
 npm run og                # regenerate the social preview card
@@ -69,50 +71,49 @@ npx playwright install chromium
 
 ## What is on the page
 
-Twenty-nine sections, in the order they are argued. The `id` is the anchor.
+Thirty sections, in the order they are argued. The `id` is the anchor.
 
-| #   | `id`          | Section                                                      |
-| --- | ------------- | ------------------------------------------------------------ |
-| 1   | —             | Hero — the promise keywords, what it is, where the data goes  |
-| 2   | `product`     | The product — the real window, with the parts named           |
-| 3   | `promise`     | The DeepWork promise — completely private and offline story   |
-| 4   | `whats-new`   | New in 7.1 — the headline areas, then release by release      |
-| 5   | `beyond`      | More than a Pomodoro — the surfaces the app has               |
-| 6   | `focus`       | Focus sessions — the timer, the alerts, the tones             |
-| 7   | `planner`     | Day planner — tasks laid onto focus blocks                    |
-| 8   | `tasks`       | Tasks — the board, quick add, recurrence, import and export   |
-| 9   | `matrix`      | Eisenhower matrix — Q1 to Q4, the space and the all-folded view |
-| 10  | `time`        | Time by Task — the work the hours actually went to            |
-| 11  | `goals`       | Goals, Breakdown & schedule and the daily task breakdown      |
-| 12  | `progress`    | Progress & adaptive rescheduling                              |
-| 13  | `voice`       | Offline voice, language and the privacy boundary              |
-| 14  | `habits`      | Habits and journal                                            |
-| 15  | `hydration`   | Hydration and stand-and-walk reminders                        |
-| 16  | `insights`    | Insights — ten real charts, and the deterministic readings    |
-| 17  | `reminders`   | Standing reminders — the reminder that does not give up       |
-| 18  | `your-data`   | Your data — local SQLite, voice privacy, backups, counters    |
-| 19  | `desktop`     | The desktop app — tray, always-on-top, the mini widget        |
-| 20  | `quiet`       | Quiet controls and answerable alerts                          |
-| 21  | `devices`     | Every screen — layouts, touch, keyboard, install modes        |
-| 22  | `how`         | How it works — four steps                                     |
-| 23  | `learn`       | **Learn the method** — what a Pomodoro is, how to plan a day  |
-| 24  | `guides`      | **Guides** — the eight written pages, and the way in          |
-| 25  | `about`       | About the maker — the person, the day job, the open source    |
-| 26  | `why`         | Why DeepWork — the strengths                                 |
-| 27  | `compare`     | How it compares — everyday moments, one honest table          |
-| 28  | `get-started` | Get started — browser, desktop, install as an app             |
-| 29  | `faq`         | Common questions                                              |
-| 30  | —             | Footer                                                        |
+| #   | `id`          | Section                                                              |
+| --- | ------------- | -------------------------------------------------------------------- |
+| 1   | —             | Hero — Privacy first / Local first, USP keywords, stats, the promise  |
+| 2   | `product`     | The product — the real window, with the parts named                   |
+| 3   | `promise`     | The DeepWork promise — private, local, no account, no card, offline   |
+| 4   | `built-lean`  | Built lean — Rust core, measured memory, disk, battery and hardware   |
+| 5   | `whats-new`   | New in 4.0 — the headline areas, then release by release              |
+| 6   | `beyond`      | More than a Pomodoro — the surfaces the app has                       |
+| 7   | `focus`       | Focus sessions — the timer, the alerts, the tones                     |
+| 8   | `planner`     | Day planner — tasks laid onto focus blocks                            |
+| 9   | `tasks`       | Tasks — the board, quick add, recurrence, import and export           |
+| 10  | `matrix`      | Eisenhower matrix — Q1 to Q4, the space and the all-folded view       |
+| 11  | `time`        | Time by Task — the work the hours actually went to                    |
+| 12  | `goals`       | Goals, Breakdown & schedule and the daily task breakdown              |
+| 13  | `progress`    | Progress & adaptive rescheduling                                      |
+| 14  | `voice`       | Offline voice, language and the privacy boundary                      |
+| 15  | `habits`      | Habits and journal                                                    |
+| 16  | `hydration`   | Hydration and stand-and-walk reminders                                |
+| 17  | `insights`    | Insights — ten real charts, and the deterministic readings            |
+| 18  | `reminders`   | Standing reminders — the reminder that does not give up               |
+| 19  | `your-data`   | Your data — local SQLite, voice privacy, backups, counters, hardening |
+| 20  | `desktop`     | The desktop app — tray, always-on-top, the mini widget, updates       |
+| 21  | `quiet`       | Quiet controls and answerable alerts                                  |
+| 22  | `devices`     | Every screen — layouts, touch, keyboard, install modes                |
+| 23  | `how`         | How it works — four steps                                             |
+| 24  | `learn`       | **Learn the method** — what a Pomodoro is, how to plan a day          |
+| 25  | `guides`      | **Guides** — the eight written pages, and the way in                  |
+| 26  | `about`       | About the maker — the person, the day job, the open source            |
+| 27  | `why`         | Why DeepWork — strengths beside the honest limits                     |
+| 28  | `compare`     | How it compares — everyday moments, one honest table                  |
+| 29  | `get-started` | Get started — browser, desktop, install as an app                     |
+| 30  | `faq`         | Common questions                                                      |
+| 31  | —             | Footer                                                                |
 
-Section 23 is the one that introduces the method. Section 24 is the bridge to the eight standalone
-guides under `/guides/`, which are the pages that earn search traffic rather than describe a
-product: everything else answers "what does DeepWork do?", while the guides answer "what is the
-Pomodoro Technique?", "how long should a session be?" and "where should my data live?" — questions
-somebody types into a search engine *before* they have heard of this app. Sections 3–4 and 11–13
-are the 7.1 story: the promise keywords, what changed since 3.0, Goals with Breakdown & schedule,
-Progress & adaptive rescheduling, and offline voice with three interface languages.
+Sections 3–5 and 12–14 are the 4.0 story: the promise keywords, the built-lean engineering facts
+(Rust core, measured 14.2 MB process, 3.98 MB built UI, 181 MB bundled speech model, software GC,
+LOW memory target in the tray, battery-minded loops), what changed since 3.0, Goals with Breakdown
+& schedule, Progress & adaptive rescheduling, and offline voice with three interface languages.
+The FAQ and structured data are checked against each other by the audit.
 
-Section 21 is the only one about a person. The biography is the author's own, read from his
+Section 26 is the only one about a person. The biography is the author's own, read from his
 portfolio and checked against his public GitHub and npm profiles, and it carries no availability
 badge or "open to work" status — for the same reason the page quotes no figure it cannot show: a
 claim that survives being checked is worth more than a stronger one that does not.
@@ -466,8 +467,8 @@ python tools/make-webp.py
 npm run og
 ```
 
-Five captures are **element** screenshots (`.timer-card`, `.water-card`, `.reminder-card`,
-`.install-card`, `.quiet-sheet`) rather than window screenshots, so they are exactly those panels
+Four captures are **element** screenshots (`.timer-card`, `.water-card`, `.reminder-card`,
+`.quiet-sheet`) rather than window screenshots, so they are exactly those panels
 at their own size and stay correct when the app's layout moves. `make-webp.py` prints brightness
 and contrast for every file: a blank page or a theme that failed to switch fails that check loudly,
 which is the only automated verification available on a pipeline whose output is pictures. Set
@@ -480,12 +481,12 @@ because its close button also dismisses a completion toast.
 ## Checks
 
 `npm run audit` does not test anything in the abstract — it drives the **built site** in Chromium
-and asserts 500 specific things:
+and asserts 514 specific things:
 
 - crawler files exist and say the right things, and no invented rating is claimed;
 - the built `index.html` is not an empty shell, and a browser with **JavaScript disabled** renders
-  the one `h1`, all 29 sections, the 25 screenshots and the product claims — the check that a
-  prerendered page is present in the HTML but hidden by CSS would fail;
+  the one `h1`, every section, all 25 screenshots and the product/promise/Rust/performance claims —
+  the check that a prerendered page is present in the HTML but hidden by CSS would fail;
 - content is not left hidden waiting for a scroll reveal, at reduced motion and after real input
   scrolling, at ten widths;
 - no horizontal overflow at any of those widths, with the offending element named when there is one;
@@ -494,6 +495,8 @@ and asserts 500 specific things:
 - the theme toggle flips the document and the FAQ opens without scripting;
 - the home page's third-party requests are confined to the disclosed Google tag hosts, so a second
   tracker fails rather than shipping quietly;
+- the FAQ's visible questions and answers match the `FAQPage` structured data word for word,
+  and the structured-data `softwareVersion` matches `site.ts`;
 - the four documents are served with a 200 rather than the 404 page, render without the
   application bundle, keep the theme choice, and every link and in-page anchor on them resolves;
   none of them requests a third-party origin except the contact page's hCaptcha;
@@ -656,6 +659,12 @@ The DeepWork application is a separate project and is not covered by this reposi
 
 
 
+## Sponsor
+
+DeepWork is free and MIT-licensed. If it helps you or your company, please consider sponsoring development on GitHub: **https://github.com/sponsors/malikrajat**.
+
+[![Sponsor DeepWork on GitHub Sponsors](https://img.shields.io/badge/%E2%9D%A4%20Sponsor%20DeepWork%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/malikrajat)
+
 ## Other Libraries
 
 ### UI Components
@@ -671,7 +680,7 @@ The DeepWork application is a separate project and is not covered by this reposi
 | **@codewithrajat/rm-ng-typeahead** | Angular autocomplete/typeahead component with search suggestions and keyboard navigation        | [![npm](https://img.shields.io/npm/v/@codewithrajat/rm-ng-typeahead.svg)](https://www.npmjs.com/package/@codewithrajat/rm-ng-typeahead) |
 | **@codewithrajat/rm-ng-editor**    | Rich text editor component for Angular applications with customizable toolbar support           | [![npm](https://img.shields.io/npm/v/@codewithrajat/rm-ng-editor.svg)](https://www.npmjs.com/package/@codewithrajat/rm-ng-editor) |
 | **@codewithrajat/universal-document-viewer**    | Rich text editor component for Angular applications with customizable toolbar support           | [![npm](https://img.shields.io/npm/v/@codewithrajat/universal-document-viewer.svg)](https://www.npmjs.com/package/@codewithrajat/universal-document-viewer) |
-| **@codewithrajat/universal-player** | Framework-agnostic universal media player for video, audio, images and embeds. One headless TypeScript core, one `<universal-player>` web component and adapters for React, Vue, Angular, Svelte 4 and Svelte 5. Automatic engine selection across native, HLS, DASH, YouTube, Vimeo, generic embed and chunked playback. **Zero runtime dependencies, tree-shakeable, ESM-only** — built-in captions, quality, chapters, playlists, surveys, theming, i18n, keyboard shortcuts and WCAG 2.2 AA-oriented markup. |  [![npm](https://img.shields.io/badge/npm-0.0.1-blue?logo=npm)](https://www.npmjs.com/package/@codewithrajat/universal-player) |
+| **@codewithrajat/universal-player** | Framework-agnostic universal media player for video, audio, images and embeds. One headless TypeScript core, one `<universal-player>` web component and adapters for React, Vue, Angular, Svelte 4 and Svelte 5. Automatic engine selection across native, HLS, DASH, YouTube, Vimeo, generic embed and chunked playback. **Zero runtime dependencies, tree-shakeable, ESM-only** — built-in captions, quality, chapters, playlists, surveys, theming, i18n, keyboard shortcuts and WCAG 2.2 AA-oriented markup. |  [![npm](https://img.shields.io/badge/npm-1.0.0-blue?logo=npm)](https://www.npmjs.com/package/@codewithrajat/universal-player) |
 
 ---
 
@@ -732,6 +741,8 @@ The DeepWork application is a separate project and is not covered by this reposi
 | **deepwork**  | Cross-platform productivity application for focus sessions and deep work tracking | [![Website](https://img.shields.io/badge/Website-deepwork.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://deepwork.rajatmalik.dev/) [![Web App](https://img.shields.io/badge/Web_App-app.deepwork.rajatmalik.dev-success?logo=googlechrome&logoColor=white)](https://app.deepwork.rajatmalik.dev/) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/deepwork/releases) |
 | **JsSandbox** | Free, open-source desktop JavaScript playground that runs your code as you type. Node.js, sandboxed browser and hybrid runtimes, TypeScript/JSX, in-app npm and optional bring-your-own-key AI. No account, no telemetry. | [![Website](https://img.shields.io/badge/Website-jsandbox.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://jsandbox.rajatmalik.dev/) [![Download](https://img.shields.io/badge/Download-Windows-success?logo=windows&logoColor=white)](https://jsandbox.rajatmalik.dev/download.html) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/JsSandbox) |
 | **Snapleaf** | Local-first screenshot studio for Windows 10/11. Press PrtSc, capture a rectangle, circle or freehand lasso, annotate inline or in a full studio editor, then copy, save or share via a local QR link. No account, no telemetry, MIT licensed. | [![Website](https://img.shields.io/badge/Website-snapleaf.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://snapleaf.rajatmalik.dev/) [![Download](https://img.shields.io/badge/Download-Windows_x64-success?logo=windows&logoColor=white)](https://github.com/malikrajat/snapleaf/releases/latest) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/snapleaf) |
+| **AtlasGit** | Free, open-source, local-first visual Git workbench built with Rust, Tauri 2 and React 19. Multi-lane history map, three-pane Conflict Studio, interactive rebase, Gitflow and optional bring-your-own-key AI. No account needed. Windows and Linux, MIT licensed. | [![Website](https://img.shields.io/badge/Website-atlesgit.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://atlesgit.rajatmalik.dev/) [![Download](https://img.shields.io/badge/Download-Windows_%7C_Linux-success?logo=github&logoColor=white)](https://github.com/malikrajat/atlasgit/releases/latest) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/atlasgit) |
+| **Kestrel** | Swift, lightweight file manager for Windows 11 and Linux, pairing File Explorer’s file-management power with Finder-style browsing. Seven views, tabs, Quick Look, tags, Smart Folders and fast indexed search. | [![Website](https://img.shields.io/badge/Website-kestrel.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://kestrel.rajatmalik.dev/) [![Download](https://img.shields.io/badge/Download-Windows_%7C_Linux-success?logo=github&logoColor=white)](https://github.com/malikrajat/kestrel/releases/latest) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/kestrel) |
 | **HabitPilot** | Local-first health and habit tracking with consent-gated AI — Tauri v2 desktop app + React/PWA, on-device webcam chew counting, deterministic analytics, and a Fastify AI gateway | [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/HabitPilot-main/releases) |
 ---
 
@@ -791,8 +802,11 @@ The DeepWork application is a separate project and is not covered by this reposi
 | **checkrolefit.rajatmalik.dev** | **Role Fit Analyzer** — privacy-first, frontend-only web app that scores a resume against one job posting (0–100, with matched, partial and missing requirements) and builds a truthful, job-specific LaTeX PDF in the browser. No account, no upload server. | [![Website](https://img.shields.io/badge/Website-checkrolefit.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://checkrolefit.rajatmalik.dev/) |
 | **jsandbox.rajatmalik.dev** | **JsSandbox** — free, open-source desktop JavaScript playground that runs your code as you type, with a download page for the Windows installer. | [![Website](https://img.shields.io/badge/Website-jsandbox.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://jsandbox.rajatmalik.dev/) |
 | **snapleaf.rajatmalik.dev** | **Snapleaf** — free, local-first screenshot studio for Windows 10/11 with inline and studio annotation, auto-numbered steps, pixelate redaction and QR sharing. No account, no telemetry, MIT licensed. | [![Website](https://img.shields.io/badge/Website-snapleaf.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://snapleaf.rajatmalik.dev/) |
+| **atlesgit.rajatmalik.dev** | **AtlasGit** — official site with downloads and documentation for the local-first visual Git workbench, with an interactive Conflict Studio demo and real app screenshots. Static HTML, CSS and vanilla JavaScript. | [![Website](https://img.shields.io/badge/Website-atlesgit.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://atlesgit.rajatmalik.dev/) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/atlesgit-web) |
+| **kestrel.rajatmalik.dev** | **Kestrel** — product site for the private, offline file manager for Windows 11 and Linux, showing its seven views, Finder-style flow, power tools and performance figures. | [![Website](https://img.shields.io/badge/Website-kestrel.rajatmalik.dev-blue?logo=googlechrome&logoColor=white)](https://kestrel.rajatmalik.dev/) [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/malikrajat/kestrel-web) |
 
 ---
+
 
 ### All Packages
 
@@ -809,7 +823,7 @@ Browse all my packages:
 **Rajat Malik**
 
 Full-Stack Developer and Frontend Architect at Siemens with 14+ years building scalable enterprise platforms, specializing in micro-frontends, AI-native development, React, and Angular.
-Author of 15+ open-source libraries and 100+ technical articles, driving innovation through developer-friendly tools, performance optimization, and AI-assisted workflows.
+Author of 10+ open-source libraries and 100+ technical articles, driving innovation through developer-friendly tools, performance optimization, and AI-assisted workflows.
 
 ### GET IN TOUCH
 
@@ -833,10 +847,6 @@ Author of 15+ open-source libraries and 100+ technical articles, driving innovat
 - Hashnode:   [rajatmalik](https://hashnode.com/@codeswithrajat)
 
 ---
-
-<p align="center">
-  Made with care and love by <a href="https://rajatmalik.dev">Rajat Malik</a> for the JavaScript community
-</p>
 
 <p align="center">
   Made with dedication by <a href="https://rajatmalik.dev">Rajat Malik</a>

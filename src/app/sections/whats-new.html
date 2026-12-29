@@ -1,18 +1,19 @@
 <section class="section section--tight" id="whats-new">
   <div class="shell">
     <div class="section__head" dwReveal>
-      <p class="eyebrow">New in 7.1</p>
+      <p class="eyebrow">New in 4.0</p>
       <h2 class="h2 section__title">What changed since version 3.0</h2>
       <p class="lead section__lead">
         This page last described version 3.0.0. Since then DeepWork grew a goal-to-schedule loop, a
         progress view that adapts around real life, offline voice dictation and translation, three
-        offline interface languages, a rebuilt dashboard and a long list of improvements to
-        navigation, planning and wellbeing. These are the ones that change how a working day
-        actually goes.
+        offline interface languages and a rebuilt dashboard. Version 4.0 adds a memory-lifecycle
+        pass — software GC, bounded caches and a LOW WebView2 memory target — and a security
+        hardening sweep across the desktop shell and web boundary. These are the changes that alter
+        a working day, and the ones that keep it lean.
       </p>
     </div>
 
-    <ul class="grid grid--3 new__headlines">
+    <ul class="grid grid--2 new__headlines">
       @for (item of headlines; track item.title; let i = $index) {
         <li>
           <a
@@ -37,9 +38,9 @@
           <h3 class="h3">Release by release</h3>
         </div>
         <p class="lead new__release-lead">
-          Shipped between 3.1 and 7.1.1, grounded in the app’s changelog and specifications. The
-          three headline areas above have their own sections; this is everything else, release by
-          release.
+          Shipped between 3.1 and 4.0.0, grounded in the app’s changelog, security audit and
+          specifications. The four headline areas above have their own sections; this is everything
+          else, release by release.
         </p>
       </div>
 
